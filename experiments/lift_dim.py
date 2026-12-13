@@ -247,6 +247,86 @@ def report():
                   f"{rows.function.mean() >= rows.default.mean() - 0.005}")
 
 
+def figure():
+    """Figure 26: the best T and m by dimension with the fitted functions, and the best attainable ARI by dimension."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    from experiments.common import FIG, GRID as GRIDLINE, INK, INK2, SERIES, SURFACE, korean_font
+
+    plt.rcParams.update({"font.family": korean_font(), "axes.unicode_minus": False, "figure.facecolor": SURFACE})
+    df = pd.read_csv(OUT["fit"])
+    var = {"plain": ("LiftClust", SERIES[0], "-"), "blade": ("LiftClust + 곡면 칼날", SERIES[1], "--")}
+    lev = {"easy": ("쉬움 (이론 최선 ARI 0.99)", "o"), "medium": ("보통 (0.90)", "s"), "hard": ("어려움 (0.75)", "^")}
+    fig = plt.figure(figsize=(12.5, 8.6))
+    gs = fig.add_gridspec(2, 6, hspace=0.42, wspace=0.9)
+    top = [fig.add_subplot(gs[0, 0:3]), fig.add_subplot(gs[0, 3:6])]
+    bottom = [fig.add_subplot(gs[1, 2 * i:2 * i + 2]) for i in range(3)]
+
+    def style(ax, title):
+        ax.set_facecolor(SURFACE)
+        ax.grid(True, color=GRIDLINE, lw=0.8)
+        ax.tick_params(colors=INK2, labelsize=9)
+        for sp in ax.spines.values():
+            sp.set_visible(False)
+        ax.set_title(title, loc="left", fontsize=11, color=INK, fontweight="bold")
+        ax.set_xscale("log", base=2)
+        ax.set_xticks(D_FIT, [str(d) for d in D_FIT])
+        ax.set_xlabel("차원 d", fontsize=9.5, color=INK2)
+
+    dd = np.geomspace(2, 128, 50)
+    for ax, key, title, ticks, default in ((top[0], "lT", "가장 좋은 갱신 횟수 T*", TS, 20),
+                                           (top[1], "lm", "가장 좋은 이웃 수 m*", MS, 32)):
+        style(ax, title)
+        ax.set_yscale("log", base=2)
+        ax.set_yticks(ticks, [str(t) for t in ticks])
+        ax.axhline(default, color=INK2, lw=1, ls=":")
+        ax.text(150, default, f"기본값\n{default}", fontsize=8.5, color=INK2, va="center")
+        for v, (vname, col, ls) in var.items():
+            c = cells(df, v)
+            _, info = function(v)
+            off = 0.94 if v == "plain" else 1.06
+            for level, (lname, mk) in lev.items():
+                q = c[c.level == level]
+                used = q.range >= 0.02
+                ax.scatter(q.d[used] * off, 2 ** q[key][used], marker=mk, s=46, color=col, edgecolor=SURFACE, lw=1.5,
+                           zorder=3)
+                ax.scatter(q.d[~used] * off, 2 ** q[key][~used], marker=mk, s=46, facecolor="none", edgecolor=col,
+                           lw=1.2, zorder=3)
+            a, b = (info["c"], info["e"]) if key == "lT" else (info["a"], info["b"])
+            ax.plot(dd, 2 ** (a + b * np.log2(dd)), color=col, lw=2, ls=ls)
+
+    for ax, (level, (lname, mk)) in zip(bottom, lev.items()):
+        style(ax, f"얻을 수 있는 최고 ARI: {lname.split(' ')[0]}")
+        ax.set_ylim(-0.03, 1.03)
+        q = df[df.level == level]
+        km = q.groupby("d").kmeans.mean()
+        ax.plot(km.index, km.values, color=SERIES[2], lw=2, marker="D", ms=5, label="k-means")
+        dflt = q[(q.m == DEFAULT[0]) & (q["T"] == DEFAULT[1])].groupby("d").plain.mean()
+        ax.plot(dflt.index, dflt.values, color=INK2, lw=1.5, ls=":", marker="x", ms=6, label="LiftClust 기본 (32, 20)")
+        for v, (vname, col, ls) in var.items():
+            best = cells(df, v).query("level == @level").set_index("d").best
+            ax.plot(best.index, best.values, color=col, lw=2, ls=ls, marker=mk, ms=5, label=f"{vname}, 격자 최고")
+        ax.set_ylabel("ARI" if level == "easy" else "", fontsize=9.5, color=INK2)
+    from matplotlib.lines import Line2D
+
+    fits = {v: function(v)[1] for v in var}
+    handles = [Line2D([], [], color=col, lw=2, ls=ls, label=f"{vname}: T* ≈ {2 ** fits[v]['c']:.0f}·$d^{{{fits[v]['e']:.2f}}}$, "
+                      f"m* ≈ {2 ** fits[v]['a']:.0f}·$d^{{{fits[v]['b']:.2f}}}$") for v, (vname, col, ls) in var.items()]
+    handles += [Line2D([], [], color=SERIES[2], lw=2, marker="D", ms=5, label="k-means"),
+                Line2D([], [], color=INK2, lw=1.5, ls=":", marker="x", ms=6, label="LiftClust 기본 (32, 20)")]
+    handles += [Line2D([], [], color=INK2, lw=0, marker=mk, ms=7, label=lname) for lname, mk in lev.values()]
+    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 1.03), ncol=3, fontsize=9, frameon=False,
+               labelcolor=INK2)
+    fig.text(0.01, 0.005, "가우스 혼합 2만 개, 군집 10개, 표본 5개 평균. 빈 기호는 조합을 바꿔도 ARI 차이가 0.02 미만이라 맞추기에서 뺀 조건. "
+             "T*, m*는 최고 ARI에서 0.01 이내인 조합들의 (로그) 중심.\n아래 그림의 색 선은 격자(m × T 40개)에서 가장 좋은 조합의 ARI (같은 데이터에서 고른 상한).", fontsize=8.5, color=INK2)
+    out = os.path.join(FIG, "fig26_dimension.png")
+    fig.savefig(out, dpi=150, bbox_inches="tight", facecolor=SURFACE)
+    print(out)
+
+
 if __name__ == "__main__":
-    {"fit": fit_run, "check": check_run, "real": real_run, "report": report}[sys.argv[1] if len(sys.argv) > 1
-                                                                            else "report"]()
+    {"fit": fit_run, "check": check_run, "real": real_run, "report": report, "figure": figure}[
+        sys.argv[1] if len(sys.argv) > 1 else "report"]()

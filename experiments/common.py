@@ -67,23 +67,29 @@ def fetch():
             os.replace(path + ".part", path)
 
 
+ANN_SETS = {"sift": "sift-128-euclidean", "glove": "glove-100-angular", "nytimes": "nytimes-256-angular",
+            "glove25": "glove-25-angular", "glove50": "glove-50-angular", "glove200": "glove-200-angular",
+            "fashion": "fashion-mnist-784-euclidean", "mnist": "mnist-784-euclidean"}
+
+
 def load(name):
     """(base, queries, exact top-10) as float32 / int64; GloVe rows unit-normalised."""
     import h5py
 
-    f = {"sift": "sift-128-euclidean", "glove": "glove-100-angular", "nytimes": "nytimes-256-angular"}[name]
+    f = ANN_SETS[name]
     with h5py.File(os.path.join(DATA, "ann", f"{f}.hdf5")) as h:
         xb, xq, gt = np.asarray(h["train"], dtype=np.float32), np.asarray(h["test"], dtype=np.float32), \
             np.asarray(h["neighbors"][:, :10], dtype=np.int64)
-    if name == "nytimes":
-        # 239 base rows and 9 queries are all zeros. Unit-normalised they stay at the origin, at L2 distance 1 from
+    if name not in ("sift", "glove"):                   # (SIFT and GloVe-100 have no all-zero rows)
+        # NYTimes: 239 base rows and 9 queries are all zeros. Unit-normalised they stay at the origin, at L2 distance 1 from
         # every query, nearer than most true neighbours (median cosine of the 10th 0.39), so they crowd the results
         # and recall falls as more cells are probed. They are removed and the ground truth (which never lists them)
         # is renumbered.
         kb, kq = np.linalg.norm(xb, axis=1) > 0, np.linalg.norm(xq, axis=1) > 0
         new = np.cumsum(kb) - 1
+        assert kb[gt[kq]].all(), "the ground truth lists a removed row"
         xb, xq, gt = xb[kb], xq[kq], new[gt[kq]]
-    if name in ("glove", "nytimes"):                    # angular: unit rows, so L2 ranks as the cosine does
+    if ANN_SETS[name].endswith("angular"):              # angular: unit rows, so L2 ranks as the cosine does
         xb /= np.linalg.norm(xb, axis=1, keepdims=True) + 1e-12
         xq /= np.linalg.norm(xq, axis=1, keepdims=True) + 1e-12
     return np.ascontiguousarray(xb), np.ascontiguousarray(xq), gt
@@ -112,7 +118,7 @@ def prepare(name, seed):
     np.save(p + "-C0.npy", C0)
 
 
-def evaluate(xb, xq, gt, C, nprobes=NPROBES):
+def evaluate(xb, xq, gt, C, nprobes=NPROBES, stop=None):
     """IVF-Flat with centroids C: one row per nprobe (recall@10, vectors scanned, query time) plus list stats."""
     import faiss
 
@@ -140,6 +146,8 @@ def evaluate(xb, xq, gt, C, nprobes=NPROBES):
         ndis = faiss.cvar.indexIVF_stats.ndis / len(xq)
         recall = float(np.mean([len(np.intersect1d(I[i], gt[i])) for i in range(len(xq))]) / 10)
         rows.append(dict(base, nprobe=nprobe, recall=recall, ndis=ndis, query_ms=1e3 * secs / len(xq)))
+        if stop is not None and nprobe >= 256 and recall >= stop:   # costs up to that recall are all known
+            break
     return rows
 
 

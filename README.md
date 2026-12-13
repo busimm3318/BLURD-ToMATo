@@ -49,6 +49,8 @@ The full report, in Korean, is [docs/results.md](docs/results.md). All criteria 
 - **Variants did not change the verdicts.** This covers the exponential descent, shaving rules, the "k = number of labels" hypothesis, streaming (0/3 by the pre-registered criterion), and deepening basins multiplicatively (an exponential factor hurts; a saturating one has almost no effect). The neighbour count m changes the model itself: m = 4 collapses, m = 64 helps a little in high dimensions, and no m fixes the shortage of basins.
 - **Speed.** About 95% of the time goes into the neighbour graph, and the graph builder does not change the result. With NN-descent, building 1,024 clusters on a 262k SIFT sample takes 9.1 s, against 14.4 s for FAISS k-means (25 iterations), but the search still costs 3–9× more. In 2-D, `graph="kdtree"` is 4–5× faster than exact FAISS search. For small k, k-means stays faster.
 
+- **Final design and public benchmark.** The final design (m = 48, T(d), curved blade; section 15) was chosen on development data only and then tested on 46 public data sets never used in development (section 16). It ranked last in accuracy among the six methods that take k (k-means, GMM, Ward, spectral, ToMATo, LiftClust). Against k-means it won 2 sets and lost 19, and it lost 7–12 even to ToMATo on the same graph. It was faster than k-means with 10 restarts (median 0.4× the time). On the fresh NYTimes IVF set it matched k-means's search cost (1.016× / 1.003× at recall 0.90 / 0.95).
+
 In short, LiftClust is a reasonable density-based clusterer for non-convex, low-dimensional data. It is not a faster or better k-means.
 
 ### Repository layout
@@ -103,6 +105,7 @@ See section 18 of [docs/results.md](docs/results.md) for every command.
 | 연속 밀도(ToMATo + kNN)보다 나은가 | 꾸준히 낫지는 않음. UMAP 2차원에서만 앞섬 |
 | 변형 (지수 하강, 깎기, 군집 수 = 라벨 수, 스트림, 분지를 곱셈으로 깊게 파기) | 판정을 바꾸지 못함. 스트림은 0/3, 지수형 곱셈은 해롭고 포화형은 거의 영향 없음 |
 | 이웃 수 m | 모형 자체를 바꿈. m = 4는 무너지고, m = 64는 고차원에서 조금 나음. 분지 부족은 어떤 m으로도 해결되지 않음 |
+| 확정 설계의 공개 벤치마크 (46개, 개발에 쓰지 않음) | k를 받는 6개 방법 가운데 정확도 꼴찌입니다. k-means와 1:1에서 이김 2 / 짐 19, 같은 그래프의 ToMATo에게도 7 / 12입니다. 시간은 k-means의 0.4배입니다. IVF는 새 데이터 NYTimes에서 k-means와 거의 같습니다(1.016 / 1.003배) |
 | 속도 | 시간의 95%가 이웃 그래프이고, 그래프 방법은 결과를 바꾸지 않음. NN-descent를 쓰면 k = 1024에서 FAISS k-means보다 빠름 (SIFT 9.1초 대 14.4초). 다만 검색 비용은 3–9배. 2차원에서는 KD-트리가 FAISS 정확 탐색보다 4–5배 빠름 |
 
 **결론:** 볼록하지 않은 저차원 데이터에서는 쓸 만한 밀도 기반 군집법입니다. 그러나 k-means보다 빠르거나 나은 대안은 아닙니다.

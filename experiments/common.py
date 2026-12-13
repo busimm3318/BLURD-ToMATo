@@ -71,11 +71,11 @@ def load(name):
     """(base, queries, exact top-10) as float32 / int64; GloVe rows unit-normalised."""
     import h5py
 
-    f = {"sift": "sift-128-euclidean", "glove": "glove-100-angular"}[name]
+    f = {"sift": "sift-128-euclidean", "glove": "glove-100-angular", "nytimes": "nytimes-256-angular"}[name]
     with h5py.File(os.path.join(DATA, "ann", f"{f}.hdf5")) as h:
         xb, xq, gt = np.asarray(h["train"], dtype=np.float32), np.asarray(h["test"], dtype=np.float32), \
             np.asarray(h["neighbors"][:, :10], dtype=np.int64)
-    if name == "glove":
+    if name in ("glove", "nytimes"):                    # angular: unit rows, so L2 ranks as the cosine does
         xb /= np.linalg.norm(xb, axis=1, keepdims=True) + 1e-12
         xq /= np.linalg.norm(xq, axis=1, keepdims=True) + 1e-12
     return np.ascontiguousarray(xb), np.ascontiguousarray(xq), gt

@@ -21,15 +21,35 @@ Algorithm
     5. shaving           (optional) an element whose kNN density is below alpha times its basin's peak density
                          is labelled noise (-1)
 
-Defaults (eta = 0.05, T = 20) were fixed once on three development mixtures (see docs/results.md).
+Final design (docs/results.md, section 15; the defaults of the LiftClust estimator)
+    m = 48 neighbours (heights and downhill), r = median distance to the 24th neighbour, eta = 0.05,
+    T(d) = round(266.7 d^-1.125) clipped to [1, 80] (80 steps in 2-D, 26 in 8-D, 5 in 32-D, 1 from 100-D up),
+    and the curved blade with lambda = 0.5: a smooth surface u with one Gaussian dent through every kept basin
+    floor (width = the median distance of the basin's members to its floor / sqrt(2), at least r) is subtracted,
+    h = z - lambda u, and the basins of h are merged again. Graph: KD-tree up to 3 dimensions, FAISS exact up to
+    200,000 elements, NN-descent above.
+    These were chosen on development data only, by a rule fixed before the run (experiments/lift_design.py).
+The development defaults (m = 32, eta = 0.05, T = 20, no blade; M and DEFAULTS below) are what the experiments of
+sections 2-14 used; ``lift_cluster`` keeps them so that those experiments reproduce.
 """
 from __future__ import annotations
 
 import numpy as np
 from numba import njit, prange
 
-M = 32
+M = 32                                   # development defaults (sections 2-14)
 DEFAULTS = dict(eta=0.05, T=20)
+FINAL = dict(m=48, eta=0.05, blade=0.5)  # the final design (section 15); T from steps_for(d)
+
+
+def steps_for(d):
+    """Lifting steps of the final design for dimension d: round(266.7 d^-1.125), clipped to [1, 80]."""
+    return int(np.clip(round(266.7 * float(d) ** -1.125), 1, 80))
+
+
+def auto_graph(n, d):
+    """Graph builder of the final design: KD-tree up to 3 dimensions, FAISS exact up to 200,000, NN-descent above."""
+    return "kdtree" if d <= 3 else ("exact" if n <= 200_000 else "nndescent")
 
 
 # --------------------------------------------------------------------------------------------- graph
@@ -276,6 +296,31 @@ def shave(labels, reps, D, alpha):
     return np.where(dens < alpha * dens[reps][labels], -1, labels)
 
 
+# --------------------------------------------------------------------------------------------- curved blade
+
+def _sq(Q, F):
+    return np.maximum((Q * Q).sum(1)[:, None] + (F * F).sum(1)[None, :] - 2 * Q @ F.T, 0)
+
+
+def blade(X, z, labels, reps, r, chunk=50_000):
+    """The curved blade u at every element: one Gaussian dent per basin floor, solved to pass through every floor
+    height; width = the median distance of the basin's members to its floor / sqrt(2), at least r. Least squares
+    when the dent system is singular."""
+    X = np.asarray(X, dtype=np.float64)
+    F = X[reps]
+    s = np.array([np.median(np.sqrt(_sq(X[labels == i], F[i:i + 1])[:, 0])) / np.sqrt(2) for i in range(len(reps))])
+    s = np.maximum(s, r)
+    A = np.exp(-_sq(F, F) / (2 * s[None, :] ** 2))
+    try:
+        a = np.linalg.solve(A, z[reps])
+    except np.linalg.LinAlgError:
+        a = np.linalg.lstsq(A, z[reps], rcond=None)[0]
+    u = np.empty(len(X))
+    for c0 in range(0, len(X), chunk):
+        u[c0:c0 + chunk] = (a[None, :] * np.exp(-_sq(X[c0:c0 + chunk], F) / (2 * s[None, :] ** 2))).sum(1)
+    return u
+
+
 # --------------------------------------------------------------------------------------------- entry points
 
 def lift_cluster(X, k=None, m=M, eta=None, T=None, graph=None, beta=0.0):
@@ -290,7 +335,7 @@ def lift_cluster(X, k=None, m=M, eta=None, T=None, graph=None, beta=0.0):
 
 
 class LiftClust:
-    """Lift clustering with a scikit-learn style interface.
+    """Lift clustering with a scikit-learn style interface. The defaults are the final design (section 15).
 
     Parameters
     ----------
@@ -298,13 +343,17 @@ class LiftClust:
         Number of clusters to keep (exactly this many when the graph has at least as many basins). None cuts the
         persistence diagram at its largest gap.
     n_neighbors : int
-        Size m of the neighbour lists (32).
-    eta, n_steps : float, int
-        Step size (in units of r) and number of lifting steps (0.05, 20).
+        Size m of the neighbour lists (48; at most n - 1).
+    eta : float
+        Step size in units of r (0.05).
+    n_steps : int or "auto"
+        Number of lifting steps T; "auto" = steps_for(d) = round(266.7 d^-1.125) in [1, 80].
+    blade : float
+        lambda of the curved blade (0.5); 0 turns it off (the development version).
     beta : float
         0 for the linear descent; > 0 for the exponential one.
-    graph : {"exact", "kdtree", "hnsw", "nndescent"}
-        How the neighbour graph is built ("kdtree": exact, for low dimensions).
+    graph : {"auto", "exact", "kdtree", "hnsw", "nndescent"}
+        How the neighbour graph is built; "auto" = KD-tree up to 3 dimensions, exact up to 200,000, NN-descent above.
     shave : float
         alpha of the density-ratio shaving; 0 (default) labels every element.
 
@@ -312,29 +361,42 @@ class LiftClust:
     ----------
     labels_ : (n,) int; -1 marks noise when shaving is on
     representatives_ : (K,) indices of each cluster's lowest element
-    heights_ : (n,) lifted heights
+    heights_ : (n,) lifted heights z
+    surface_ : (n,) heights the clusters were read from (z - lambda u with the blade, else z)
     radius_ : the reference radius r
     neighbors_ : (D, I), the neighbour graph
+    n_neighbors_, n_steps_, graph_ : the values used
     """
 
-    def __init__(self, n_clusters=None, n_neighbors=M, eta=DEFAULTS["eta"], n_steps=DEFAULTS["T"], beta=0.0,
-                 graph="exact", shave=0.0):
+    def __init__(self, n_clusters=None, n_neighbors=FINAL["m"], eta=FINAL["eta"], n_steps="auto",
+                 blade=FINAL["blade"], beta=0.0, graph="auto", shave=0.0):
         self.n_clusters = n_clusters
         self.n_neighbors = n_neighbors
         self.eta = eta
         self.n_steps = n_steps
+        self.blade = blade
         self.beta = beta
         self.graph = graph
         self.shave = shave
 
     def fit(self, X, y=None, neighbors=None):
         X = np.asarray(X)
+        n, d = X.shape
+        self.n_neighbors_ = min(self.n_neighbors, n - 1)
+        self.n_steps_ = steps_for(d) if self.n_steps == "auto" else int(self.n_steps)
+        self.graph_ = auto_graph(n, d) if self.graph == "auto" else self.graph
         if neighbors is None:
-            neighbors = knn_graph(X, self.n_neighbors, method=self.graph)
+            neighbors = knn_graph(X, self.n_neighbors_, method=self.graph_)
         D, I = neighbors
+        tie = D.mean(1)
         self.radius_ = reference_radius(D)
-        self.heights_ = lift(D, I, self.radius_, self.n_steps, self.eta, self.beta)
-        labels, reps = merge(self.heights_, I, self.n_clusters, tie=D.mean(1))
+        self.heights_ = lift(D, I, self.radius_, self.n_steps_, self.eta, self.beta)
+        labels, reps = merge(self.heights_, I, self.n_clusters, tie=tie)
+        self.surface_ = self.heights_
+        if self.blade > 0:
+            u = blade(X, self.heights_, labels, reps, self.radius_)
+            self.surface_ = self.heights_ - self.blade * u
+            labels, reps = merge(self.surface_, I, self.n_clusters, tie=tie)
         self.labels_ = shave(labels, reps, D, self.shave)
         self.representatives_ = reps
         self.neighbors_ = (D, I)

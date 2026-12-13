@@ -24,7 +24,7 @@ def test_exactly_k_clusters():
 def test_estimator_matches_function():
     X, _, _ = gmm(3000, 3, 5, sep=5.0, seed=2)
     labels, reps, z = lift_cluster(X, 5)
-    est = LiftClust(n_clusters=5).fit(X)
+    est = LiftClust(n_clusters=5, n_neighbors=32, n_steps=20, blade=0, graph="exact").fit(X)   # development version
     assert np.array_equal(est.labels_, labels)
     assert np.array_equal(est.representatives_, reps)
     assert np.allclose(est.heights_, z)
@@ -97,3 +97,35 @@ def test_gmm_deterministic():
     a = gmm(1000, 4, 3, seed=7)[0]
     b = gmm(1000, 4, 3, seed=7)[0]
     assert np.array_equal(a, b)
+
+
+def test_steps_for_dimension():
+    from liftclust import steps_for
+
+    assert [steps_for(d) for d in (1, 2, 8, 32, 64, 128, 1024)] == [80, 80, 26, 5, 2, 1, 1]
+
+
+def test_final_design_matches_the_scored_pipeline():
+    # the estimator's defaults reproduce what experiments/lift_design.py scored (m 48, T(d), blade 0.5, exact graph)
+    from experiments.lift_blade_grid import bladed
+    from experiments.lift_downhill import lift_path
+    from liftclust import steps_for
+
+    X, y, _ = gmm(3000, 8, 6, sep=2.0, seed=4)
+    est = LiftClust(n_clusters=6, graph="exact").fit(X)
+    assert (est.n_neighbors_, est.n_steps_) == (48, steps_for(8))
+    D, I = knn_graph(X, 48)
+    r = reference_radius(D)
+    z = lift_path(D, I, r, 0.05, steps=steps_for(8))[-1]
+    (_, _), (lab, rep), _ = bladed(X, z, I, 6, D.mean(1), r)
+    assert np.array_equal(est.labels_, lab)
+    assert np.array_equal(est.representatives_, rep)
+
+
+def test_auto_graph_and_small_n():
+    from liftclust import auto_graph
+
+    assert auto_graph(1000, 2) == "kdtree" and auto_graph(1000, 8) == "exact" and auto_graph(300_000, 8) == "nndescent"
+    X, _ = make_blobs(40, centers=2, random_state=0)
+    est = LiftClust(n_clusters=2).fit(X)                      # n - 1 < 48 neighbours: runs, with m = n - 1
+    assert est.n_neighbors_ == 39 and 1 <= len(est.representatives_) <= 2   # fewer basins than k is documented

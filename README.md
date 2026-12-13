@@ -26,11 +26,15 @@ lc.cluster_centers(X)                  # member means, where k-means centers wou
 
 ### How it works
 
-1. **Neighbour graph.** The m = 32 nearest neighbours of every point (FAISS exact search by default; `graph="kdtree"` for exact search in low dimensions, `graph="hnsw"` or `graph="nndescent"` for approximate graphs). A pair closer than r in the lifted space is closer than r in the original space too, so the neighbour lists see every "near" pair: O(n·m) per step instead of O(n²).
-2. **Reference radius.** r = the median distance to the 16th neighbour.
-3. **Lifting.** Start at z = 0. For T = 20 steps, let f_i be the share of i's neighbours with ‖x_i − x_j‖² + (z_i − z_j)² < r², and update z_i += η·r·(1 − 2f_i) with η = 0.05, then centre z. The first step ranks points by density. Later steps stop counting neighbours at a different height as near, which fills small hollows and deepens the main basins. `beta > 0` uses an exponential descent instead.
+The defaults are the final design (section 15 of [docs/results.md](docs/results.md)), chosen on development data by a rule fixed before the run. The experiments of sections 2–14 used the development defaults (m = 32, T = 20, no blade), which `lift_cluster` keeps.
+
+
+1. **Neighbour graph.** The m = 48 nearest neighbours of every point. `graph="auto"` (default) uses a KD-tree up to 3 dimensions, FAISS exact search up to 200,000 points and NN-descent above; `"exact"`, `"kdtree"`, `"hnsw"` and `"nndescent"` can be forced. A pair closer than r in the lifted space is closer than r in the original space too, so the neighbour lists see every "near" pair: O(n·m) per step instead of O(n²).
+2. **Reference radius.** r = the median distance to the (m/2)-th, i.e. 24th, neighbour.
+3. **Lifting.** Start at z = 0. For T(d) = round(266.7·d^−1.125) steps, clipped to [1, 80] (80 in 2-D, 26 in 8-D, 5 in 32-D, 1 from 100-D up), let f_i be the share of i's neighbours with ‖x_i − x_j‖² + (z_i − z_j)² < r², and update z_i += η·r·(1 − 2f_i) with η = 0.05, then centre z. The first step ranks points by density. Later steps stop counting neighbours at a different height as near, which fills small hollows and deepens the main basins. `beta > 0` uses an exponential descent instead.
 4. **Downhill and merge.** Points are processed from lowest to highest, as in ToMATo (Chazal et al. 2013). A point with no lower neighbour starts a basin; any other point joins the basin of its lowest neighbour. Basins are then merged by persistence until exactly k remain, or, without k, the cut is made at the largest gap of the persistence diagram.
-5. **Shaving (optional).** `shave=α` labels as noise every point whose kNN density is below α times the density at its basin's peak.
+5. **Curved blade.** A smooth surface with one Gaussian dent through every kept basin floor is flattened by λ = 0.5 and subtracted from the heights; the basins of the result are merged again. This uncovers clusters hidden inside a large basin (`blade=0` turns it off).
+6. **Shaving (optional).** `shave=α` labels as noise every point whose kNN density is below α times the density at its basin's peak.
 
 `LiftStream` is the incremental version for data that keeps arriving: neighbour lists are updated in place, heights are warm-started, and points leaving a window expire.
 
@@ -67,7 +71,7 @@ python -m experiments.common fetch                 # SIFT1M, GloVe-1.2M for the 
 python -m experiments.lift_tasks report            # verdicts from the stored CSVs
 ```
 
-See section 16 of [docs/results.md](docs/results.md) for every command.
+See section 18 of [docs/results.md](docs/results.md) for every command.
 
 ---
 
@@ -77,11 +81,15 @@ See section 16 of [docs/results.md](docs/results.md) for every command.
 
 ### 알고리즘
 
-1. **이웃 그래프:** 원소마다 가장 가까운 32개를 찾습니다. FAISS 정확 탐색이 기본입니다. 저차원에서는 `graph="kdtree"`(정확 탐색)가 더 빠르고, `graph="hnsw"`나 `"nndescent"`로 근사 그래프를 쓸 수도 있습니다.
-2. **기준 반경 r:** 16번째 이웃까지 거리의 중앙값입니다.
-3. **들어 올리기:** 20스텝 동안 높이를 갱신합니다. 들어 올린 공간에서 r보다 가까운 이웃의 비율을 f라 하면 z += 0.05·r·(1 − 2f)입니다.
+기본값은 확정 설계입니다([docs/results.md](docs/results.md) 15절). 실행 전에 정한 규칙으로, 개발용 데이터에서만 골랐습니다. 2–14절의 실험은 개발 기본값(m = 32, T = 20, 칼날 없음)을 썼고, `lift_cluster` 함수가 이를 유지합니다.
+
+
+1. **이웃 그래프:** 원소마다 가장 가까운 48개를 찾습니다. 기본값 `graph="auto"`는 3차원까지 KD-트리, 20만 개까지 FAISS 정확 탐색, 그보다 많으면 NN-descent를 씁니다.
+2. **기준 반경 r:** 24번째(m/2번째) 이웃까지 거리의 중앙값입니다.
+3. **들어 올리기:** 차원 d에 따라 T(d) = round(266.7·d^−1.125)번(1–80; 2차원 80, 8차원 26, 32차원 5, 100차원 이상 1) 높이를 갱신합니다. 들어 올린 공간에서 r보다 가까운 이웃의 비율을 f라 하면 z += 0.05·r·(1 − 2f)입니다.
 4. **내리막과 병합 (ToMATo):** 분지를 지속성 순으로 합쳐 정확히 k개를 남깁니다. k가 없으면 지속성 도표의 가장 큰 간격에서 자릅니다.
-5. **깎기 (선택):** 밀도가 자기 분지 봉우리의 α배보다 낮은 원소를 잡음으로 둡니다.
+5. **곡면 칼날:** 남은 분지의 바닥마다 오목한 곳을 둔 매끄러운 곡면을 0.5배로 납작하게 해서 높이에서 빼고, 다시 분지를 찾아 합칩니다. 큰 분지 안에 숨은 군집이 드러납니다(`blade=0`이면 끔).
+6. **깎기 (선택):** 밀도가 자기 분지 봉우리의 α배보다 낮은 원소를 잡음으로 둡니다.
 
 데이터가 계속 들어오는 경우에는 `LiftStream`을 씁니다. 이웃 목록을 그 자리에서 고치고, 높이를 이전 값에서 이어서 갱신합니다.
 

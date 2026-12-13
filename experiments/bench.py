@@ -34,7 +34,16 @@ Criteria and expectations (fixed before the run)
     B  IVF, NYTimes: LiftClust's cost at recall 0.90 and 0.95 at most 1.01x k-means's (means over the seeds);
        expected to fail (about 1.5x, as the blade gave in section 14.1).
 
-    python -m experiments.bench fetch | cluster | ivf | report
+Amendment (before the NYTimes rows were re-run; the first NYTimes rows are kept in bench_ivf_nytimes_invalid.csv)
+    The first run gave recall@10 that fell as more cells were probed (k-means 0.68 at nprobe 8, 0.40 at 256), which a
+    correct setup cannot do. NYTimes holds 239 all-zero base vectors and 9 all-zero queries; unit-normalised they stay
+    at the origin, at L2 distance 1 from every query, nearer than most true neighbours (median cosine of the 10th
+    neighbour 0.39), so they crowd the results. They are now removed (the file's ground truth never lists them; it is
+    renumbered). With the remaining duplicates, 13.5 % of the queries have a tie at the 10th place, so index-based
+    recall tops out near 0.99; nprobe 512 and 1024 are added for NYTimes so that recall 0.95 can be reached. SIFT and
+    GloVe are unchanged.
+
+    python -m experiments.bench fetch | cluster | ivf [datasets...] | report
 """
 from __future__ import annotations
 
@@ -209,7 +218,7 @@ def ivf(out=OUT["ivf"], datasets=("nytimes", "sift", "glove")):
     """Part B; resumable: (dataset, seed, method) rows already in `out` are kept."""
     import faiss
 
-    from experiments.common import NLIST, evaluate, load, prefix
+    from experiments.common import NLIST, NPROBES, evaluate, load, prefix
     from liftclust import LiftClust
 
     LiftClust(n_clusters=3).fit(np.random.default_rng(0).normal(size=(3000, 8)))
@@ -237,7 +246,8 @@ def ivf(out=OUT["ivf"], datasets=("nytimes", "sift", "glove")):
                     C = est.cluster_centers(X64).astype(np.float32)
                     info = dict(graph=est.graph_, m=est.n_neighbors_, T=est.n_steps_)
                 secs = time.perf_counter() - t0
-                for row in evaluate(xb, xq, gt, np.ascontiguousarray(C, dtype=np.float32)):
+                probes = NPROBES + ((512, 1024) if name == "nytimes" else ())
+                for row in evaluate(xb, xq, gt, np.ascontiguousarray(C, dtype=np.float32), nprobes=probes):
                     rows.append(dict(dataset=name, seed=seed, method=method, train_seconds=secs, lists=len(C),
                                      **info, **row))
                 print(name, seed, f"{method:10s} {secs:6.1f}s, {len(C)} lists {info}", flush=True)
@@ -286,4 +296,8 @@ def report():
 
 
 if __name__ == "__main__":
-    {"fetch": fetch, "cluster": cluster, "ivf": ivf, "report": report}[sys.argv[1] if len(sys.argv) > 1 else "report"]()
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "report"
+    if cmd == "ivf" and len(sys.argv) > 2:
+        ivf(datasets=tuple(sys.argv[2:]))
+    else:
+        {"fetch": fetch, "cluster": cluster, "ivf": ivf, "report": report}[cmd]()

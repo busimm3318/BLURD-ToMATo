@@ -75,6 +75,14 @@ def load(name):
     with h5py.File(os.path.join(DATA, "ann", f"{f}.hdf5")) as h:
         xb, xq, gt = np.asarray(h["train"], dtype=np.float32), np.asarray(h["test"], dtype=np.float32), \
             np.asarray(h["neighbors"][:, :10], dtype=np.int64)
+    if name == "nytimes":
+        # 239 base rows and 9 queries are all zeros. Unit-normalised they stay at the origin, at L2 distance 1 from
+        # every query, nearer than most true neighbours (median cosine of the 10th 0.39), so they crowd the results
+        # and recall falls as more cells are probed. They are removed and the ground truth (which never lists them)
+        # is renumbered.
+        kb, kq = np.linalg.norm(xb, axis=1) > 0, np.linalg.norm(xq, axis=1) > 0
+        new = np.cumsum(kb) - 1
+        xb, xq, gt = xb[kb], xq[kq], new[gt[kq]]
     if name in ("glove", "nytimes"):                    # angular: unit rows, so L2 ranks as the cosine does
         xb /= np.linalg.norm(xb, axis=1, keepdims=True) + 1e-12
         xq /= np.linalg.norm(xq, axis=1, keepdims=True) + 1e-12
@@ -104,7 +112,7 @@ def prepare(name, seed):
     np.save(p + "-C0.npy", C0)
 
 
-def evaluate(xb, xq, gt, C):
+def evaluate(xb, xq, gt, C, nprobes=NPROBES):
     """IVF-Flat with centroids C: one row per nprobe (recall@10, vectors scanned, query time) plus list stats."""
     import faiss
 
@@ -121,7 +129,7 @@ def evaluate(xb, xq, gt, C):
     base = dict(add_seconds=add_s, mse=float(D.mean()), imbalance=float(index.invlists.imbalance_factor()),
                 empty_lists=int((sizes == 0).sum()), max_list=int(sizes.max()))
     rows = []
-    for nprobe in NPROBES:
+    for nprobe in nprobes:
         if nprobe > k:
             continue
         index.nprobe = nprobe

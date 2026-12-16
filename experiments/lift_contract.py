@@ -181,6 +181,30 @@ def fresh(out=None):
     return rows
 
 
+def fresh_control(out=os.path.join(RESULTS, "lift_contract_fresh_meanshift.csv")):
+    """Post hoc, not pre-registered: no mean-shift setting passed the development guard (every one lost more than
+    0.10 on varied), so H2 could not be run as planned. The two best-scoring mean-shift settings on the development
+    data are run on the same unused data to see what the lift adds there."""
+    configs = [("mean shift", 5, 0.5), ("mean shift", 2, 1.0)]
+    rows = []
+    for p in le.STAGE2:
+        X, y = le._load(p)
+        if (y == 0).any():
+            continue
+        for c, v in run_set(X, y, configs).items():
+            rows.append(dict(arm="benchmark", data=p, config=c, ari=v))
+        pd.DataFrame(rows).to_csv(out, index=False)
+    for d in ld.D_CHECK:
+        for level in ld.LEVELS:
+            for seed in SEEDS_FRESH:
+                X, y, *_ = ld.make(d, level, seed)
+                for c, v in run_set(X, y, configs).items():
+                    rows.append(dict(arm="synthetic", data=f"d{d}-{level}-{seed}", config=c, ari=v))
+        print("control", d, flush=True)
+        pd.DataFrame(rows).to_csv(out, index=False)
+    return rows
+
+
 def _versus(A, a, b, rng):
     diff = (A[a] - A[b]).to_numpy()
     boot = rng.choice(diff, size=(10_000, len(diff)), replace=True).mean(1)
@@ -199,21 +223,34 @@ def report():
     cols = ["final"] + [c for c in chosen.values() if c]
     print(df[df.part == "S1"].pivot_table(index="d", columns="config", values="ari")[cols].round(3).to_string())
     print(A.loc["S2", cols].round(3).to_string())
-    if not os.path.exists(OUT["fresh"]) or None in chosen.values():
+    if not os.path.exists(OUT["fresh"]):
         return
     F = pd.read_csv(OUT["fresh"]).pivot_table(index=["arm", "data"], columns="config", values="ari")
     lf, ms = chosen["lift-filtered"], chosen["mean shift"]
-    print(F.groupby(level="arm")[["final", lf, ms, "k-means"]].mean().round(3).to_string())
+    print(F.groupby(level="arm")[["final", lf, "k-means"]].mean().round(3).to_string())
     rng = np.random.default_rng(0)
     m, lo, hi, w, ti, l_ = _versus(F, lf, "final", rng)
     print(f"H1 {lf} vs final: {m:+.3f} ({lo:+.3f} .. {hi:+.3f}); win/tie/loss {w}/{ti}/{l_} -> "
           f"{m >= 0.02 and lo > 0 and w > l_}")
-    m, lo, hi, w, ti, l_ = _versus(F, lf, ms, rng)
-    print(f"H2 {lf} vs {ms}: {m:+.3f} ({lo:+.3f} .. {hi:+.3f}); win/tie/loss {w}/{ti}/{l_} -> {lo > 0 and w > l_}")
+    if ms is None:
+        print("H2: no mean-shift setting passed the development guard, so H2 cannot be run as pre-registered")
+    else:
+        m, lo, hi, w, ti, l_ = _versus(F, lf, ms, rng)
+        print(f"H2 {lf} vs {ms}: {m:+.3f} ({lo:+.3f} .. {hi:+.3f}); win/tie/loss {w}/{ti}/{l_} -> {lo > 0 and w > l_}")
     s = F.loc["synthetic"].copy()
     s["d"] = s.index.str.extract(r"d(\d+)-", expand=False).astype(int).values
-    print(s.groupby("d")[["final", lf, ms, "k-means"]].mean().round(3).to_string())
+    print(s.groupby("d")[["final", lf, "k-means"]].mean().round(3).to_string())
+    pc = os.path.join(RESULTS, "lift_contract_fresh_meanshift.csv")
+    if os.path.exists(pc):
+        C = pd.read_csv(pc).pivot_table(index=["arm", "data"], columns="config", values="ari")
+        J = F[[lf, "final", "k-means"]].join(C.drop(columns="final"), how="inner")
+        print("post hoc (not pre-registered):")
+        print(J.groupby(level="arm").mean().round(3).to_string())
+        for c in C.columns.drop("final"):
+            m, lo, hi, w, ti, l_ = _versus(J, lf, c, rng)
+            print(f"  {lf} vs {c}: {m:+.3f} ({lo:+.3f} .. {hi:+.3f}); win/tie/loss {w}/{ti}/{l_}")
 
 
 if __name__ == "__main__":
-    {"dev": dev, "fresh": fresh, "report": report}[sys.argv[1] if len(sys.argv) > 1 else "report"]()
+    {"dev": dev, "fresh": fresh, "fresh_control": fresh_control, "report": report}[
+        sys.argv[1] if len(sys.argv) > 1 else "report"]()

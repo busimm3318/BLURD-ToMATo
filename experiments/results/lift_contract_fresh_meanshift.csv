@@ -1,0 +1,283 @@
+arm,data,config,ari
+benchmark,uci/ecoli,final,0.5890140542743246
+benchmark,uci/ecoli,mean shift M5 a0.5,0.6900028561240366
+benchmark,uci/ecoli,mean shift M2 a1,0.6900028561240366
+benchmark,uci/glass,final,-0.007002658613452278
+benchmark,uci/glass,mean shift M5 a0.5,0.15205954941460584
+benchmark,uci/glass,mean shift M2 a1,0.15205954941460584
+benchmark,uci/ionosphere,final,0.0018903284513389375
+benchmark,uci/ionosphere,mean shift M5 a0.5,0.0024620434961017644
+benchmark,uci/ionosphere,mean shift M2 a1,-0.0114328530141853
+benchmark,uci/sonar,final,0.0
+benchmark,uci/sonar,mean shift M5 a0.5,-0.003966098788017379
+benchmark,uci/sonar,mean shift M2 a1,-0.003966098788017379
+benchmark,uci/statlog,final,0.41979397613586167
+benchmark,uci/statlog,mean shift M5 a0.5,0.47282441671330055
+benchmark,uci/statlog,mean shift M2 a1,0.5046907459129513
+benchmark,uci/wdbc,final,0.5071395883857673
+benchmark,uci/wdbc,mean shift M5 a0.5,0.41492593763252317
+benchmark,uci/wdbc,mean shift M2 a1,-0.02399580879774088
+benchmark,uci/wine,final,0.37652322288858947
+benchmark,uci/wine,mean shift M5 a0.5,0.36757432175756977
+benchmark,uci/wine,mean shift M2 a1,0.36757432175756977
+benchmark,uci/yeast,final,0.08752286178555652
+benchmark,uci/yeast,mean shift M5 a0.5,0.1472870272693372
+benchmark,uci/yeast,mean shift M2 a1,0.13595147097074253
+benchmark,g2mg/g2mg_2_10,final,1.0
+benchmark,g2mg/g2mg_2_10,mean shift M5 a0.5,1.0
+benchmark,g2mg/g2mg_2_10,mean shift M2 a1,1.0
+benchmark,g2mg/g2mg_2_30,final,0.9805546181228159
+benchmark,g2mg/g2mg_2_30,mean shift M5 a0.5,0.97090348762122
+benchmark,g2mg/g2mg_2_30,mean shift M2 a1,0.9441341349977652
+benchmark,g2mg/g2mg_2_50,final,0.6872567597005392
+benchmark,g2mg/g2mg_2_50,mean shift M5 a0.5,0.6647626837257319
+benchmark,g2mg/g2mg_2_50,mean shift M2 a1,0.5520774774554643
+benchmark,g2mg/g2mg_2_70,final,0.5065808082609667
+benchmark,g2mg/g2mg_2_70,mean shift M5 a0.5,0.0007546265328861039
+benchmark,g2mg/g2mg_2_70,mean shift M2 a1,0.0003428611550836752
+benchmark,g2mg/g2mg_8_10,final,1.0
+benchmark,g2mg/g2mg_8_10,mean shift M5 a0.5,1.0
+benchmark,g2mg/g2mg_8_10,mean shift M2 a1,1.0
+benchmark,g2mg/g2mg_8_30,final,0.9593851042122971
+benchmark,g2mg/g2mg_8_30,mean shift M5 a0.5,0.9574720529425982
+benchmark,g2mg/g2mg_8_30,mean shift M2 a1,0.9574720529425982
+benchmark,g2mg/g2mg_8_50,final,0.28297980197836176
+benchmark,g2mg/g2mg_8_50,mean shift M5 a0.5,0.6921256074243329
+benchmark,g2mg/g2mg_8_50,mean shift M2 a1,0.6921256447357125
+benchmark,g2mg/g2mg_8_70,final,0.044301426358227786
+benchmark,g2mg/g2mg_8_70,mean shift M5 a0.5,0.18015438327325242
+benchmark,g2mg/g2mg_8_70,mean shift M2 a1,0.159232977450898
+benchmark,g2mg/g2mg_32_10,final,1.0
+benchmark,g2mg/g2mg_32_10,mean shift M5 a0.5,1.0
+benchmark,g2mg/g2mg_32_10,mean shift M2 a1,1.0
+benchmark,g2mg/g2mg_32_30,final,0.8533869803586035
+benchmark,g2mg/g2mg_32_30,mean shift M5 a0.5,0.9327760365844118
+benchmark,g2mg/g2mg_32_30,mean shift M2 a1,0.9422363381931159
+benchmark,g2mg/g2mg_32_50,final,0.10278845013882232
+benchmark,g2mg/g2mg_32_50,mean shift M5 a0.5,0.29030510999658954
+benchmark,g2mg/g2mg_32_50,mean shift M2 a1,0.614750084251026
+benchmark,g2mg/g2mg_32_70,final,0.00596478076498182
+benchmark,g2mg/g2mg_32_70,mean shift M5 a0.5,9.556500012098207e-05
+benchmark,g2mg/g2mg_32_70,mean shift M2 a1,5.8928939547245576e-05
+benchmark,g2mg/g2mg_128_10,final,1.0
+benchmark,g2mg/g2mg_128_10,mean shift M5 a0.5,1.0
+benchmark,g2mg/g2mg_128_10,mean shift M2 a1,1.0
+benchmark,g2mg/g2mg_128_30,final,0.003571456688853872
+benchmark,g2mg/g2mg_128_30,mean shift M5 a0.5,0.934664280205002
+benchmark,g2mg/g2mg_128_30,mean shift M2 a1,0.929005273637589
+benchmark,g2mg/g2mg_128_50,final,0.00174716883374331
+benchmark,g2mg/g2mg_128_50,mean shift M5 a0.5,0.39769435138657017
+benchmark,g2mg/g2mg_128_50,mean shift M2 a1,0.4900328334765259
+benchmark,g2mg/g2mg_128_70,final,1.326960164821722e-05
+benchmark,g2mg/g2mg_128_70,mean shift M5 a0.5,0.0016193290321448374
+benchmark,g2mg/g2mg_128_70,mean shift M2 a1,0.008243068367735614
+benchmark,h2mg/h2mg_2_10,final,1.0
+benchmark,h2mg/h2mg_2_10,mean shift M5 a0.5,1.0
+benchmark,h2mg/h2mg_2_10,mean shift M2 a1,1.0
+benchmark,h2mg/h2mg_2_30,final,0.787899570861216
+benchmark,h2mg/h2mg_2_30,mean shift M5 a0.5,0.7035535483742753
+benchmark,h2mg/h2mg_2_30,mean shift M2 a1,0.7638018680580626
+benchmark,h2mg/h2mg_2_50,final,0.4643762405609944
+benchmark,h2mg/h2mg_2_50,mean shift M5 a0.5,0.5333569442923223
+benchmark,h2mg/h2mg_2_50,mean shift M2 a1,0.4101180796856351
+benchmark,h2mg/h2mg_2_70,final,0.3041095663524969
+benchmark,h2mg/h2mg_2_70,mean shift M5 a0.5,0.33731070535632274
+benchmark,h2mg/h2mg_2_70,mean shift M2 a1,0.13810208809853575
+benchmark,h2mg/h2mg_8_10,final,0.9980468745347939
+benchmark,h2mg/h2mg_8_10,mean shift M5 a0.5,0.9941463484469764
+benchmark,h2mg/h2mg_8_10,mean shift M2 a1,0.9921989478352735
+benchmark,h2mg/h2mg_8_30,final,0.7844339506923715
+benchmark,h2mg/h2mg_8_30,mean shift M5 a0.5,0.7569853412058379
+benchmark,h2mg/h2mg_8_30,mean shift M2 a1,0.753588546235517
+benchmark,h2mg/h2mg_8_50,final,0.5844842780357264
+benchmark,h2mg/h2mg_8_50,mean shift M5 a0.5,0.5681637384161798
+benchmark,h2mg/h2mg_8_50,mean shift M2 a1,0.568163676420093
+benchmark,h2mg/h2mg_8_70,final,0.43424265996904055
+benchmark,h2mg/h2mg_8_70,mean shift M5 a0.5,0.4342415713792172
+benchmark,h2mg/h2mg_8_70,mean shift M2 a1,0.4026366446676552
+benchmark,h2mg/h2mg_32_10,final,0.9980468745347939
+benchmark,h2mg/h2mg_32_10,mean shift M5 a0.5,0.9941463484469764
+benchmark,h2mg/h2mg_32_10,mean shift M2 a1,0.9921989478352735
+benchmark,h2mg/h2mg_32_30,final,0.7167281791498669
+benchmark,h2mg/h2mg_32_30,mean shift M5 a0.5,0.8194318381013531
+benchmark,h2mg/h2mg_32_30,mean shift M2 a1,0.8053411775908134
+benchmark,h2mg/h2mg_32_50,final,5.3432257751725046e-05
+benchmark,h2mg/h2mg_32_50,mean shift M5 a0.5,0.6086355137953565
+benchmark,h2mg/h2mg_32_50,mean shift M2 a1,0.6132184728967565
+benchmark,h2mg/h2mg_32_70,final,0.0002372843847289531
+benchmark,h2mg/h2mg_32_70,mean shift M5 a0.5,0.47239879051937417
+benchmark,h2mg/h2mg_32_70,mean shift M2 a1,0.4737429609924627
+benchmark,h2mg/h2mg_128_10,final,0.9902534554826183
+benchmark,h2mg/h2mg_128_10,mean shift M5 a0.5,0.9921989478352735
+benchmark,h2mg/h2mg_128_10,mean shift M2 a1,0.9766884420303332
+benchmark,h2mg/h2mg_128_30,final,0.09615760181472019
+benchmark,h2mg/h2mg_128_30,mean shift M5 a0.5,0.8035882850744799
+benchmark,h2mg/h2mg_128_30,mean shift M2 a1,0.800088497992757
+benchmark,h2mg/h2mg_128_50,final,0.004214157555549657
+benchmark,h2mg/h2mg_128_50,mean shift M5 a0.5,0.5964994363353455
+benchmark,h2mg/h2mg_128_50,mean shift M2 a1,0.5934836980564813
+benchmark,h2mg/h2mg_128_70,final,0.0024259670173966755
+benchmark,h2mg/h2mg_128_70,mean shift M5 a0.5,0.45509807738722335
+benchmark,h2mg/h2mg_128_70,mean shift M2 a1,0.4564147710373781
+synthetic,d3-easy-200,final,0.9869796728537469
+synthetic,d3-easy-200,mean shift M5 a0.5,0.8773245734810179
+synthetic,d3-easy-200,mean shift M2 a1,0.9861281180854142
+synthetic,d3-easy-201,final,0.9884393819424263
+synthetic,d3-easy-201,mean shift M5 a0.5,0.8784447630160603
+synthetic,d3-easy-201,mean shift M2 a1,0.8867334644030104
+synthetic,d3-easy-202,final,0.9882619661838171
+synthetic,d3-easy-202,mean shift M5 a0.5,0.8752680867333836
+synthetic,d3-easy-202,mean shift M2 a1,0.9857081177004335
+synthetic,d3-medium-200,final,0.8569025857155119
+synthetic,d3-medium-200,mean shift M5 a0.5,0.8384479392687854
+synthetic,d3-medium-200,mean shift M2 a1,0.8441505000497611
+synthetic,d3-medium-201,final,0.8722442103004188
+synthetic,d3-medium-201,mean shift M5 a0.5,0.7132969980572083
+synthetic,d3-medium-201,mean shift M2 a1,0.686986545837219
+synthetic,d3-medium-202,final,0.877957680932992
+synthetic,d3-medium-202,mean shift M5 a0.5,0.5376160683083774
+synthetic,d3-medium-202,mean shift M2 a1,0.6798291588343676
+synthetic,d3-hard-200,final,0.6559151331979232
+synthetic,d3-hard-200,mean shift M5 a0.5,0.5470828623650335
+synthetic,d3-hard-200,mean shift M2 a1,0.5727917399564794
+synthetic,d3-hard-201,final,0.6019132410208001
+synthetic,d3-hard-201,mean shift M5 a0.5,0.4930794964410063
+synthetic,d3-hard-201,mean shift M2 a1,0.4566897810257864
+synthetic,d3-hard-202,final,0.40148837313417707
+synthetic,d3-hard-202,mean shift M5 a0.5,0.35726889349336416
+synthetic,d3-hard-202,mean shift M2 a1,0.3314918143072273
+synthetic,d6-easy-200,final,0.9883164089843355
+synthetic,d6-easy-200,mean shift M5 a0.5,0.9878629362090041
+synthetic,d6-easy-200,mean shift M2 a1,0.9875424473148928
+synthetic,d6-easy-201,final,0.9890134670287221
+synthetic,d6-easy-201,mean shift M5 a0.5,0.9881409255136462
+synthetic,d6-easy-201,mean shift M2 a1,0.9884652061584226
+synthetic,d6-easy-202,final,0.9885945768662984
+synthetic,d6-easy-202,mean shift M5 a0.5,0.9903640929375189
+synthetic,d6-easy-202,mean shift M2 a1,0.9897377480792621
+synthetic,d6-medium-200,final,0.7942962848595042
+synthetic,d6-medium-200,mean shift M5 a0.5,0.8858540631598546
+synthetic,d6-medium-200,mean shift M2 a1,0.8838547231209086
+synthetic,d6-medium-201,final,0.7809706868206322
+synthetic,d6-medium-201,mean shift M5 a0.5,0.8856522231565511
+synthetic,d6-medium-201,mean shift M2 a1,0.8883723421346367
+synthetic,d6-medium-202,final,0.8198584596529788
+synthetic,d6-medium-202,mean shift M5 a0.5,0.8243456403513928
+synthetic,d6-medium-202,mean shift M2 a1,0.8224843834467604
+synthetic,d6-hard-200,final,0.7199902211472947
+synthetic,d6-hard-200,mean shift M5 a0.5,0.7213965673113272
+synthetic,d6-hard-200,mean shift M2 a1,0.7197256016749416
+synthetic,d6-hard-201,final,0.653323431116523
+synthetic,d6-hard-201,mean shift M5 a0.5,0.7168672994974348
+synthetic,d6-hard-201,mean shift M2 a1,0.6687328631249606
+synthetic,d6-hard-202,final,0.6994931459091146
+synthetic,d6-hard-202,mean shift M5 a0.5,0.689123472666648
+synthetic,d6-hard-202,mean shift M2 a1,0.6825938533011406
+synthetic,d12-easy-200,final,0.9866535243243381
+synthetic,d12-easy-200,mean shift M5 a0.5,0.9864308874194729
+synthetic,d12-easy-200,mean shift M2 a1,0.9867548012489107
+synthetic,d12-easy-201,final,0.9852853396948633
+synthetic,d12-easy-201,mean shift M5 a0.5,0.9883518565894526
+synthetic,d12-easy-201,mean shift M2 a1,0.9885681262547092
+synthetic,d12-easy-202,final,0.9837696302618476
+synthetic,d12-easy-202,mean shift M5 a0.5,0.9868208982138822
+synthetic,d12-easy-202,mean shift M2 a1,0.9861558438559493
+synthetic,d12-medium-200,final,0.6397312460315829
+synthetic,d12-medium-200,mean shift M5 a0.5,0.888731772029076
+synthetic,d12-medium-200,mean shift M2 a1,0.8865743307728311
+synthetic,d12-medium-201,final,0.7552047352482136
+synthetic,d12-medium-201,mean shift M5 a0.5,0.8900402034581768
+synthetic,d12-medium-201,mean shift M2 a1,0.8899689912909156
+synthetic,d12-medium-202,final,0.7757244604139752
+synthetic,d12-medium-202,mean shift M5 a0.5,0.8927704560730442
+synthetic,d12-medium-202,mean shift M2 a1,0.8894062641654591
+synthetic,d12-hard-200,final,0.5014463889047317
+synthetic,d12-hard-200,mean shift M5 a0.5,0.7278990124961418
+synthetic,d12-hard-200,mean shift M2 a1,0.6885501436235183
+synthetic,d12-hard-201,final,0.47105942900497616
+synthetic,d12-hard-201,mean shift M5 a0.5,0.7254765077196725
+synthetic,d12-hard-201,mean shift M2 a1,0.7171423980744673
+synthetic,d12-hard-202,final,0.5013372838893915
+synthetic,d12-hard-202,mean shift M5 a0.5,0.7308427777491162
+synthetic,d12-hard-202,mean shift M2 a1,0.698426461400783
+synthetic,d24-easy-200,final,0.9597733611125038
+synthetic,d24-easy-200,mean shift M5 a0.5,0.9874882879191663
+synthetic,d24-easy-200,mean shift M2 a1,0.9871520739351975
+synthetic,d24-easy-201,final,0.959379479452861
+synthetic,d24-easy-201,mean shift M5 a0.5,0.9894259455838327
+synthetic,d24-easy-201,mean shift M2 a1,0.9885408574422578
+synthetic,d24-easy-202,final,0.9708164303232065
+synthetic,d24-easy-202,mean shift M5 a0.5,0.9877772422666443
+synthetic,d24-easy-202,mean shift M2 a1,0.9870986254749721
+synthetic,d24-medium-200,final,0.6805984615794399
+synthetic,d24-medium-200,mean shift M5 a0.5,0.8893283152264215
+synthetic,d24-medium-200,mean shift M2 a1,0.8846985507846857
+synthetic,d24-medium-201,final,0.6546874621683962
+synthetic,d24-medium-201,mean shift M5 a0.5,0.8866514698299974
+synthetic,d24-medium-201,mean shift M2 a1,0.8838670484919227
+synthetic,d24-medium-202,final,0.7539115138787246
+synthetic,d24-medium-202,mean shift M5 a0.5,0.8869399798479863
+synthetic,d24-medium-202,mean shift M2 a1,0.8851778669167752
+synthetic,d24-hard-200,final,0.26907922364883663
+synthetic,d24-hard-200,mean shift M5 a0.5,0.7163339164746454
+synthetic,d24-hard-200,mean shift M2 a1,0.7139219242124455
+synthetic,d24-hard-201,final,0.13750870033028162
+synthetic,d24-hard-201,mean shift M5 a0.5,0.7225042587696627
+synthetic,d24-hard-201,mean shift M2 a1,0.7235635172083199
+synthetic,d24-hard-202,final,0.18035315651504133
+synthetic,d24-hard-202,mean shift M5 a0.5,0.7181301389909706
+synthetic,d24-hard-202,mean shift M2 a1,0.7171183473083468
+synthetic,d48-easy-200,final,0.9067826361986593
+synthetic,d48-easy-200,mean shift M5 a0.5,0.9723020481566395
+synthetic,d48-easy-200,mean shift M2 a1,0.9698739176484219
+synthetic,d48-easy-201,final,0.696164207869791
+synthetic,d48-easy-201,mean shift M5 a0.5,0.9730650767158617
+synthetic,d48-easy-201,mean shift M2 a1,0.9754925083165491
+synthetic,d48-easy-202,final,0.9112344991634533
+synthetic,d48-easy-202,mean shift M5 a0.5,0.9728962495354981
+synthetic,d48-easy-202,mean shift M2 a1,0.9709164497580999
+synthetic,d48-medium-200,final,0.3753106159606961
+synthetic,d48-medium-200,mean shift M5 a0.5,0.8798425877112002
+synthetic,d48-medium-200,mean shift M2 a1,0.8813725316900697
+synthetic,d48-medium-201,final,0.30948484757265615
+synthetic,d48-medium-201,mean shift M5 a0.5,0.8739458310462519
+synthetic,d48-medium-201,mean shift M2 a1,0.8744748880911428
+synthetic,d48-medium-202,final,0.27270088836810136
+synthetic,d48-medium-202,mean shift M5 a0.5,0.8813275116447168
+synthetic,d48-medium-202,mean shift M2 a1,0.8772174046142316
+synthetic,d48-hard-200,final,0.041707823837298395
+synthetic,d48-hard-200,mean shift M5 a0.5,0.6728043448332509
+synthetic,d48-hard-200,mean shift M2 a1,0.6507559607770879
+synthetic,d48-hard-201,final,0.0403034349136425
+synthetic,d48-hard-201,mean shift M5 a0.5,0.5616078140792155
+synthetic,d48-hard-201,mean shift M2 a1,0.5983620257709362
+synthetic,d48-hard-202,final,0.017834352068630148
+synthetic,d48-hard-202,mean shift M5 a0.5,0.6507510189847299
+synthetic,d48-hard-202,mean shift M2 a1,0.6676323866782893
+synthetic,d96-easy-200,final,0.43853459485418256
+synthetic,d96-easy-200,mean shift M5 a0.5,0.9572045435966734
+synthetic,d96-easy-200,mean shift M2 a1,0.9472150219666253
+synthetic,d96-easy-201,final,0.39990867727574175
+synthetic,d96-easy-201,mean shift M5 a0.5,0.9616136367787289
+synthetic,d96-easy-201,mean shift M2 a1,0.9657690697629939
+synthetic,d96-easy-202,final,0.42772351517681406
+synthetic,d96-easy-202,mean shift M5 a0.5,0.9643642850037619
+synthetic,d96-easy-202,mean shift M2 a1,0.9623998407725479
+synthetic,d96-medium-200,final,0.06500657587579474
+synthetic,d96-medium-200,mean shift M5 a0.5,0.8484231849516564
+synthetic,d96-medium-200,mean shift M2 a1,0.8590663146475288
+synthetic,d96-medium-201,final,0.05659483764060638
+synthetic,d96-medium-201,mean shift M5 a0.5,0.8514045248167675
+synthetic,d96-medium-201,mean shift M2 a1,0.8602076219062069
+synthetic,d96-medium-202,final,0.12311734913360918
+synthetic,d96-medium-202,mean shift M5 a0.5,0.8531279857714034
+synthetic,d96-medium-202,mean shift M2 a1,0.8639219776713577
+synthetic,d96-hard-200,final,0.002043343625750612
+synthetic,d96-hard-200,mean shift M5 a0.5,0.5747961058731426
+synthetic,d96-hard-200,mean shift M2 a1,0.6123342286284537
+synthetic,d96-hard-201,final,0.005435019832470619
+synthetic,d96-hard-201,mean shift M5 a0.5,0.5797213370420572
+synthetic,d96-hard-201,mean shift M2 a1,0.597343238737019
+synthetic,d96-hard-202,final,0.0006962916355876159
+synthetic,d96-hard-202,mean shift M5 a0.5,0.5794186447699579
+synthetic,d96-hard-202,mean shift M2 a1,0.614497755006994

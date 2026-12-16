@@ -1,5 +1,7 @@
 """Exploration: the 54 held-out synthetic sets of section 12.1 (development data by now), the variants of section 15.4
 next to standard methods. Not a test: "move + project" is the best of six candidates chosen on these same sets.
+HDBSCAN (min_cluster_size n / 2k, noise reassigned) scored 0.000 on all nine 24-D sets and took minutes per run, so it
+is not run from 48-D up (rows for 24-D sets finished before that change keep it).
 
     python experiments/explore/s1_compare.py
 """
@@ -44,7 +46,8 @@ def main():
                                             .fit_predict(X))[0]
                 D, I = lc.knn_graph(X, 48)
                 res["ToMATo"] = lc.scores(y, lc.merge(np.log(D.mean(1) + 1e-300), I, k)[0])[0]
-                res["HDBSCAN (n/2k)"] = lc.scores(y, neck._hdbscan(X, max(5, len(X) // (2 * k))))[0]
+                if d < 24:                       # 0.000 on every 24-D set and minutes per run above: not run
+                    res["HDBSCAN (n/2k)"] = lc.scores(y, neck._hdbscan(X, max(5, len(X) // (2 * k))))[0]
                 for c, v in res.items():
                     rows.append(dict(data=name, d=d, level=level, seed=seed, method=c, ari=v))
                 print(name, f"{time.time() - t0:.0f}s", {c: round(v, 3) for c, v in res.items()}, flush=True)

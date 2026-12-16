@@ -1,0 +1,2257 @@
+data,kind,n,d,k,denoiser,rounds,used,clusterer,ari
+shape-50000,shapes,1500,2,2,none,-,0,LiftClust v1,1.0
+shape-50000,shapes,1500,2,2,none,-,0,HDBSCAN,1.0
+shape-50000,shapes,1500,2,2,none,-,0,spectral,1.0
+shape-50000,shapes,1500,2,2,kNN-smoothing,-,4,LiftClust v1,1.0
+shape-50000,shapes,1500,2,2,kNN-smoothing,-,4,HDBSCAN,0.01409916464720651
+shape-50000,shapes,1500,2,2,kNN-smoothing,-,4,spectral,0.19661221712932736
+shape-50000,shapes,1500,2,2,lift move,T(d),80,LiftClust v1,0.12529247259857554
+shape-50000,shapes,1500,2,2,lift move,T(d),80,HDBSCAN,0.04319444243406349
+shape-50000,shapes,1500,2,2,lift move,T(d),80,spectral,0.033484202270445934
+shape-50000,shapes,1500,2,2,lift move,auto 0.0,0,LiftClust v1,1.0
+shape-50000,shapes,1500,2,2,lift move,auto 0.0,0,HDBSCAN,1.0
+shape-50000,shapes,1500,2,2,lift move,auto 0.0,0,spectral,1.0
+shape-50000,shapes,1500,2,2,BMS,T(d),80,LiftClust v1,0.43403475215426124
+shape-50000,shapes,1500,2,2,BMS,T(d),80,HDBSCAN,0.03171606799775349
+shape-50000,shapes,1500,2,2,BMS,T(d),80,spectral,0.2160179104966273
+shape-50000,shapes,1500,2,2,BMS,auto 0.0,0,LiftClust v1,1.0
+shape-50000,shapes,1500,2,2,BMS,auto 0.0,0,HDBSCAN,1.0
+shape-50000,shapes,1500,2,2,BMS,auto 0.0,0,spectral,1.0
+shape-50000,shapes,1500,2,2,MBMS,T(d),80,LiftClust v1,1.0
+shape-50000,shapes,1500,2,2,MBMS,T(d),80,HDBSCAN,0.019378935224359566
+shape-50000,shapes,1500,2,2,MBMS,T(d),80,spectral,1.0
+shape-50000,shapes,1500,2,2,MBMS,auto 0.0,0,LiftClust v1,1.0
+shape-50000,shapes,1500,2,2,MBMS,auto 0.0,0,HDBSCAN,1.0
+shape-50000,shapes,1500,2,2,MBMS,auto 0.0,0,spectral,1.0
+shape-50001,shapes,1500,2,2,none,-,0,LiftClust v1,0.9973333321497305
+shape-50001,shapes,1500,2,2,none,-,0,HDBSCAN,1.0
+shape-50001,shapes,1500,2,2,none,-,0,spectral,1.0
+shape-50001,shapes,1500,2,2,kNN-smoothing,-,4,LiftClust v1,1.0
+shape-50001,shapes,1500,2,2,kNN-smoothing,-,4,HDBSCAN,0.013685901684009322
+shape-50001,shapes,1500,2,2,kNN-smoothing,-,4,spectral,0.00978832088706033
+shape-50001,shapes,1500,2,2,lift move,T(d),80,LiftClust v1,0.11616101825984472
+shape-50001,shapes,1500,2,2,lift move,T(d),80,HDBSCAN,0.035900244389568806
+shape-50001,shapes,1500,2,2,lift move,T(d),80,spectral,0.01644530127071362
+shape-50001,shapes,1500,2,2,lift move,auto 0.0,0,LiftClust v1,0.9973333321497305
+shape-50001,shapes,1500,2,2,lift move,auto 0.0,0,HDBSCAN,1.0
+shape-50001,shapes,1500,2,2,lift move,auto 0.0,0,spectral,1.0
+shape-50001,shapes,1500,2,2,BMS,T(d),80,LiftClust v1,0.6351469899946827
+shape-50001,shapes,1500,2,2,BMS,T(d),80,HDBSCAN,0.027932654688399988
+shape-50001,shapes,1500,2,2,BMS,T(d),80,spectral,0.057619060611809526
+shape-50001,shapes,1500,2,2,BMS,auto 0.0,0,LiftClust v1,0.9973333321497305
+shape-50001,shapes,1500,2,2,BMS,auto 0.0,0,HDBSCAN,1.0
+shape-50001,shapes,1500,2,2,BMS,auto 0.0,0,spectral,1.0
+shape-50001,shapes,1500,2,2,MBMS,T(d),80,LiftClust v1,0.9973333321497305
+shape-50001,shapes,1500,2,2,MBMS,T(d),80,HDBSCAN,0.020308769513120044
+shape-50001,shapes,1500,2,2,MBMS,T(d),80,spectral,0.15018941752657006
+shape-50001,shapes,1500,2,2,MBMS,auto 0.0,0,LiftClust v1,0.9973333321497305
+shape-50001,shapes,1500,2,2,MBMS,auto 0.0,0,HDBSCAN,1.0
+shape-50001,shapes,1500,2,2,MBMS,auto 0.0,0,spectral,1.0
+shape-50002,shapes,1500,2,2,none,-,0,LiftClust v1,1.0
+shape-50002,shapes,1500,2,2,none,-,0,HDBSCAN,1.0
+shape-50002,shapes,1500,2,2,none,-,0,spectral,1.0
+shape-50002,shapes,1500,2,2,kNN-smoothing,-,4,LiftClust v1,1.0
+shape-50002,shapes,1500,2,2,kNN-smoothing,-,4,HDBSCAN,0.014314702567829869
+shape-50002,shapes,1500,2,2,kNN-smoothing,-,4,spectral,0.12427752309477903
+shape-50002,shapes,1500,2,2,lift move,T(d),80,LiftClust v1,0.1421462770360316
+shape-50002,shapes,1500,2,2,lift move,T(d),80,HDBSCAN,0.04790936005086562
+shape-50002,shapes,1500,2,2,lift move,T(d),80,spectral,0.018588860310543128
+shape-50002,shapes,1500,2,2,lift move,auto 0.0,0,LiftClust v1,1.0
+shape-50002,shapes,1500,2,2,lift move,auto 0.0,0,HDBSCAN,1.0
+shape-50002,shapes,1500,2,2,lift move,auto 0.0,0,spectral,1.0
+shape-50002,shapes,1500,2,2,BMS,T(d),80,LiftClust v1,0.6692103947654395
+shape-50002,shapes,1500,2,2,BMS,T(d),80,HDBSCAN,0.03488136663496306
+shape-50002,shapes,1500,2,2,BMS,T(d),80,spectral,0.0017648303665214412
+shape-50002,shapes,1500,2,2,BMS,auto 0.0,0,LiftClust v1,1.0
+shape-50002,shapes,1500,2,2,BMS,auto 0.0,0,HDBSCAN,1.0
+shape-50002,shapes,1500,2,2,BMS,auto 0.0,0,spectral,1.0
+shape-50002,shapes,1500,2,2,MBMS,T(d),80,LiftClust v1,0.9973333321497305
+shape-50002,shapes,1500,2,2,MBMS,T(d),80,HDBSCAN,0.02078971783081995
+shape-50002,shapes,1500,2,2,MBMS,T(d),80,spectral,1.0
+shape-50002,shapes,1500,2,2,MBMS,auto 0.0,0,LiftClust v1,1.0
+shape-50002,shapes,1500,2,2,MBMS,auto 0.0,0,HDBSCAN,1.0
+shape-50002,shapes,1500,2,2,MBMS,auto 0.0,0,spectral,1.0
+shape-50003,shapes,1500,2,2,none,-,0,LiftClust v1,1.0
+shape-50003,shapes,1500,2,2,none,-,0,HDBSCAN,1.0
+shape-50003,shapes,1500,2,2,none,-,0,spectral,0.9973333321497305
+shape-50003,shapes,1500,2,2,kNN-smoothing,-,4,LiftClust v1,1.0
+shape-50003,shapes,1500,2,2,kNN-smoothing,-,4,HDBSCAN,0.01357724198777416
+shape-50003,shapes,1500,2,2,kNN-smoothing,-,4,spectral,0.051123337320071835
+shape-50003,shapes,1500,2,2,lift move,T(d),80,LiftClust v1,0.1255596287460003
+shape-50003,shapes,1500,2,2,lift move,T(d),80,HDBSCAN,0.02914570029989041
+shape-50003,shapes,1500,2,2,lift move,T(d),80,spectral,0.04266378943746602
+shape-50003,shapes,1500,2,2,lift move,auto 0.0,0,LiftClust v1,1.0
+shape-50003,shapes,1500,2,2,lift move,auto 0.0,0,HDBSCAN,1.0
+shape-50003,shapes,1500,2,2,lift move,auto 0.0,0,spectral,0.9973333321497305
+shape-50003,shapes,1500,2,2,BMS,T(d),80,LiftClust v1,0.6919979645128701
+shape-50003,shapes,1500,2,2,BMS,T(d),80,HDBSCAN,0.03657533920232258
+shape-50003,shapes,1500,2,2,BMS,T(d),80,spectral,0.010276413687606229
+shape-50003,shapes,1500,2,2,BMS,auto 0.0,0,LiftClust v1,1.0
+shape-50003,shapes,1500,2,2,BMS,auto 0.0,0,HDBSCAN,1.0
+shape-50003,shapes,1500,2,2,BMS,auto 0.0,0,spectral,0.9973333321497305
+shape-50003,shapes,1500,2,2,MBMS,T(d),80,LiftClust v1,1.0
+shape-50003,shapes,1500,2,2,MBMS,T(d),80,HDBSCAN,0.019491156665207475
+shape-50003,shapes,1500,2,2,MBMS,T(d),80,spectral,0.004013673989500997
+shape-50003,shapes,1500,2,2,MBMS,auto 0.0,0,LiftClust v1,1.0
+shape-50003,shapes,1500,2,2,MBMS,auto 0.0,0,HDBSCAN,1.0
+shape-50003,shapes,1500,2,2,MBMS,auto 0.0,0,spectral,0.9973333321497305
+shape-50004,shapes,1500,4,2,none,-,0,LiftClust v1,1.0
+shape-50004,shapes,1500,4,2,none,-,0,HDBSCAN,1.0
+shape-50004,shapes,1500,4,2,none,-,0,spectral,1.0
+shape-50004,shapes,1500,4,2,kNN-smoothing,-,4,LiftClust v1,1.0
+shape-50004,shapes,1500,4,2,kNN-smoothing,-,4,HDBSCAN,0.013970910648514566
+shape-50004,shapes,1500,4,2,kNN-smoothing,-,4,spectral,0.002274835742287695
+shape-50004,shapes,1500,4,2,lift move,T(d),56,LiftClust v1,0.11399346147270133
+shape-50004,shapes,1500,4,2,lift move,T(d),56,HDBSCAN,0.03533736803891257
+shape-50004,shapes,1500,4,2,lift move,T(d),56,spectral,0.002617197114741071
+shape-50004,shapes,1500,4,2,lift move,auto 0.0,0,LiftClust v1,1.0
+shape-50004,shapes,1500,4,2,lift move,auto 0.0,0,HDBSCAN,1.0
+shape-50004,shapes,1500,4,2,lift move,auto 0.0,0,spectral,1.0
+shape-50004,shapes,1500,4,2,BMS,T(d),56,LiftClust v1,0.6946372485514727
+shape-50004,shapes,1500,4,2,BMS,T(d),56,HDBSCAN,0.04430593305019218
+shape-50004,shapes,1500,4,2,BMS,T(d),56,spectral,0.014383994731114307
+shape-50004,shapes,1500,4,2,BMS,auto 0.0,0,LiftClust v1,1.0
+shape-50004,shapes,1500,4,2,BMS,auto 0.0,0,HDBSCAN,1.0
+shape-50004,shapes,1500,4,2,BMS,auto 0.0,0,spectral,1.0
+shape-50004,shapes,1500,4,2,MBMS,T(d),56,LiftClust v1,1.0
+shape-50004,shapes,1500,4,2,MBMS,T(d),56,HDBSCAN,1.0
+shape-50004,shapes,1500,4,2,MBMS,T(d),56,spectral,1.0
+shape-50004,shapes,1500,4,2,MBMS,auto 0.0,36,LiftClust v1,1.0
+shape-50004,shapes,1500,4,2,MBMS,auto 0.0,36,HDBSCAN,1.0
+shape-50004,shapes,1500,4,2,MBMS,auto 0.0,36,spectral,1.0
+shape-50005,shapes,1500,4,2,none,-,0,LiftClust v1,0.9946702222475231
+shape-50005,shapes,1500,4,2,none,-,0,HDBSCAN,1.0
+shape-50005,shapes,1500,4,2,none,-,0,spectral,1.0
+shape-50005,shapes,1500,4,2,kNN-smoothing,-,4,LiftClust v1,1.0
+shape-50005,shapes,1500,4,2,kNN-smoothing,-,4,HDBSCAN,0.01605325410896862
+shape-50005,shapes,1500,4,2,kNN-smoothing,-,4,spectral,0.09511161417095113
+shape-50005,shapes,1500,4,2,lift move,T(d),56,LiftClust v1,0.16698727137462277
+shape-50005,shapes,1500,4,2,lift move,T(d),56,HDBSCAN,0.5672399777027303
+shape-50005,shapes,1500,4,2,lift move,T(d),56,spectral,0.127171621297351
+shape-50005,shapes,1500,4,2,lift move,auto 0.0,19,LiftClust v1,0.2104089488988171
+shape-50005,shapes,1500,4,2,lift move,auto 0.0,19,HDBSCAN,0.030273243139672515
+shape-50005,shapes,1500,4,2,lift move,auto 0.0,19,spectral,0.02757955998739644
+shape-50005,shapes,1500,4,2,BMS,T(d),56,LiftClust v1,0.684484051720539
+shape-50005,shapes,1500,4,2,BMS,T(d),56,HDBSCAN,0.041550359544028644
+shape-50005,shapes,1500,4,2,BMS,T(d),56,spectral,0.007639217461571361
+shape-50005,shapes,1500,4,2,BMS,auto 0.0,3,LiftClust v1,1.0
+shape-50005,shapes,1500,4,2,BMS,auto 0.0,3,HDBSCAN,0.03188350675215032
+shape-50005,shapes,1500,4,2,BMS,auto 0.0,3,spectral,0.6165043994534481
+shape-50005,shapes,1500,4,2,MBMS,T(d),56,LiftClust v1,0.9973333321497305
+shape-50005,shapes,1500,4,2,MBMS,T(d),56,HDBSCAN,1.0
+shape-50005,shapes,1500,4,2,MBMS,T(d),56,spectral,0.7884046129856707
+shape-50005,shapes,1500,4,2,MBMS,auto 0.0,8,LiftClust v1,0.9973333321497305
+shape-50005,shapes,1500,4,2,MBMS,auto 0.0,8,HDBSCAN,1.0
+shape-50005,shapes,1500,4,2,MBMS,auto 0.0,8,spectral,0.8389493193415238
+shape-50006,shapes,1500,4,2,none,-,0,LiftClust v1,0.9867022401657675
+shape-50006,shapes,1500,4,2,none,-,0,HDBSCAN,0.9973333321497305
+shape-50006,shapes,1500,4,2,none,-,0,spectral,1.0
+shape-50006,shapes,1500,4,2,kNN-smoothing,-,4,LiftClust v1,0.9973333321497305
+shape-50006,shapes,1500,4,2,kNN-smoothing,-,4,HDBSCAN,0.01858272020944789
+shape-50006,shapes,1500,4,2,kNN-smoothing,-,4,spectral,0.018329984472570872
+shape-50006,shapes,1500,4,2,lift move,T(d),56,LiftClust v1,0.22819470633736577
+shape-50006,shapes,1500,4,2,lift move,T(d),56,HDBSCAN,0.6634647624149227
+shape-50006,shapes,1500,4,2,lift move,T(d),56,spectral,0.00040824048246449726
+shape-50006,shapes,1500,4,2,lift move,auto 0.0,1,LiftClust v1,0.9946702222475231
+shape-50006,shapes,1500,4,2,lift move,auto 0.0,1,HDBSCAN,0.9973333321497305
+shape-50006,shapes,1500,4,2,lift move,auto 0.0,1,spectral,0.9973333321497305
+shape-50006,shapes,1500,4,2,BMS,T(d),56,LiftClust v1,0.059549788927931425
+shape-50006,shapes,1500,4,2,BMS,T(d),56,HDBSCAN,0.03930069773033875
+shape-50006,shapes,1500,4,2,BMS,T(d),56,spectral,0.02956676600261364
+shape-50006,shapes,1500,4,2,BMS,auto 0.0,3,LiftClust v1,0.9973333321497305
+shape-50006,shapes,1500,4,2,BMS,auto 0.0,3,HDBSCAN,0.03861503665602319
+shape-50006,shapes,1500,4,2,BMS,auto 0.0,3,spectral,0.07885131824497511
+shape-50006,shapes,1500,4,2,MBMS,T(d),56,LiftClust v1,0.9292488112278817
+shape-50006,shapes,1500,4,2,MBMS,T(d),56,HDBSCAN,0.9867022400395167
+shape-50006,shapes,1500,4,2,MBMS,T(d),56,spectral,0.47299278748690626
+shape-50006,shapes,1500,4,2,MBMS,auto 0.0,5,LiftClust v1,0.9946702222475231
+shape-50006,shapes,1500,4,2,MBMS,auto 0.0,5,HDBSCAN,0.9946702222222222
+shape-50006,shapes,1500,4,2,MBMS,auto 0.0,5,spectral,0.9973333321497305
+shape-50007,shapes,1500,4,2,none,-,0,LiftClust v1,0.9708623397467885
+shape-50007,shapes,1500,4,2,none,-,0,HDBSCAN,1.0
+shape-50007,shapes,1500,4,2,none,-,0,spectral,1.0
+shape-50007,shapes,1500,4,2,kNN-smoothing,-,4,LiftClust v1,1.0
+shape-50007,shapes,1500,4,2,kNN-smoothing,-,4,HDBSCAN,0.01568452476433267
+shape-50007,shapes,1500,4,2,kNN-smoothing,-,4,spectral,0.015888661465082263
+shape-50007,shapes,1500,4,2,lift move,T(d),56,LiftClust v1,0.03871232220689267
+shape-50007,shapes,1500,4,2,lift move,T(d),56,HDBSCAN,0.040382115777371656
+shape-50007,shapes,1500,4,2,lift move,T(d),56,spectral,0.03871232220689267
+shape-50007,shapes,1500,4,2,lift move,auto 0.0,10,LiftClust v1,0.03871232220689267
+shape-50007,shapes,1500,4,2,lift move,auto 0.0,10,HDBSCAN,0.4398314130418501
+shape-50007,shapes,1500,4,2,lift move,auto 0.0,10,spectral,0.7813120738749892
+shape-50007,shapes,1500,4,2,BMS,T(d),56,LiftClust v1,0.5338766860601017
+shape-50007,shapes,1500,4,2,BMS,T(d),56,HDBSCAN,0.04317663007103529
+shape-50007,shapes,1500,4,2,BMS,T(d),56,spectral,0.07341249626738869
+shape-50007,shapes,1500,4,2,BMS,auto 0.0,2,LiftClust v1,1.0
+shape-50007,shapes,1500,4,2,BMS,auto 0.0,2,HDBSCAN,1.0
+shape-50007,shapes,1500,4,2,BMS,auto 0.0,2,spectral,1.0
+shape-50007,shapes,1500,4,2,MBMS,T(d),56,LiftClust v1,0.2161543202627075
+shape-50007,shapes,1500,4,2,MBMS,T(d),56,HDBSCAN,0.04980849152472131
+shape-50007,shapes,1500,4,2,MBMS,T(d),56,spectral,0.5161773993887508
+shape-50007,shapes,1500,4,2,MBMS,auto 0.0,2,LiftClust v1,0.9893546762113411
+shape-50007,shapes,1500,4,2,MBMS,auto 0.0,2,HDBSCAN,1.0
+shape-50007,shapes,1500,4,2,MBMS,auto 0.0,2,spectral,1.0
+shape-50008,shapes,1500,8,2,none,-,0,LiftClust v1,1.0
+shape-50008,shapes,1500,8,2,none,-,0,HDBSCAN,0.9973333321497305
+shape-50008,shapes,1500,8,2,none,-,0,spectral,0.9344007310482636
+shape-50008,shapes,1500,8,2,kNN-smoothing,-,4,LiftClust v1,0.9973333321497305
+shape-50008,shapes,1500,8,2,kNN-smoothing,-,4,HDBSCAN,0.013780322627333433
+shape-50008,shapes,1500,8,2,kNN-smoothing,-,4,spectral,0.15208419511176471
+shape-50008,shapes,1500,8,2,lift move,T(d),26,LiftClust v1,0.1014323703658727
+shape-50008,shapes,1500,8,2,lift move,T(d),26,HDBSCAN,0.052243079412731895
+shape-50008,shapes,1500,8,2,lift move,T(d),26,spectral,0.021693291246058437
+shape-50008,shapes,1500,8,2,lift move,auto 0.0,0,LiftClust v1,1.0
+shape-50008,shapes,1500,8,2,lift move,auto 0.0,0,HDBSCAN,0.9973333321497305
+shape-50008,shapes,1500,8,2,lift move,auto 0.0,0,spectral,0.9344007310482636
+shape-50008,shapes,1500,8,2,BMS,T(d),26,LiftClust v1,1.0
+shape-50008,shapes,1500,8,2,BMS,T(d),26,HDBSCAN,0.0421007625596734
+shape-50008,shapes,1500,8,2,BMS,T(d),26,spectral,0.030302197750609914
+shape-50008,shapes,1500,8,2,BMS,auto 0.0,0,LiftClust v1,1.0
+shape-50008,shapes,1500,8,2,BMS,auto 0.0,0,HDBSCAN,0.9973333321497305
+shape-50008,shapes,1500,8,2,BMS,auto 0.0,0,spectral,0.9344007310482636
+shape-50008,shapes,1500,8,2,MBMS,T(d),26,LiftClust v1,1.0
+shape-50008,shapes,1500,8,2,MBMS,T(d),26,HDBSCAN,0.9973333321497305
+shape-50008,shapes,1500,8,2,MBMS,T(d),26,spectral,0.9344007310482636
+shape-50008,shapes,1500,8,2,MBMS,auto 0.0,80,LiftClust v1,1.0
+shape-50008,shapes,1500,8,2,MBMS,auto 0.0,80,HDBSCAN,0.9973333321497305
+shape-50008,shapes,1500,8,2,MBMS,auto 0.0,80,spectral,0.9344007310482636
+shape-50009,shapes,1500,8,2,none,-,0,LiftClust v1,0.9867022400395167
+shape-50009,shapes,1500,8,2,none,-,0,HDBSCAN,0.9973333321497305
+shape-50009,shapes,1500,8,2,none,-,0,spectral,0.9973333321497305
+shape-50009,shapes,1500,8,2,kNN-smoothing,-,4,LiftClust v1,0.9973333321497305
+shape-50009,shapes,1500,8,2,kNN-smoothing,-,4,HDBSCAN,0.016983118203202016
+shape-50009,shapes,1500,8,2,kNN-smoothing,-,4,spectral,0.03726473852266478
+shape-50009,shapes,1500,8,2,lift move,T(d),26,LiftClust v1,0.8615006446981204
+shape-50009,shapes,1500,8,2,lift move,T(d),26,HDBSCAN,0.023240895763512348
+shape-50009,shapes,1500,8,2,lift move,T(d),26,spectral,0.024985078672114917
+shape-50009,shapes,1500,8,2,lift move,auto 0.0,13,LiftClust v1,0.703168912510253
+shape-50009,shapes,1500,8,2,lift move,auto 0.0,13,HDBSCAN,0.02498299589188234
+shape-50009,shapes,1500,8,2,lift move,auto 0.0,13,spectral,0.19323057602894347
+shape-50009,shapes,1500,8,2,BMS,T(d),26,LiftClust v1,0.44766891250044033
+shape-50009,shapes,1500,8,2,BMS,T(d),26,HDBSCAN,0.03674110085895852
+shape-50009,shapes,1500,8,2,BMS,T(d),26,spectral,0.03913439397182063
+shape-50009,shapes,1500,8,2,BMS,auto 0.0,3,LiftClust v1,0.9973333321497305
+shape-50009,shapes,1500,8,2,BMS,auto 0.0,3,HDBSCAN,0.030089878585132544
+shape-50009,shapes,1500,8,2,BMS,auto 0.0,3,spectral,0.9973333321497305
+shape-50009,shapes,1500,8,2,MBMS,T(d),26,LiftClust v1,0.9867022400395167
+shape-50009,shapes,1500,8,2,MBMS,T(d),26,HDBSCAN,0.9973333321497305
+shape-50009,shapes,1500,8,2,MBMS,T(d),26,spectral,0.9973333321497305
+shape-50009,shapes,1500,8,2,MBMS,auto 0.0,5,LiftClust v1,0.9867022400395167
+shape-50009,shapes,1500,8,2,MBMS,auto 0.0,5,HDBSCAN,0.9973333321497305
+shape-50009,shapes,1500,8,2,MBMS,auto 0.0,5,spectral,0.9973333321497305
+shape-50010,shapes,1500,8,2,none,-,0,LiftClust v1,0.9867022401657675
+shape-50010,shapes,1500,8,2,none,-,0,HDBSCAN,0.9946702222475231
+shape-50010,shapes,1500,8,2,none,-,0,spectral,0.9946702222475231
+shape-50010,shapes,1500,8,2,kNN-smoothing,-,4,LiftClust v1,0.9946702222475231
+shape-50010,shapes,1500,8,2,kNN-smoothing,-,4,HDBSCAN,0.017756189684357975
+shape-50010,shapes,1500,8,2,kNN-smoothing,-,4,spectral,0.4143856686734642
+shape-50010,shapes,1500,8,2,lift move,T(d),26,LiftClust v1,0.989354676160807
+shape-50010,shapes,1500,8,2,lift move,T(d),26,HDBSCAN,0.9867022400395167
+shape-50010,shapes,1500,8,2,lift move,T(d),26,spectral,0.6526403468318672
+shape-50010,shapes,1500,8,2,lift move,auto 0.0,17,LiftClust v1,0.989354676160807
+shape-50010,shapes,1500,8,2,lift move,auto 0.0,17,HDBSCAN,0.565231040245688
+shape-50010,shapes,1500,8,2,lift move,auto 0.0,17,spectral,0.6875910631654802
+shape-50010,shapes,1500,8,2,BMS,T(d),26,LiftClust v1,0.7386547940449354
+shape-50010,shapes,1500,8,2,BMS,T(d),26,HDBSCAN,0.04400312326995135
+shape-50010,shapes,1500,8,2,BMS,T(d),26,spectral,0.09046253425860107
+shape-50010,shapes,1500,8,2,BMS,auto 0.0,3,LiftClust v1,1.0
+shape-50010,shapes,1500,8,2,BMS,auto 0.0,3,HDBSCAN,0.026331288974891582
+shape-50010,shapes,1500,8,2,BMS,auto 0.0,3,spectral,0.004536755183955335
+shape-50010,shapes,1500,8,2,MBMS,T(d),26,LiftClust v1,0.968234811491437
+shape-50010,shapes,1500,8,2,MBMS,T(d),26,HDBSCAN,0.989354676160807
+shape-50010,shapes,1500,8,2,MBMS,T(d),26,spectral,0.9867022400395167
+shape-50010,shapes,1500,8,2,MBMS,auto 0.0,10,LiftClust v1,0.9893546762113411
+shape-50010,shapes,1500,8,2,MBMS,auto 0.0,10,HDBSCAN,1.0
+shape-50010,shapes,1500,8,2,MBMS,auto 0.0,10,spectral,0.9920106703123026
+shape-50011,shapes,1500,8,2,none,-,0,LiftClust v1,0.9037029306526031
+shape-50011,shapes,1500,8,2,none,-,0,HDBSCAN,0.9946702222475231
+shape-50011,shapes,1500,8,2,none,-,0,spectral,0.968234812848561
+shape-50011,shapes,1500,8,2,kNN-smoothing,-,4,LiftClust v1,0.9973333321497305
+shape-50011,shapes,1500,8,2,kNN-smoothing,-,4,HDBSCAN,0.018461587497995872
+shape-50011,shapes,1500,8,2,kNN-smoothing,-,4,spectral,0.0022416344444168806
+shape-50011,shapes,1500,8,2,lift move,T(d),26,LiftClust v1,0.989354676160807
+shape-50011,shapes,1500,8,2,lift move,T(d),26,HDBSCAN,0.989354676160807
+shape-50011,shapes,1500,8,2,lift move,T(d),26,spectral,0.989354676160807
+shape-50011,shapes,1500,8,2,lift move,auto 0.0,4,LiftClust v1,0.989354676160807
+shape-50011,shapes,1500,8,2,lift move,auto 0.0,4,HDBSCAN,0.9946702222475231
+shape-50011,shapes,1500,8,2,lift move,auto 0.0,4,spectral,0.989354676160807
+shape-50011,shapes,1500,8,2,BMS,T(d),26,LiftClust v1,0.7213570154792502
+shape-50011,shapes,1500,8,2,BMS,T(d),26,HDBSCAN,0.03785321105410429
+shape-50011,shapes,1500,8,2,BMS,T(d),26,spectral,0.031711576148536987
+shape-50011,shapes,1500,8,2,BMS,auto 0.0,5,LiftClust v1,0.7498586006665005
+shape-50011,shapes,1500,8,2,BMS,auto 0.0,5,HDBSCAN,0.029981564552872764
+shape-50011,shapes,1500,8,2,BMS,auto 0.0,5,spectral,0.10292157534468785
+shape-50011,shapes,1500,8,2,MBMS,T(d),26,LiftClust v1,0.07578636561656517
+shape-50011,shapes,1500,8,2,MBMS,T(d),26,HDBSCAN,0.00490327007538104
+shape-50011,shapes,1500,8,2,MBMS,T(d),26,spectral,0.4877990143234345
+shape-50011,shapes,1500,8,2,MBMS,auto 0.0,4,LiftClust v1,0.4877990143234345
+shape-50011,shapes,1500,8,2,MBMS,auto 0.0,4,HDBSCAN,0.005479733882678158
+shape-50011,shapes,1500,8,2,MBMS,auto 0.0,4,spectral,0.5085288333259508
+shape-50012,shapes,1500,16,2,none,-,0,LiftClust v1,0.9946702222475231
+shape-50012,shapes,1500,16,2,none,-,0,HDBSCAN,0.9973333321497305
+shape-50012,shapes,1500,16,2,none,-,0,spectral,0.8365068371671799
+shape-50012,shapes,1500,16,2,kNN-smoothing,-,4,LiftClust v1,0.9973333321497305
+shape-50012,shapes,1500,16,2,kNN-smoothing,-,4,HDBSCAN,0.015258812267217602
+shape-50012,shapes,1500,16,2,kNN-smoothing,-,4,spectral,0.012808898122182555
+shape-50012,shapes,1500,16,2,lift move,T(d),12,LiftClust v1,0.12629313057459207
+shape-50012,shapes,1500,16,2,lift move,T(d),12,HDBSCAN,0.055119924254760366
+shape-50012,shapes,1500,16,2,lift move,T(d),12,spectral,0.006393579221976444
+shape-50012,shapes,1500,16,2,lift move,auto 0.0,0,LiftClust v1,0.9946702222475231
+shape-50012,shapes,1500,16,2,lift move,auto 0.0,0,HDBSCAN,0.9973333321497305
+shape-50012,shapes,1500,16,2,lift move,auto 0.0,0,spectral,0.8365068371671799
+shape-50012,shapes,1500,16,2,BMS,T(d),12,LiftClust v1,0.3553858674652724
+shape-50012,shapes,1500,16,2,BMS,T(d),12,HDBSCAN,0.023643386869458837
+shape-50012,shapes,1500,16,2,BMS,T(d),12,spectral,0.0014431970418018378
+shape-50012,shapes,1500,16,2,BMS,auto 0.0,0,LiftClust v1,0.9946702222475231
+shape-50012,shapes,1500,16,2,BMS,auto 0.0,0,HDBSCAN,0.9973333321497305
+shape-50012,shapes,1500,16,2,BMS,auto 0.0,0,spectral,0.8365068371671799
+shape-50012,shapes,1500,16,2,MBMS,T(d),12,LiftClust v1,0.9946702222475231
+shape-50012,shapes,1500,16,2,MBMS,T(d),12,HDBSCAN,0.9973333321497305
+shape-50012,shapes,1500,16,2,MBMS,T(d),12,spectral,0.8365068371671799
+shape-50012,shapes,1500,16,2,MBMS,auto 0.0,55,LiftClust v1,0.9946702222475231
+shape-50012,shapes,1500,16,2,MBMS,auto 0.0,55,HDBSCAN,0.9973333321497305
+shape-50012,shapes,1500,16,2,MBMS,auto 0.0,55,spectral,0.8365068371671799
+shape-50013,shapes,1500,16,2,none,-,0,LiftClust v1,0.9840533621185535
+shape-50013,shapes,1500,16,2,none,-,0,HDBSCAN,0.9973333321497305
+shape-50013,shapes,1500,16,2,none,-,0,spectral,0.986702240418269
+shape-50013,shapes,1500,16,2,kNN-smoothing,-,4,LiftClust v1,1.0
+shape-50013,shapes,1500,16,2,kNN-smoothing,-,4,HDBSCAN,0.019250682128543476
+shape-50013,shapes,1500,16,2,kNN-smoothing,-,4,spectral,0.04626961583368917
+shape-50013,shapes,1500,16,2,lift move,T(d),12,LiftClust v1,1.0
+shape-50013,shapes,1500,16,2,lift move,T(d),12,HDBSCAN,0.019582002581214206
+shape-50013,shapes,1500,16,2,lift move,T(d),12,spectral,0.04302604226476958
+shape-50013,shapes,1500,16,2,lift move,auto 0.0,18,LiftClust v1,1.0
+shape-50013,shapes,1500,16,2,lift move,auto 0.0,18,HDBSCAN,1.0
+shape-50013,shapes,1500,16,2,lift move,auto 0.0,18,spectral,0.04302604226476958
+shape-50013,shapes,1500,16,2,BMS,T(d),12,LiftClust v1,0.6548583552178548
+shape-50013,shapes,1500,16,2,BMS,T(d),12,HDBSCAN,0.022396439233714944
+shape-50013,shapes,1500,16,2,BMS,T(d),12,spectral,0.12153059237640927
+shape-50013,shapes,1500,16,2,BMS,auto 0.0,3,LiftClust v1,1.0
+shape-50013,shapes,1500,16,2,BMS,auto 0.0,3,HDBSCAN,0.02606409747738749
+shape-50013,shapes,1500,16,2,BMS,auto 0.0,3,spectral,1.0
+shape-50013,shapes,1500,16,2,MBMS,T(d),12,LiftClust v1,0.9920106703123026
+shape-50013,shapes,1500,16,2,MBMS,T(d),12,HDBSCAN,1.0
+shape-50013,shapes,1500,16,2,MBMS,T(d),12,spectral,1.0
+shape-50013,shapes,1500,16,2,MBMS,auto 0.0,6,LiftClust v1,0.9893546763629434
+shape-50013,shapes,1500,16,2,MBMS,auto 0.0,6,HDBSCAN,1.0
+shape-50013,shapes,1500,16,2,MBMS,auto 0.0,6,spectral,0.9973333321497305
+shape-50014,shapes,1500,16,2,none,-,0,LiftClust v1,0.9920106703123026
+shape-50014,shapes,1500,16,2,none,-,0,HDBSCAN,0.9973333321497305
+shape-50014,shapes,1500,16,2,none,-,0,spectral,0.9973333321497305
+shape-50014,shapes,1500,16,2,kNN-smoothing,-,4,LiftClust v1,1.0
+shape-50014,shapes,1500,16,2,kNN-smoothing,-,4,HDBSCAN,0.019318371265179463
+shape-50014,shapes,1500,16,2,kNN-smoothing,-,4,spectral,-9.863617998044603e-05
+shape-50014,shapes,1500,16,2,lift move,T(d),12,LiftClust v1,1.0
+shape-50014,shapes,1500,16,2,lift move,T(d),12,HDBSCAN,0.03121909530446281
+shape-50014,shapes,1500,16,2,lift move,T(d),12,spectral,0.021333643957199385
+shape-50014,shapes,1500,16,2,lift move,auto 0.0,25,LiftClust v1,0.9973333321497305
+shape-50014,shapes,1500,16,2,lift move,auto 0.0,25,HDBSCAN,0.9973333321497305
+shape-50014,shapes,1500,16,2,lift move,auto 0.0,25,spectral,0.021333643957199385
+shape-50014,shapes,1500,16,2,BMS,T(d),12,LiftClust v1,0.9230006804835508
+shape-50014,shapes,1500,16,2,BMS,T(d),12,HDBSCAN,0.02477088928416436
+shape-50014,shapes,1500,16,2,BMS,T(d),12,spectral,0.10964706661025088
+shape-50014,shapes,1500,16,2,BMS,auto 0.0,3,LiftClust v1,1.0
+shape-50014,shapes,1500,16,2,BMS,auto 0.0,3,HDBSCAN,0.026135348552696055
+shape-50014,shapes,1500,16,2,BMS,auto 0.0,3,spectral,0.028024433120699237
+shape-50014,shapes,1500,16,2,MBMS,T(d),12,LiftClust v1,0.9814080415589282
+shape-50014,shapes,1500,16,2,MBMS,T(d),12,HDBSCAN,0.9973333321497305
+shape-50014,shapes,1500,16,2,MBMS,T(d),12,spectral,0.9946702222475231
+shape-50014,shapes,1500,16,2,MBMS,auto 0.0,5,LiftClust v1,0.9840533618157543
+shape-50014,shapes,1500,16,2,MBMS,auto 0.0,5,HDBSCAN,0.9973333321497305
+shape-50014,shapes,1500,16,2,MBMS,auto 0.0,5,spectral,1.0
+shape-50015,shapes,1500,16,2,none,-,0,LiftClust v1,0.5998422924374501
+shape-50015,shapes,1500,16,2,none,-,0,HDBSCAN,0.37522125460970307
+shape-50015,shapes,1500,16,2,none,-,0,spectral,0.8660510881390685
+shape-50015,shapes,1500,16,2,kNN-smoothing,-,4,LiftClust v1,0.9840533618914542
+shape-50015,shapes,1500,16,2,kNN-smoothing,-,4,HDBSCAN,0.01913150088310752
+shape-50015,shapes,1500,16,2,kNN-smoothing,-,4,spectral,0.9840533618914542
+shape-50015,shapes,1500,16,2,lift move,T(d),12,LiftClust v1,0.9708623400234255
+shape-50015,shapes,1500,16,2,lift move,T(d),12,HDBSCAN,0.6374941353637548
+shape-50015,shapes,1500,16,2,lift move,T(d),12,spectral,0.34218455156693955
+shape-50015,shapes,1500,16,2,lift move,auto 0.0,19,LiftClust v1,0.9682348096819381
+shape-50015,shapes,1500,16,2,lift move,auto 0.0,19,HDBSCAN,0.04174652580506633
+shape-50015,shapes,1500,16,2,lift move,auto 0.0,19,spectral,0.02292090619804363
+shape-50015,shapes,1500,16,2,BMS,T(d),12,LiftClust v1,0.6925263235600627
+shape-50015,shapes,1500,16,2,BMS,T(d),12,HDBSCAN,0.022385923341251047
+shape-50015,shapes,1500,16,2,BMS,T(d),12,spectral,0.47119065303882457
+shape-50015,shapes,1500,16,2,BMS,auto 0.0,5,LiftClust v1,0.9787662791870643
+shape-50015,shapes,1500,16,2,BMS,auto 0.0,5,HDBSCAN,0.026221141246899508
+shape-50015,shapes,1500,16,2,BMS,auto 0.0,5,spectral,0.0011563789988214375
+shape-50015,shapes,1500,16,2,MBMS,T(d),12,LiftClust v1,0.5532384371285051
+shape-50015,shapes,1500,16,2,MBMS,T(d),12,HDBSCAN,0.3856324328381725
+shape-50015,shapes,1500,16,2,MBMS,T(d),12,spectral,0.4971607639813053
+shape-50015,shapes,1500,16,2,MBMS,auto 0.0,6,LiftClust v1,0.627016197424336
+shape-50015,shapes,1500,16,2,MBMS,auto 0.0,6,HDBSCAN,0.30612405474269155
+shape-50015,shapes,1500,16,2,MBMS,auto 0.0,6,spectral,0.4859337409517393
+shape-50016,shapes,1500,32,2,none,-,0,LiftClust v1,0.9946702222475231
+shape-50016,shapes,1500,32,2,none,-,0,HDBSCAN,0.9946702222475231
+shape-50016,shapes,1500,32,2,none,-,0,spectral,0.9708623438963434
+shape-50016,shapes,1500,32,2,kNN-smoothing,-,4,LiftClust v1,0.9973333321497305
+shape-50016,shapes,1500,32,2,kNN-smoothing,-,4,HDBSCAN,0.014736888084604622
+shape-50016,shapes,1500,32,2,kNN-smoothing,-,4,spectral,0.0035454616861479555
+shape-50016,shapes,1500,32,2,lift move,T(d),5,LiftClust v1,0.9946702222475231
+shape-50016,shapes,1500,32,2,lift move,T(d),5,HDBSCAN,0.06280574661845169
+shape-50016,shapes,1500,32,2,lift move,T(d),5,spectral,0.25498507755745997
+shape-50016,shapes,1500,32,2,lift move,auto 0.0,0,LiftClust v1,0.9946702222475231
+shape-50016,shapes,1500,32,2,lift move,auto 0.0,0,HDBSCAN,0.9946702222475231
+shape-50016,shapes,1500,32,2,lift move,auto 0.0,0,spectral,0.9708623438963434
+shape-50016,shapes,1500,32,2,BMS,T(d),5,LiftClust v1,0.9973333321497305
+shape-50016,shapes,1500,32,2,BMS,T(d),5,HDBSCAN,0.03590206456963702
+shape-50016,shapes,1500,32,2,BMS,T(d),5,spectral,0.056542171149530744
+shape-50016,shapes,1500,32,2,BMS,auto 0.0,0,LiftClust v1,0.9946702222475231
+shape-50016,shapes,1500,32,2,BMS,auto 0.0,0,HDBSCAN,0.9946702222475231
+shape-50016,shapes,1500,32,2,BMS,auto 0.0,0,spectral,0.9708623438963434
+shape-50016,shapes,1500,32,2,MBMS,T(d),5,LiftClust v1,0.9946702222475231
+shape-50016,shapes,1500,32,2,MBMS,T(d),5,HDBSCAN,0.9946702222475231
+shape-50016,shapes,1500,32,2,MBMS,T(d),5,spectral,0.9708623438963434
+shape-50016,shapes,1500,32,2,MBMS,auto 0.0,1,LiftClust v1,0.9946702222475231
+shape-50016,shapes,1500,32,2,MBMS,auto 0.0,1,HDBSCAN,0.9946702222475231
+shape-50016,shapes,1500,32,2,MBMS,auto 0.0,1,spectral,0.9708623438963434
+shape-50017,shapes,1500,32,2,none,-,0,LiftClust v1,1.0
+shape-50017,shapes,1500,32,2,none,-,0,HDBSCAN,1.0
+shape-50017,shapes,1500,32,2,none,-,0,spectral,1.0
+shape-50017,shapes,1500,32,2,kNN-smoothing,-,4,LiftClust v1,1.0
+shape-50017,shapes,1500,32,2,kNN-smoothing,-,4,HDBSCAN,0.018262063778845757
+shape-50017,shapes,1500,32,2,kNN-smoothing,-,4,spectral,0.30875112229858853
+shape-50017,shapes,1500,32,2,lift move,T(d),5,LiftClust v1,1.0
+shape-50017,shapes,1500,32,2,lift move,T(d),5,HDBSCAN,1.0
+shape-50017,shapes,1500,32,2,lift move,T(d),5,spectral,1.0
+shape-50017,shapes,1500,32,2,lift move,auto 0.0,16,LiftClust v1,1.0
+shape-50017,shapes,1500,32,2,lift move,auto 0.0,16,HDBSCAN,0.024263224301288286
+shape-50017,shapes,1500,32,2,lift move,auto 0.0,16,spectral,1.0
+shape-50017,shapes,1500,32,2,BMS,T(d),5,LiftClust v1,0.7587620542879319
+shape-50017,shapes,1500,32,2,BMS,T(d),5,HDBSCAN,0.029815457388591926
+shape-50017,shapes,1500,32,2,BMS,T(d),5,spectral,0.012186738737447281
+shape-50017,shapes,1500,32,2,BMS,auto 0.0,3,LiftClust v1,1.0
+shape-50017,shapes,1500,32,2,BMS,auto 0.0,3,HDBSCAN,0.022738446005970137
+shape-50017,shapes,1500,32,2,BMS,auto 0.0,3,spectral,0.2854950024307479
+shape-50017,shapes,1500,32,2,MBMS,T(d),5,LiftClust v1,1.0
+shape-50017,shapes,1500,32,2,MBMS,T(d),5,HDBSCAN,1.0
+shape-50017,shapes,1500,32,2,MBMS,T(d),5,spectral,1.0
+shape-50017,shapes,1500,32,2,MBMS,auto 0.0,7,LiftClust v1,1.0
+shape-50017,shapes,1500,32,2,MBMS,auto 0.0,7,HDBSCAN,1.0
+shape-50017,shapes,1500,32,2,MBMS,auto 0.0,7,spectral,1.0
+shape-50018,shapes,1500,32,2,none,-,0,LiftClust v1,0.9087836320179307
+shape-50018,shapes,1500,32,2,none,-,0,HDBSCAN,0.9893546763629434
+shape-50018,shapes,1500,32,2,none,-,0,spectral,0.9946702222475231
+shape-50018,shapes,1500,32,2,kNN-smoothing,-,4,LiftClust v1,0.9920106703123026
+shape-50018,shapes,1500,32,2,kNN-smoothing,-,4,HDBSCAN,0.02136870409870137
+shape-50018,shapes,1500,32,2,kNN-smoothing,-,4,spectral,0.9920106703123026
+shape-50018,shapes,1500,32,2,lift move,T(d),5,LiftClust v1,0.9973333321497305
+shape-50018,shapes,1500,32,2,lift move,T(d),5,HDBSCAN,0.9973333321497305
+shape-50018,shapes,1500,32,2,lift move,T(d),5,spectral,0.9973333321497305
+shape-50018,shapes,1500,32,2,lift move,auto 0.0,26,LiftClust v1,0.9946702222475231
+shape-50018,shapes,1500,32,2,lift move,auto 0.0,26,HDBSCAN,0.034397055189088394
+shape-50018,shapes,1500,32,2,lift move,auto 0.0,26,spectral,0.9973333321497305
+shape-50018,shapes,1500,32,2,BMS,T(d),5,LiftClust v1,0.9973333321497305
+shape-50018,shapes,1500,32,2,BMS,T(d),5,HDBSCAN,0.03129037349905741
+shape-50018,shapes,1500,32,2,BMS,T(d),5,spectral,0.0010674249337121703
+shape-50018,shapes,1500,32,2,BMS,auto 0.0,3,LiftClust v1,0.9973333321497305
+shape-50018,shapes,1500,32,2,BMS,auto 0.0,3,HDBSCAN,0.0302536791445509
+shape-50018,shapes,1500,32,2,BMS,auto 0.0,3,spectral,0.02540859258816408
+shape-50018,shapes,1500,32,2,MBMS,T(d),5,LiftClust v1,0.9682348090787717
+shape-50018,shapes,1500,32,2,MBMS,T(d),5,HDBSCAN,0.9946702222475231
+shape-50018,shapes,1500,32,2,MBMS,T(d),5,spectral,0.9973333321497305
+shape-50018,shapes,1500,32,2,MBMS,auto 0.0,11,LiftClust v1,0.9629904215991693
+shape-50018,shapes,1500,32,2,MBMS,auto 0.0,11,HDBSCAN,0.9946702222475231
+shape-50018,shapes,1500,32,2,MBMS,auto 0.0,11,spectral,0.9973333321497305
+shape-50019,shapes,1500,32,2,none,-,0,LiftClust v1,0.37580763924942523
+shape-50019,shapes,1500,32,2,none,-,0,HDBSCAN,0.011241427450262494
+shape-50019,shapes,1500,32,2,none,-,0,spectral,0.6039840520211139
+shape-50019,shapes,1500,32,2,kNN-smoothing,-,4,LiftClust v1,0.9241111522717693
+shape-50019,shapes,1500,32,2,kNN-smoothing,-,4,HDBSCAN,0.01749865068525051
+shape-50019,shapes,1500,32,2,kNN-smoothing,-,4,spectral,0.9241111522717693
+shape-50019,shapes,1500,32,2,lift move,T(d),5,LiftClust v1,0.9344006830919969
+shape-50019,shapes,1500,32,2,lift move,T(d),5,HDBSCAN,0.9867022400395167
+shape-50019,shapes,1500,32,2,lift move,T(d),5,spectral,0.5813840485693345
+shape-50019,shapes,1500,32,2,lift move,auto 0.0,51,LiftClust v1,0.24696367510243433
+shape-50019,shapes,1500,32,2,lift move,auto 0.0,51,HDBSCAN,0.026972966990042202
+shape-50019,shapes,1500,32,2,lift move,auto 0.0,51,spectral,0.46933241811889703
+shape-50019,shapes,1500,32,2,BMS,T(d),5,LiftClust v1,0.9473426497085055
+shape-50019,shapes,1500,32,2,BMS,T(d),5,HDBSCAN,0.0212355933385638
+shape-50019,shapes,1500,32,2,BMS,T(d),5,spectral,0.028396061093268282
+shape-50019,shapes,1500,32,2,BMS,auto 0.0,4,LiftClust v1,0.9473426497085055
+shape-50019,shapes,1500,32,2,BMS,auto 0.0,4,HDBSCAN,0.023036753531654887
+shape-50019,shapes,1500,32,2,BMS,auto 0.0,4,spectral,0.01313724645241992
+shape-50019,shapes,1500,32,2,MBMS,T(d),5,LiftClust v1,0.5752917839189535
+shape-50019,shapes,1500,32,2,MBMS,T(d),5,HDBSCAN,0.003450216990022474
+shape-50019,shapes,1500,32,2,MBMS,T(d),5,spectral,0.514243170103354
+shape-50019,shapes,1500,32,2,MBMS,auto 0.0,15,LiftClust v1,0.123562812247268
+shape-50019,shapes,1500,32,2,MBMS,auto 0.0,15,HDBSCAN,0.0138927286132372
+shape-50019,shapes,1500,32,2,MBMS,auto 0.0,15,spectral,0.5085166688155265
+shape-50020,shapes,1500,64,2,none,-,0,LiftClust v1,1.0
+shape-50020,shapes,1500,64,2,none,-,0,HDBSCAN,1.0
+shape-50020,shapes,1500,64,2,none,-,0,spectral,1.0
+shape-50020,shapes,1500,64,2,kNN-smoothing,-,4,LiftClust v1,1.0
+shape-50020,shapes,1500,64,2,kNN-smoothing,-,4,HDBSCAN,0.015832372784194887
+shape-50020,shapes,1500,64,2,kNN-smoothing,-,4,spectral,0.02940291538381445
+shape-50020,shapes,1500,64,2,lift move,T(d),2,LiftClust v1,1.0
+shape-50020,shapes,1500,64,2,lift move,T(d),2,HDBSCAN,1.0
+shape-50020,shapes,1500,64,2,lift move,T(d),2,spectral,1.0
+shape-50020,shapes,1500,64,2,lift move,auto 0.0,0,LiftClust v1,1.0
+shape-50020,shapes,1500,64,2,lift move,auto 0.0,0,HDBSCAN,1.0
+shape-50020,shapes,1500,64,2,lift move,auto 0.0,0,spectral,1.0
+shape-50020,shapes,1500,64,2,BMS,T(d),2,LiftClust v1,1.0
+shape-50020,shapes,1500,64,2,BMS,T(d),2,HDBSCAN,0.03697255829366744
+shape-50020,shapes,1500,64,2,BMS,T(d),2,spectral,1.0
+shape-50020,shapes,1500,64,2,BMS,auto 0.0,0,LiftClust v1,1.0
+shape-50020,shapes,1500,64,2,BMS,auto 0.0,0,HDBSCAN,1.0
+shape-50020,shapes,1500,64,2,BMS,auto 0.0,0,spectral,1.0
+shape-50020,shapes,1500,64,2,MBMS,T(d),2,LiftClust v1,1.0
+shape-50020,shapes,1500,64,2,MBMS,T(d),2,HDBSCAN,1.0
+shape-50020,shapes,1500,64,2,MBMS,T(d),2,spectral,1.0
+shape-50020,shapes,1500,64,2,MBMS,auto 0.0,9,LiftClust v1,1.0
+shape-50020,shapes,1500,64,2,MBMS,auto 0.0,9,HDBSCAN,1.0
+shape-50020,shapes,1500,64,2,MBMS,auto 0.0,9,spectral,1.0
+shape-50021,shapes,1500,64,2,none,-,0,LiftClust v1,0.9577602756611612
+shape-50021,shapes,1500,64,2,none,-,0,HDBSCAN,1.0
+shape-50021,shapes,1500,64,2,none,-,0,spectral,1.0
+shape-50021,shapes,1500,64,2,kNN-smoothing,-,4,LiftClust v1,0.9973333321497305
+shape-50021,shapes,1500,64,2,kNN-smoothing,-,4,HDBSCAN,0.021863862504650236
+shape-50021,shapes,1500,64,2,kNN-smoothing,-,4,spectral,0.09124609270763664
+shape-50021,shapes,1500,64,2,lift move,T(d),2,LiftClust v1,1.0
+shape-50021,shapes,1500,64,2,lift move,T(d),2,HDBSCAN,1.0
+shape-50021,shapes,1500,64,2,lift move,T(d),2,spectral,1.0
+shape-50021,shapes,1500,64,2,lift move,auto 0.0,19,LiftClust v1,1.0
+shape-50021,shapes,1500,64,2,lift move,auto 0.0,19,HDBSCAN,0.01984744070373809
+shape-50021,shapes,1500,64,2,lift move,auto 0.0,19,spectral,0.9973333321497305
+shape-50021,shapes,1500,64,2,BMS,T(d),2,LiftClust v1,1.0
+shape-50021,shapes,1500,64,2,BMS,T(d),2,HDBSCAN,0.030114710362560783
+shape-50021,shapes,1500,64,2,BMS,T(d),2,spectral,0.0060882278437987426
+shape-50021,shapes,1500,64,2,BMS,auto 0.0,3,LiftClust v1,1.0
+shape-50021,shapes,1500,64,2,BMS,auto 0.0,3,HDBSCAN,0.026628762063462468
+shape-50021,shapes,1500,64,2,BMS,auto 0.0,3,spectral,0.00047736263846486393
+shape-50021,shapes,1500,64,2,MBMS,T(d),2,LiftClust v1,0.9946702222222222
+shape-50021,shapes,1500,64,2,MBMS,T(d),2,HDBSCAN,1.0
+shape-50021,shapes,1500,64,2,MBMS,T(d),2,spectral,1.0
+shape-50021,shapes,1500,64,2,MBMS,auto 0.0,12,LiftClust v1,0.9973333321497305
+shape-50021,shapes,1500,64,2,MBMS,auto 0.0,12,HDBSCAN,1.0
+shape-50021,shapes,1500,64,2,MBMS,auto 0.0,12,spectral,1.0
+shape-50022,shapes,1500,64,2,none,-,0,LiftClust v1,0.2713024680609796
+shape-50022,shapes,1500,64,2,none,-,0,HDBSCAN,0.5731080142004124
+shape-50022,shapes,1500,64,2,none,-,0,spectral,0.989354676160807
+shape-50022,shapes,1500,64,2,kNN-smoothing,-,4,LiftClust v1,0.9973333321497305
+shape-50022,shapes,1500,64,2,kNN-smoothing,-,4,HDBSCAN,0.022232598089870447
+shape-50022,shapes,1500,64,2,kNN-smoothing,-,4,spectral,0.3102378989371965
+shape-50022,shapes,1500,64,2,lift move,T(d),2,LiftClust v1,1.0
+shape-50022,shapes,1500,64,2,lift move,T(d),2,HDBSCAN,1.0
+shape-50022,shapes,1500,64,2,lift move,T(d),2,spectral,1.0
+shape-50022,shapes,1500,64,2,lift move,auto 0.0,14,LiftClust v1,0.9893546763629434
+shape-50022,shapes,1500,64,2,lift move,auto 0.0,14,HDBSCAN,0.029008542524430306
+shape-50022,shapes,1500,64,2,lift move,auto 0.0,14,spectral,1.0
+shape-50022,shapes,1500,64,2,BMS,T(d),2,LiftClust v1,1.0
+shape-50022,shapes,1500,64,2,BMS,T(d),2,HDBSCAN,1.0
+shape-50022,shapes,1500,64,2,BMS,T(d),2,spectral,1.0
+shape-50022,shapes,1500,64,2,BMS,auto 0.0,3,LiftClust v1,1.0
+shape-50022,shapes,1500,64,2,BMS,auto 0.0,3,HDBSCAN,0.0277972779639503
+shape-50022,shapes,1500,64,2,BMS,auto 0.0,3,spectral,0.03976939091442908
+shape-50022,shapes,1500,64,2,MBMS,T(d),2,LiftClust v1,0.9814080415589282
+shape-50022,shapes,1500,64,2,MBMS,T(d),2,HDBSCAN,0.9973333321497305
+shape-50022,shapes,1500,64,2,MBMS,T(d),2,spectral,1.0
+shape-50022,shapes,1500,64,2,MBMS,auto 0.0,16,LiftClust v1,0.9656108364152372
+shape-50022,shapes,1500,64,2,MBMS,auto 0.0,16,HDBSCAN,1.0
+shape-50022,shapes,1500,64,2,MBMS,auto 0.0,16,spectral,1.0
+shape-50023,shapes,1500,64,2,none,-,0,LiftClust v1,0.0
+shape-50023,shapes,1500,64,2,none,-,0,HDBSCAN,0.2462302564841383
+shape-50023,shapes,1500,64,2,none,-,0,spectral,0.4476386271585171
+shape-50023,shapes,1500,64,2,kNN-smoothing,-,4,LiftClust v1,0.32070319587264917
+shape-50023,shapes,1500,64,2,kNN-smoothing,-,4,HDBSCAN,0.017774729193516425
+shape-50023,shapes,1500,64,2,kNN-smoothing,-,4,spectral,0.00023133266639364513
+shape-50023,shapes,1500,64,2,lift move,T(d),2,LiftClust v1,0.4317172291622608
+shape-50023,shapes,1500,64,2,lift move,T(d),2,HDBSCAN,0.34879245106244966
+shape-50023,shapes,1500,64,2,lift move,T(d),2,spectral,0.6964660975090473
+shape-50023,shapes,1500,64,2,lift move,auto 0.0,27,LiftClust v1,0.10465165334183076
+shape-50023,shapes,1500,64,2,lift move,auto 0.0,27,HDBSCAN,0.028442271792593687
+shape-50023,shapes,1500,64,2,lift move,auto 0.0,27,spectral,0.4143453204466601
+shape-50023,shapes,1500,64,2,BMS,T(d),2,LiftClust v1,0.9318229656779389
+shape-50023,shapes,1500,64,2,BMS,T(d),2,HDBSCAN,0.9814080415589282
+shape-50023,shapes,1500,64,2,BMS,T(d),2,spectral,0.5773232428767021
+shape-50023,shapes,1500,64,2,BMS,auto 0.0,4,LiftClust v1,0.13803383229813246
+shape-50023,shapes,1500,64,2,BMS,auto 0.0,4,HDBSCAN,0.03446880078944409
+shape-50023,shapes,1500,64,2,BMS,auto 0.0,4,spectral,0.5512722485609469
+shape-50023,shapes,1500,64,2,MBMS,T(d),2,LiftClust v1,0.4247305530354109
+shape-50023,shapes,1500,64,2,MBMS,T(d),2,HDBSCAN,0.49023052276874024
+shape-50023,shapes,1500,64,2,MBMS,T(d),2,spectral,0.48593134945169575
+shape-50023,shapes,1500,64,2,MBMS,auto 0.0,12,LiftClust v1,0.06871026587426585
+shape-50023,shapes,1500,64,2,MBMS,auto 0.0,12,HDBSCAN,0.378950014175265
+shape-50023,shapes,1500,64,2,MBMS,auto 0.0,12,spectral,0.47299306768147004
+shape-50024,shapes,1500,128,2,none,-,0,LiftClust v1,1.0
+shape-50024,shapes,1500,128,2,none,-,0,HDBSCAN,1.0
+shape-50024,shapes,1500,128,2,none,-,0,spectral,1.0
+shape-50024,shapes,1500,128,2,kNN-smoothing,-,4,LiftClust v1,1.0
+shape-50024,shapes,1500,128,2,kNN-smoothing,-,4,HDBSCAN,0.014795654729370767
+shape-50024,shapes,1500,128,2,kNN-smoothing,-,4,spectral,0.037957677931975506
+shape-50024,shapes,1500,128,2,lift move,T(d),1,LiftClust v1,1.0
+shape-50024,shapes,1500,128,2,lift move,T(d),1,HDBSCAN,1.0
+shape-50024,shapes,1500,128,2,lift move,T(d),1,spectral,1.0
+shape-50024,shapes,1500,128,2,lift move,auto 0.0,0,LiftClust v1,1.0
+shape-50024,shapes,1500,128,2,lift move,auto 0.0,0,HDBSCAN,1.0
+shape-50024,shapes,1500,128,2,lift move,auto 0.0,0,spectral,1.0
+shape-50024,shapes,1500,128,2,BMS,T(d),1,LiftClust v1,1.0
+shape-50024,shapes,1500,128,2,BMS,T(d),1,HDBSCAN,1.0
+shape-50024,shapes,1500,128,2,BMS,T(d),1,spectral,1.0
+shape-50024,shapes,1500,128,2,BMS,auto 0.0,0,LiftClust v1,1.0
+shape-50024,shapes,1500,128,2,BMS,auto 0.0,0,HDBSCAN,1.0
+shape-50024,shapes,1500,128,2,BMS,auto 0.0,0,spectral,1.0
+shape-50024,shapes,1500,128,2,MBMS,T(d),1,LiftClust v1,1.0
+shape-50024,shapes,1500,128,2,MBMS,T(d),1,HDBSCAN,1.0
+shape-50024,shapes,1500,128,2,MBMS,T(d),1,spectral,1.0
+shape-50024,shapes,1500,128,2,MBMS,auto 0.0,46,LiftClust v1,1.0
+shape-50024,shapes,1500,128,2,MBMS,auto 0.0,46,HDBSCAN,1.0
+shape-50024,shapes,1500,128,2,MBMS,auto 0.0,46,spectral,1.0
+shape-50025,shapes,1500,128,2,none,-,0,LiftClust v1,0.9473426494585373
+shape-50025,shapes,1500,128,2,none,-,0,HDBSCAN,0.9973333321497305
+shape-50025,shapes,1500,128,2,none,-,0,spectral,1.0
+shape-50025,shapes,1500,128,2,kNN-smoothing,-,4,LiftClust v1,1.0
+shape-50025,shapes,1500,128,2,kNN-smoothing,-,4,HDBSCAN,0.019494719250356222
+shape-50025,shapes,1500,128,2,kNN-smoothing,-,4,spectral,0.033122614330389044
+shape-50025,shapes,1500,128,2,lift move,T(d),1,LiftClust v1,0.9973333321497305
+shape-50025,shapes,1500,128,2,lift move,T(d),1,HDBSCAN,1.0
+shape-50025,shapes,1500,128,2,lift move,T(d),1,spectral,1.0
+shape-50025,shapes,1500,128,2,lift move,auto 0.0,20,LiftClust v1,1.0
+shape-50025,shapes,1500,128,2,lift move,auto 0.0,20,HDBSCAN,0.022448096516606914
+shape-50025,shapes,1500,128,2,lift move,auto 0.0,20,spectral,1.0
+shape-50025,shapes,1500,128,2,BMS,T(d),1,LiftClust v1,1.0
+shape-50025,shapes,1500,128,2,BMS,T(d),1,HDBSCAN,1.0
+shape-50025,shapes,1500,128,2,BMS,T(d),1,spectral,1.0
+shape-50025,shapes,1500,128,2,BMS,auto 0.0,3,LiftClust v1,1.0
+shape-50025,shapes,1500,128,2,BMS,auto 0.0,3,HDBSCAN,0.028027062126514252
+shape-50025,shapes,1500,128,2,BMS,auto 0.0,3,spectral,1.0
+shape-50025,shapes,1500,128,2,MBMS,T(d),1,LiftClust v1,0.9973333321497305
+shape-50025,shapes,1500,128,2,MBMS,T(d),1,HDBSCAN,1.0
+shape-50025,shapes,1500,128,2,MBMS,T(d),1,spectral,1.0
+shape-50025,shapes,1500,128,2,MBMS,auto 0.0,9,LiftClust v1,1.0
+shape-50025,shapes,1500,128,2,MBMS,auto 0.0,9,HDBSCAN,1.0
+shape-50025,shapes,1500,128,2,MBMS,auto 0.0,9,spectral,1.0
+shape-50026,shapes,1500,128,2,none,-,0,LiftClust v1,0.18167465528587134
+shape-50026,shapes,1500,128,2,none,-,0,HDBSCAN,0.31615838763602494
+shape-50026,shapes,1500,128,2,none,-,0,spectral,0.6699981332326015
+shape-50026,shapes,1500,128,2,kNN-smoothing,-,4,LiftClust v1,0.9603735648000313
+shape-50026,shapes,1500,128,2,kNN-smoothing,-,4,HDBSCAN,0.024146436169664793
+shape-50026,shapes,1500,128,2,kNN-smoothing,-,4,spectral,0.0001956898141913473
+shape-50026,shapes,1500,128,2,lift move,T(d),1,LiftClust v1,0.012109316360603646
+shape-50026,shapes,1500,128,2,lift move,T(d),1,HDBSCAN,0.5043291312034045
+shape-50026,shapes,1500,128,2,lift move,T(d),1,spectral,0.9893546763629434
+shape-50026,shapes,1500,128,2,lift move,auto 0.0,19,LiftClust v1,0.9447471407770666
+shape-50026,shapes,1500,128,2,lift move,auto 0.0,19,HDBSCAN,0.030756182723312944
+shape-50026,shapes,1500,128,2,lift move,auto 0.0,19,spectral,0.28396962910685974
+shape-50026,shapes,1500,128,2,BMS,T(d),1,LiftClust v1,0.9814080420884723
+shape-50026,shapes,1500,128,2,BMS,T(d),1,HDBSCAN,0.9973333321497305
+shape-50026,shapes,1500,128,2,BMS,T(d),1,spectral,0.9447471691042854
+shape-50026,shapes,1500,128,2,BMS,auto 0.0,3,LiftClust v1,0.9893546763629434
+shape-50026,shapes,1500,128,2,BMS,auto 0.0,3,HDBSCAN,0.028474315940639084
+shape-50026,shapes,1500,128,2,BMS,auto 0.0,3,spectral,0.6376365064530679
+shape-50026,shapes,1500,128,2,MBMS,T(d),1,LiftClust v1,0.8074733858302523
+shape-50026,shapes,1500,128,2,MBMS,T(d),1,HDBSCAN,0.9577602708488033
+shape-50026,shapes,1500,128,2,MBMS,T(d),1,spectral,0.812276802857755
+shape-50026,shapes,1500,128,2,MBMS,auto 0.0,13,LiftClust v1,0.9344006830919969
+shape-50026,shapes,1500,128,2,MBMS,auto 0.0,13,HDBSCAN,0.9629904217748563
+shape-50026,shapes,1500,128,2,MBMS,auto 0.0,13,spectral,0.8195089411953401
+shape-50027,shapes,1500,128,2,none,-,0,LiftClust v1,0.007391672613400558
+shape-50027,shapes,1500,128,2,none,-,0,HDBSCAN,0.01765067359779334
+shape-50027,shapes,1500,128,2,none,-,0,spectral,0.3856456209435033
+shape-50027,shapes,1500,128,2,kNN-smoothing,-,4,LiftClust v1,0.6461800570947778
+shape-50027,shapes,1500,128,2,kNN-smoothing,-,4,HDBSCAN,0.01604026232404301
+shape-50027,shapes,1500,128,2,kNN-smoothing,-,4,spectral,0.0002139969824376024
+shape-50027,shapes,1500,128,2,lift move,T(d),1,LiftClust v1,0.023735895818733463
+shape-50027,shapes,1500,128,2,lift move,T(d),1,HDBSCAN,0.3879172990975445
+shape-50027,shapes,1500,128,2,lift move,T(d),1,spectral,0.4584194607624756
+shape-50027,shapes,1500,128,2,lift move,auto 0.0,4,LiftClust v1,0.7463268921159985
+shape-50027,shapes,1500,128,2,lift move,auto 0.0,4,HDBSCAN,0.5296998710221621
+shape-50027,shapes,1500,128,2,lift move,auto 0.0,4,spectral,0.433464362158659
+shape-50027,shapes,1500,128,2,BMS,T(d),1,LiftClust v1,0.7166554627321632
+shape-50027,shapes,1500,128,2,BMS,T(d),1,HDBSCAN,0.2751211014021407
+shape-50027,shapes,1500,128,2,BMS,T(d),1,spectral,0.47299244975199145
+shape-50027,shapes,1500,128,2,BMS,auto 0.0,5,LiftClust v1,0.38734588122735186
+shape-50027,shapes,1500,128,2,BMS,auto 0.0,5,HDBSCAN,0.02422988054383854
+shape-50027,shapes,1500,128,2,BMS,auto 0.0,5,spectral,0.5834315526788053
+shape-50027,shapes,1500,128,2,MBMS,T(d),1,LiftClust v1,0.3973390893423945
+shape-50027,shapes,1500,128,2,MBMS,T(d),1,HDBSCAN,0.4915311301686703
+shape-50027,shapes,1500,128,2,MBMS,T(d),1,spectral,0.3973390893423945
+shape-50027,shapes,1500,128,2,MBMS,auto 0.0,10,LiftClust v1,0.3176534433050863
+shape-50027,shapes,1500,128,2,MBMS,auto 0.0,10,HDBSCAN,0.28231432871842593
+shape-50027,shapes,1500,128,2,MBMS,auto 0.0,10,spectral,0.37412647337293997
+shape-50028,shapes,1500,2,2,none,-,0,LiftClust v1,0.9814080420884723
+shape-50028,shapes,1500,2,2,none,-,0,HDBSCAN,0.5100962333504717
+shape-50028,shapes,1500,2,2,none,-,0,spectral,0.2274725360156958
+shape-50028,shapes,1500,2,2,kNN-smoothing,-,4,LiftClust v1,0.9814080420884723
+shape-50028,shapes,1500,2,2,kNN-smoothing,-,4,HDBSCAN,0.013933615644230204
+shape-50028,shapes,1500,2,2,kNN-smoothing,-,4,spectral,0.04022798520464301
+shape-50028,shapes,1500,2,2,lift move,T(d),80,LiftClust v1,0.14961412202673222
+shape-50028,shapes,1500,2,2,lift move,T(d),80,HDBSCAN,0.02747508694150053
+shape-50028,shapes,1500,2,2,lift move,T(d),80,spectral,0.0013162385091141288
+shape-50028,shapes,1500,2,2,lift move,auto 0.0,0,LiftClust v1,0.9814080420884723
+shape-50028,shapes,1500,2,2,lift move,auto 0.0,0,HDBSCAN,0.5100962333504717
+shape-50028,shapes,1500,2,2,lift move,auto 0.0,0,spectral,0.2274725360156958
+shape-50028,shapes,1500,2,2,BMS,T(d),80,LiftClust v1,0.6007824066398557
+shape-50028,shapes,1500,2,2,BMS,T(d),80,HDBSCAN,0.03349931498495431
+shape-50028,shapes,1500,2,2,BMS,T(d),80,spectral,0.07708190064206258
+shape-50028,shapes,1500,2,2,BMS,auto 0.0,0,LiftClust v1,0.9814080420884723
+shape-50028,shapes,1500,2,2,BMS,auto 0.0,0,HDBSCAN,0.5100962333504717
+shape-50028,shapes,1500,2,2,BMS,auto 0.0,0,spectral,0.2274725360156958
+shape-50028,shapes,1500,2,2,MBMS,T(d),80,LiftClust v1,0.9867022401657675
+shape-50028,shapes,1500,2,2,MBMS,T(d),80,HDBSCAN,0.020895102260388546
+shape-50028,shapes,1500,2,2,MBMS,T(d),80,spectral,0.9867022401657675
+shape-50028,shapes,1500,2,2,MBMS,auto 0.0,0,LiftClust v1,0.9814080420884723
+shape-50028,shapes,1500,2,2,MBMS,auto 0.0,0,HDBSCAN,0.5100962333504717
+shape-50028,shapes,1500,2,2,MBMS,auto 0.0,0,spectral,0.2274725360156958
+shape-50029,shapes,1500,2,2,none,-,0,LiftClust v1,0.9840533624970526
+shape-50029,shapes,1500,2,2,none,-,0,HDBSCAN,0.9973333321497305
+shape-50029,shapes,1500,2,2,none,-,0,spectral,0.9395668333708888
+shape-50029,shapes,1500,2,2,kNN-smoothing,-,4,LiftClust v1,0.9973333321497305
+shape-50029,shapes,1500,2,2,kNN-smoothing,-,4,HDBSCAN,0.013324324525822447
+shape-50029,shapes,1500,2,2,kNN-smoothing,-,4,spectral,0.003924663081172
+shape-50029,shapes,1500,2,2,lift move,T(d),80,LiftClust v1,0.1675398080965027
+shape-50029,shapes,1500,2,2,lift move,T(d),80,HDBSCAN,0.023251544026506886
+shape-50029,shapes,1500,2,2,lift move,T(d),80,spectral,0.1054833887128409
+shape-50029,shapes,1500,2,2,lift move,auto 0.0,0,LiftClust v1,0.9840533624970526
+shape-50029,shapes,1500,2,2,lift move,auto 0.0,0,HDBSCAN,0.9973333321497305
+shape-50029,shapes,1500,2,2,lift move,auto 0.0,0,spectral,0.9395668333708888
+shape-50029,shapes,1500,2,2,BMS,T(d),80,LiftClust v1,0.5884589354497377
+shape-50029,shapes,1500,2,2,BMS,T(d),80,HDBSCAN,0.02969797895543406
+shape-50029,shapes,1500,2,2,BMS,T(d),80,spectral,0.00426328690267314
+shape-50029,shapes,1500,2,2,BMS,auto 0.0,0,LiftClust v1,0.9840533624970526
+shape-50029,shapes,1500,2,2,BMS,auto 0.0,0,HDBSCAN,0.9973333321497305
+shape-50029,shapes,1500,2,2,BMS,auto 0.0,0,spectral,0.9395668333708888
+shape-50029,shapes,1500,2,2,MBMS,T(d),80,LiftClust v1,1.0
+shape-50029,shapes,1500,2,2,MBMS,T(d),80,HDBSCAN,0.01951431346837183
+shape-50029,shapes,1500,2,2,MBMS,T(d),80,spectral,1.0
+shape-50029,shapes,1500,2,2,MBMS,auto 0.0,9,LiftClust v1,0.9973333321497305
+shape-50029,shapes,1500,2,2,MBMS,auto 0.0,9,HDBSCAN,0.01859160337354182
+shape-50029,shapes,1500,2,2,MBMS,auto 0.0,9,spectral,1.0
+shape-50030,shapes,1500,2,2,none,-,0,LiftClust v1,0.9840533624970526
+shape-50030,shapes,1500,2,2,none,-,0,HDBSCAN,0.9920106703123026
+shape-50030,shapes,1500,2,2,none,-,0,spectral,0.01785438569523246
+shape-50030,shapes,1500,2,2,kNN-smoothing,-,4,LiftClust v1,0.9946702222475231
+shape-50030,shapes,1500,2,2,kNN-smoothing,-,4,HDBSCAN,0.013598650466149815
+shape-50030,shapes,1500,2,2,kNN-smoothing,-,4,spectral,0.143913693736105
+shape-50030,shapes,1500,2,2,lift move,T(d),80,LiftClust v1,0.14330996901618984
+shape-50030,shapes,1500,2,2,lift move,T(d),80,HDBSCAN,0.023166012253485746
+shape-50030,shapes,1500,2,2,lift move,T(d),80,spectral,0.3057354418659477
+shape-50030,shapes,1500,2,2,lift move,auto 0.0,0,LiftClust v1,0.9840533624970526
+shape-50030,shapes,1500,2,2,lift move,auto 0.0,0,HDBSCAN,0.9920106703123026
+shape-50030,shapes,1500,2,2,lift move,auto 0.0,0,spectral,0.01785438569523246
+shape-50030,shapes,1500,2,2,BMS,T(d),80,LiftClust v1,0.3611226576008305
+shape-50030,shapes,1500,2,2,BMS,T(d),80,HDBSCAN,0.03263007390785919
+shape-50030,shapes,1500,2,2,BMS,T(d),80,spectral,0.06704956546744457
+shape-50030,shapes,1500,2,2,BMS,auto 0.0,0,LiftClust v1,0.9840533624970526
+shape-50030,shapes,1500,2,2,BMS,auto 0.0,0,HDBSCAN,0.9920106703123026
+shape-50030,shapes,1500,2,2,BMS,auto 0.0,0,spectral,0.01785438569523246
+shape-50030,shapes,1500,2,2,MBMS,T(d),80,LiftClust v1,0.9946702222222222
+shape-50030,shapes,1500,2,2,MBMS,T(d),80,HDBSCAN,0.0188998278811421
+shape-50030,shapes,1500,2,2,MBMS,T(d),80,spectral,0.8536789124714906
+shape-50030,shapes,1500,2,2,MBMS,auto 0.0,5,LiftClust v1,0.9946702222475231
+shape-50030,shapes,1500,2,2,MBMS,auto 0.0,5,HDBSCAN,0.01872702371066173
+shape-50030,shapes,1500,2,2,MBMS,auto 0.0,5,spectral,0.9973333321497305
+shape-50031,shapes,1500,2,2,none,-,0,LiftClust v1,0.9814080417354429
+shape-50031,shapes,1500,2,2,none,-,0,HDBSCAN,0.5065993282512601
+shape-50031,shapes,1500,2,2,none,-,0,spectral,0.2576847982576097
+shape-50031,shapes,1500,2,2,kNN-smoothing,-,4,LiftClust v1,0.9840533624970526
+shape-50031,shapes,1500,2,2,kNN-smoothing,-,4,HDBSCAN,0.014790441856275973
+shape-50031,shapes,1500,2,2,kNN-smoothing,-,4,spectral,0.05828536977204627
+shape-50031,shapes,1500,2,2,lift move,T(d),80,LiftClust v1,0.1144110274919922
+shape-50031,shapes,1500,2,2,lift move,T(d),80,HDBSCAN,0.039844650117490936
+shape-50031,shapes,1500,2,2,lift move,T(d),80,spectral,0.01393491949685627
+shape-50031,shapes,1500,2,2,lift move,auto 0.0,0,LiftClust v1,0.9814080417354429
+shape-50031,shapes,1500,2,2,lift move,auto 0.0,0,HDBSCAN,0.5065993282512601
+shape-50031,shapes,1500,2,2,lift move,auto 0.0,0,spectral,0.2576847982576097
+shape-50031,shapes,1500,2,2,BMS,T(d),80,LiftClust v1,0.6094317106988403
+shape-50031,shapes,1500,2,2,BMS,T(d),80,HDBSCAN,0.03625135269646692
+shape-50031,shapes,1500,2,2,BMS,T(d),80,spectral,0.004718233209206399
+shape-50031,shapes,1500,2,2,BMS,auto 0.0,0,LiftClust v1,0.9814080417354429
+shape-50031,shapes,1500,2,2,BMS,auto 0.0,0,HDBSCAN,0.5065993282512601
+shape-50031,shapes,1500,2,2,BMS,auto 0.0,0,spectral,0.2576847982576097
+shape-50031,shapes,1500,2,2,MBMS,T(d),80,LiftClust v1,0.9761280770611195
+shape-50031,shapes,1500,2,2,MBMS,T(d),80,HDBSCAN,0.017384169308130252
+shape-50031,shapes,1500,2,2,MBMS,T(d),80,spectral,0.9761280770611195
+shape-50031,shapes,1500,2,2,MBMS,auto 0.0,5,LiftClust v1,0.986702240418269
+shape-50031,shapes,1500,2,2,MBMS,auto 0.0,5,HDBSCAN,0.0207490272679206
+shape-50031,shapes,1500,2,2,MBMS,auto 0.0,5,spectral,0.9814080426180162
+shape-50032,shapes,1500,4,2,none,-,0,LiftClust v1,0.986702240418269
+shape-50032,shapes,1500,4,2,none,-,0,HDBSCAN,0.5168358126304359
+shape-50032,shapes,1500,4,2,none,-,0,spectral,0.9946702222475231
+shape-50032,shapes,1500,4,2,kNN-smoothing,-,4,LiftClust v1,0.9946702222475231
+shape-50032,shapes,1500,4,2,kNN-smoothing,-,4,HDBSCAN,0.014384241341686825
+shape-50032,shapes,1500,4,2,kNN-smoothing,-,4,spectral,4.317387366340819e-05
+shape-50032,shapes,1500,4,2,lift move,T(d),56,LiftClust v1,0.17381621274953907
+shape-50032,shapes,1500,4,2,lift move,T(d),56,HDBSCAN,0.025084431553488475
+shape-50032,shapes,1500,4,2,lift move,T(d),56,spectral,0.06113635906425368
+shape-50032,shapes,1500,4,2,lift move,auto 0.0,0,LiftClust v1,0.986702240418269
+shape-50032,shapes,1500,4,2,lift move,auto 0.0,0,HDBSCAN,0.5168358126304359
+shape-50032,shapes,1500,4,2,lift move,auto 0.0,0,spectral,0.9946702222475231
+shape-50032,shapes,1500,4,2,BMS,T(d),56,LiftClust v1,0.46992407647519546
+shape-50032,shapes,1500,4,2,BMS,T(d),56,HDBSCAN,0.043873288443237526
+shape-50032,shapes,1500,4,2,BMS,T(d),56,spectral,0.0032097085828116045
+shape-50032,shapes,1500,4,2,BMS,auto 0.0,0,LiftClust v1,0.986702240418269
+shape-50032,shapes,1500,4,2,BMS,auto 0.0,0,HDBSCAN,0.5168358126304359
+shape-50032,shapes,1500,4,2,BMS,auto 0.0,0,spectral,0.9946702222475231
+shape-50032,shapes,1500,4,2,MBMS,T(d),56,LiftClust v1,0.986702240418269
+shape-50032,shapes,1500,4,2,MBMS,T(d),56,HDBSCAN,0.5168358126304359
+shape-50032,shapes,1500,4,2,MBMS,T(d),56,spectral,0.9946702222475231
+shape-50032,shapes,1500,4,2,MBMS,auto 0.0,12,LiftClust v1,0.986702240418269
+shape-50032,shapes,1500,4,2,MBMS,auto 0.0,12,HDBSCAN,0.5168358126304359
+shape-50032,shapes,1500,4,2,MBMS,auto 0.0,12,spectral,0.9946702222475231
+shape-50033,shapes,1500,4,2,none,-,0,LiftClust v1,0.9708623438963434
+shape-50033,shapes,1500,4,2,none,-,0,HDBSCAN,0.9946702222222222
+shape-50033,shapes,1500,4,2,none,-,0,spectral,0.012497165427255619
+shape-50033,shapes,1500,4,2,kNN-smoothing,-,4,LiftClust v1,0.9946702222222222
+shape-50033,shapes,1500,4,2,kNN-smoothing,-,4,HDBSCAN,0.014266654158937199
+shape-50033,shapes,1500,4,2,kNN-smoothing,-,4,spectral,0.04784172908894554
+shape-50033,shapes,1500,4,2,lift move,T(d),56,LiftClust v1,0.18508955077490513
+shape-50033,shapes,1500,4,2,lift move,T(d),56,HDBSCAN,0.03241800270719861
+shape-50033,shapes,1500,4,2,lift move,T(d),56,spectral,-0.00010742801439331776
+shape-50033,shapes,1500,4,2,lift move,auto 0.0,17,LiftClust v1,0.2715665875328687
+shape-50033,shapes,1500,4,2,lift move,auto 0.0,17,HDBSCAN,0.0326765452162266
+shape-50033,shapes,1500,4,2,lift move,auto 0.0,17,spectral,0.02757668083719726
+shape-50033,shapes,1500,4,2,BMS,T(d),56,LiftClust v1,0.3198585268070233
+shape-50033,shapes,1500,4,2,BMS,T(d),56,HDBSCAN,0.04442173365387331
+shape-50033,shapes,1500,4,2,BMS,T(d),56,spectral,0.0003354894959673648
+shape-50033,shapes,1500,4,2,BMS,auto 0.0,3,LiftClust v1,0.03818638070446897
+shape-50033,shapes,1500,4,2,BMS,auto 0.0,3,HDBSCAN,0.02762990989027639
+shape-50033,shapes,1500,4,2,BMS,auto 0.0,3,spectral,0.9946702222222222
+shape-50033,shapes,1500,4,2,MBMS,T(d),56,LiftClust v1,0.9840533624970526
+shape-50033,shapes,1500,4,2,MBMS,T(d),56,HDBSCAN,0.6567974800317843
+shape-50033,shapes,1500,4,2,MBMS,T(d),56,spectral,0.007802716359428033
+shape-50033,shapes,1500,4,2,MBMS,auto 0.0,3,LiftClust v1,0.9840533624970526
+shape-50033,shapes,1500,4,2,MBMS,auto 0.0,3,HDBSCAN,0.6573954847896574
+shape-50033,shapes,1500,4,2,MBMS,auto 0.0,3,spectral,0.008819886610399246
+shape-50034,shapes,1500,4,2,none,-,0,LiftClust v1,0.37910202399744264
+shape-50034,shapes,1500,4,2,none,-,0,HDBSCAN,0.989354676160807
+shape-50034,shapes,1500,4,2,none,-,0,spectral,0.9761280770611195
+shape-50034,shapes,1500,4,2,kNN-smoothing,-,4,LiftClust v1,0.9867022400395167
+shape-50034,shapes,1500,4,2,kNN-smoothing,-,4,HDBSCAN,0.015520759570718022
+shape-50034,shapes,1500,4,2,kNN-smoothing,-,4,spectral,0.20511984553989743
+shape-50034,shapes,1500,4,2,lift move,T(d),56,LiftClust v1,0.5580960342732308
+shape-50034,shapes,1500,4,2,lift move,T(d),56,HDBSCAN,0.02423296801229345
+shape-50034,shapes,1500,4,2,lift move,T(d),56,spectral,0.09275127640329459
+shape-50034,shapes,1500,4,2,lift move,auto 0.0,0,LiftClust v1,0.37910202399744264
+shape-50034,shapes,1500,4,2,lift move,auto 0.0,0,HDBSCAN,0.989354676160807
+shape-50034,shapes,1500,4,2,lift move,auto 0.0,0,spectral,0.9761280770611195
+shape-50034,shapes,1500,4,2,BMS,T(d),56,LiftClust v1,0.27194197548442745
+shape-50034,shapes,1500,4,2,BMS,T(d),56,HDBSCAN,0.03922233890015837
+shape-50034,shapes,1500,4,2,BMS,T(d),56,spectral,0.05330314733468078
+shape-50034,shapes,1500,4,2,BMS,auto 0.0,3,LiftClust v1,0.9973333321497305
+shape-50034,shapes,1500,4,2,BMS,auto 0.0,3,HDBSCAN,0.035795303852529325
+shape-50034,shapes,1500,4,2,BMS,auto 0.0,3,spectral,0.15122537114522722
+shape-50034,shapes,1500,4,2,MBMS,T(d),56,LiftClust v1,0.9840533618914542
+shape-50034,shapes,1500,4,2,MBMS,T(d),56,HDBSCAN,0.9761280770611195
+shape-50034,shapes,1500,4,2,MBMS,T(d),56,spectral,0.22619723206260342
+shape-50034,shapes,1500,4,2,MBMS,auto 0.0,7,LiftClust v1,0.9920106702364507
+shape-50034,shapes,1500,4,2,MBMS,auto 0.0,7,HDBSCAN,0.9814080426180162
+shape-50034,shapes,1500,4,2,MBMS,auto 0.0,7,spectral,0.00780492064724584
+shape-50035,shapes,1500,4,2,none,-,0,LiftClust v1,0.03871232220689267
+shape-50035,shapes,1500,4,2,none,-,0,HDBSCAN,0.5541870973138575
+shape-50035,shapes,1500,4,2,none,-,0,spectral,0.3693061627078668
+shape-50035,shapes,1500,4,2,kNN-smoothing,-,4,LiftClust v1,0.989354676160807
+shape-50035,shapes,1500,4,2,kNN-smoothing,-,4,HDBSCAN,0.017555019802987036
+shape-50035,shapes,1500,4,2,kNN-smoothing,-,4,spectral,0.16485309034019566
+shape-50035,shapes,1500,4,2,lift move,T(d),56,LiftClust v1,0.45660567474222463
+shape-50035,shapes,1500,4,2,lift move,T(d),56,HDBSCAN,0.5309358933278483
+shape-50035,shapes,1500,4,2,lift move,T(d),56,spectral,0.35168347087390234
+shape-50035,shapes,1500,4,2,lift move,auto 0.0,0,LiftClust v1,0.03871232220689267
+shape-50035,shapes,1500,4,2,lift move,auto 0.0,0,HDBSCAN,0.5541870973138575
+shape-50035,shapes,1500,4,2,lift move,auto 0.0,0,spectral,0.3693061627078668
+shape-50035,shapes,1500,4,2,BMS,T(d),56,LiftClust v1,0.7026361890037061
+shape-50035,shapes,1500,4,2,BMS,T(d),56,HDBSCAN,0.04457330866034296
+shape-50035,shapes,1500,4,2,BMS,T(d),56,spectral,0.03512472678380738
+shape-50035,shapes,1500,4,2,BMS,auto 0.0,4,LiftClust v1,0.9946702222475231
+shape-50035,shapes,1500,4,2,BMS,auto 0.0,4,HDBSCAN,0.03538200479844507
+shape-50035,shapes,1500,4,2,BMS,auto 0.0,4,spectral,0.9946702222475231
+shape-50035,shapes,1500,4,2,MBMS,T(d),56,LiftClust v1,0.0810407691755788
+shape-50035,shapes,1500,4,2,MBMS,T(d),56,HDBSCAN,0.04803918985321894
+shape-50035,shapes,1500,4,2,MBMS,T(d),56,spectral,0.703168912510253
+shape-50035,shapes,1500,4,2,MBMS,auto 0.0,6,LiftClust v1,0.04299692045165874
+shape-50035,shapes,1500,4,2,MBMS,auto 0.0,6,HDBSCAN,0.05440531748199856
+shape-50035,shapes,1500,4,2,MBMS,auto 0.0,6,spectral,0.24825597407085379
+shape-50036,shapes,1500,8,2,none,-,0,LiftClust v1,0.9893546763629434
+shape-50036,shapes,1500,8,2,none,-,0,HDBSCAN,0.9973333321497305
+shape-50036,shapes,1500,8,2,none,-,0,spectral,0.5123569261280149
+shape-50036,shapes,1500,8,2,kNN-smoothing,-,4,LiftClust v1,0.989354676160807
+shape-50036,shapes,1500,8,2,kNN-smoothing,-,4,HDBSCAN,0.015287413675991249
+shape-50036,shapes,1500,8,2,kNN-smoothing,-,4,spectral,0.012035087417363881
+shape-50036,shapes,1500,8,2,lift move,T(d),26,LiftClust v1,0.20901026556946484
+shape-50036,shapes,1500,8,2,lift move,T(d),26,HDBSCAN,0.021899625302802057
+shape-50036,shapes,1500,8,2,lift move,T(d),26,spectral,0.10551239098700099
+shape-50036,shapes,1500,8,2,lift move,auto 0.0,0,LiftClust v1,0.9893546763629434
+shape-50036,shapes,1500,8,2,lift move,auto 0.0,0,HDBSCAN,0.9973333321497305
+shape-50036,shapes,1500,8,2,lift move,auto 0.0,0,spectral,0.5123569261280149
+shape-50036,shapes,1500,8,2,BMS,T(d),26,LiftClust v1,0.6958048423292226
+shape-50036,shapes,1500,8,2,BMS,T(d),26,HDBSCAN,0.03669476772958796
+shape-50036,shapes,1500,8,2,BMS,T(d),26,spectral,0.13899929128611482
+shape-50036,shapes,1500,8,2,BMS,auto 0.0,0,LiftClust v1,0.9893546763629434
+shape-50036,shapes,1500,8,2,BMS,auto 0.0,0,HDBSCAN,0.9973333321497305
+shape-50036,shapes,1500,8,2,BMS,auto 0.0,0,spectral,0.5123569261280149
+shape-50036,shapes,1500,8,2,MBMS,T(d),26,LiftClust v1,0.9893546763629434
+shape-50036,shapes,1500,8,2,MBMS,T(d),26,HDBSCAN,0.9973333321497305
+shape-50036,shapes,1500,8,2,MBMS,T(d),26,spectral,0.5123569261280149
+shape-50036,shapes,1500,8,2,MBMS,auto 0.0,80,LiftClust v1,0.9893546763629434
+shape-50036,shapes,1500,8,2,MBMS,auto 0.0,80,HDBSCAN,0.9973333321497305
+shape-50036,shapes,1500,8,2,MBMS,auto 0.0,80,spectral,0.5123569261280149
+shape-50037,shapes,1500,8,2,none,-,0,LiftClust v1,0.21740420154606455
+shape-50037,shapes,1500,8,2,none,-,0,HDBSCAN,1.0
+shape-50037,shapes,1500,8,2,none,-,0,spectral,0.9973333321497305
+shape-50037,shapes,1500,8,2,kNN-smoothing,-,4,LiftClust v1,1.0
+shape-50037,shapes,1500,8,2,kNN-smoothing,-,4,HDBSCAN,0.016746179778257635
+shape-50037,shapes,1500,8,2,kNN-smoothing,-,4,spectral,0.0010767636194846135
+shape-50037,shapes,1500,8,2,lift move,T(d),26,LiftClust v1,0.5518890089165838
+shape-50037,shapes,1500,8,2,lift move,T(d),26,HDBSCAN,0.03511471113802833
+shape-50037,shapes,1500,8,2,lift move,T(d),26,spectral,0.014895772931693698
+shape-50037,shapes,1500,8,2,lift move,auto 0.0,17,LiftClust v1,0.5518890089165838
+shape-50037,shapes,1500,8,2,lift move,auto 0.0,17,HDBSCAN,0.03318560898139739
+shape-50037,shapes,1500,8,2,lift move,auto 0.0,17,spectral,0.3741893645102197
+shape-50037,shapes,1500,8,2,BMS,T(d),26,LiftClust v1,0.8004305387244238
+shape-50037,shapes,1500,8,2,BMS,T(d),26,HDBSCAN,0.03995436663879619
+shape-50037,shapes,1500,8,2,BMS,T(d),26,spectral,0.014285406727680706
+shape-50037,shapes,1500,8,2,BMS,auto 0.0,3,LiftClust v1,1.0
+shape-50037,shapes,1500,8,2,BMS,auto 0.0,3,HDBSCAN,0.021373980557407406
+shape-50037,shapes,1500,8,2,BMS,auto 0.0,3,spectral,0.7719051865932649
+shape-50037,shapes,1500,8,2,MBMS,T(d),26,LiftClust v1,0.9656108432716421
+shape-50037,shapes,1500,8,2,MBMS,T(d),26,HDBSCAN,0.9946702222222222
+shape-50037,shapes,1500,8,2,MBMS,T(d),26,spectral,0.9525443600363476
+shape-50037,shapes,1500,8,2,MBMS,auto 0.0,8,LiftClust v1,0.9656108432716421
+shape-50037,shapes,1500,8,2,MBMS,auto 0.0,8,HDBSCAN,0.9973333321497305
+shape-50037,shapes,1500,8,2,MBMS,auto 0.0,8,spectral,0.9395668333708888
+shape-50038,shapes,1500,8,2,none,-,0,LiftClust v1,0.01980333700427141
+shape-50038,shapes,1500,8,2,none,-,0,HDBSCAN,0.5496889873242716
+shape-50038,shapes,1500,8,2,none,-,0,spectral,0.29847149731168804
+shape-50038,shapes,1500,8,2,kNN-smoothing,-,4,LiftClust v1,0.9920106702364507
+shape-50038,shapes,1500,8,2,kNN-smoothing,-,4,HDBSCAN,0.01685846932953676
+shape-50038,shapes,1500,8,2,kNN-smoothing,-,4,spectral,0.05926710728609488
+shape-50038,shapes,1500,8,2,lift move,T(d),26,LiftClust v1,0.6860170461541888
+shape-50038,shapes,1500,8,2,lift move,T(d),26,HDBSCAN,0.030234188854514985
+shape-50038,shapes,1500,8,2,lift move,T(d),26,spectral,0.4548492985677836
+shape-50038,shapes,1500,8,2,lift move,auto 0.0,14,LiftClust v1,0.9946702222222222
+shape-50038,shapes,1500,8,2,lift move,auto 0.0,14,HDBSCAN,0.5090469843063333
+shape-50038,shapes,1500,8,2,lift move,auto 0.0,14,spectral,0.9946702222222222
+shape-50038,shapes,1500,8,2,BMS,T(d),26,LiftClust v1,0.7300108461663829
+shape-50038,shapes,1500,8,2,BMS,T(d),26,HDBSCAN,0.03867928254900036
+shape-50038,shapes,1500,8,2,BMS,T(d),26,spectral,0.006171254747364606
+shape-50038,shapes,1500,8,2,BMS,auto 0.0,3,LiftClust v1,0.9867022401657675
+shape-50038,shapes,1500,8,2,BMS,auto 0.0,3,HDBSCAN,0.02317690411892477
+shape-50038,shapes,1500,8,2,BMS,auto 0.0,3,spectral,0.9867022401657675
+shape-50038,shapes,1500,8,2,MBMS,T(d),26,LiftClust v1,0.03976939091442908
+shape-50038,shapes,1500,8,2,MBMS,T(d),26,HDBSCAN,0.5994486762857789
+shape-50038,shapes,1500,8,2,MBMS,T(d),26,spectral,0.2149011020630673
+shape-50038,shapes,1500,8,2,MBMS,auto 0.0,6,LiftClust v1,0.04084070043276955
+shape-50038,shapes,1500,8,2,MBMS,auto 0.0,6,HDBSCAN,0.6092547971111396
+shape-50038,shapes,1500,8,2,MBMS,auto 0.0,6,spectral,0.04210153352458034
+shape-50039,shapes,1500,8,2,none,-,0,LiftClust v1,0.0
+shape-50039,shapes,1500,8,2,none,-,0,HDBSCAN,0.00176143478995558
+shape-50039,shapes,1500,8,2,none,-,0,spectral,-0.00015340631498571977
+shape-50039,shapes,1500,8,2,kNN-smoothing,-,4,LiftClust v1,0.924111183973728
+shape-50039,shapes,1500,8,2,kNN-smoothing,-,4,HDBSCAN,0.017021078786109145
+shape-50039,shapes,1500,8,2,kNN-smoothing,-,4,spectral,-5.8780835375394106e-05
+shape-50039,shapes,1500,8,2,lift move,T(d),26,LiftClust v1,0.0902119778010864
+shape-50039,shapes,1500,8,2,lift move,T(d),26,HDBSCAN,0.05236303072477733
+shape-50039,shapes,1500,8,2,lift move,T(d),26,spectral,-0.0003184950562914722
+shape-50039,shapes,1500,8,2,lift move,auto 0.0,1,LiftClust v1,0.0057381486982837826
+shape-50039,shapes,1500,8,2,lift move,auto 0.0,1,HDBSCAN,0.44730293551141487
+shape-50039,shapes,1500,8,2,lift move,auto 0.0,1,spectral,0.003096751165052047
+shape-50039,shapes,1500,8,2,BMS,T(d),26,LiftClust v1,0.7097621444091343
+shape-50039,shapes,1500,8,2,BMS,T(d),26,HDBSCAN,0.04142968370264474
+shape-50039,shapes,1500,8,2,BMS,T(d),26,spectral,0.02005288701788872
+shape-50039,shapes,1500,8,2,BMS,auto 0.0,5,LiftClust v1,0.9840533624970526
+shape-50039,shapes,1500,8,2,BMS,auto 0.0,5,HDBSCAN,0.02537865043692311
+shape-50039,shapes,1500,8,2,BMS,auto 0.0,5,spectral,0.0026332429239741685
+shape-50039,shapes,1500,8,2,MBMS,T(d),26,LiftClust v1,-0.0005453246131903627
+shape-50039,shapes,1500,8,2,MBMS,T(d),26,HDBSCAN,0.017931483063957417
+shape-50039,shapes,1500,8,2,MBMS,T(d),26,spectral,-0.0006646365361629298
+shape-50039,shapes,1500,8,2,MBMS,auto 0.0,2,LiftClust v1,0.0014872151246743202
+shape-50039,shapes,1500,8,2,MBMS,auto 0.0,2,HDBSCAN,0.006949378559561635
+shape-50039,shapes,1500,8,2,MBMS,auto 0.0,2,spectral,-0.0005803292942457969
+shape-50040,shapes,1500,16,2,none,-,0,LiftClust v1,0.9551505402302256
+shape-50040,shapes,1500,16,2,none,-,0,HDBSCAN,0.989354676160807
+shape-50040,shapes,1500,16,2,none,-,0,spectral,0.004915248734731649
+shape-50040,shapes,1500,16,2,kNN-smoothing,-,4,LiftClust v1,0.9920106702364507
+shape-50040,shapes,1500,16,2,kNN-smoothing,-,4,HDBSCAN,0.015007707045236185
+shape-50040,shapes,1500,16,2,kNN-smoothing,-,4,spectral,0.0006044831319387166
+shape-50040,shapes,1500,16,2,lift move,T(d),12,LiftClust v1,0.042545747032570407
+shape-50040,shapes,1500,16,2,lift move,T(d),12,HDBSCAN,0.040980519630625926
+shape-50040,shapes,1500,16,2,lift move,T(d),12,spectral,0.008347875485437766
+shape-50040,shapes,1500,16,2,lift move,auto 0.0,0,LiftClust v1,0.9551505402302256
+shape-50040,shapes,1500,16,2,lift move,auto 0.0,0,HDBSCAN,0.989354676160807
+shape-50040,shapes,1500,16,2,lift move,auto 0.0,0,spectral,0.004915248734731649
+shape-50040,shapes,1500,16,2,BMS,T(d),12,LiftClust v1,0.622555404172213
+shape-50040,shapes,1500,16,2,BMS,T(d),12,HDBSCAN,0.023071620451062563
+shape-50040,shapes,1500,16,2,BMS,T(d),12,spectral,0.09942696222524518
+shape-50040,shapes,1500,16,2,BMS,auto 0.0,0,LiftClust v1,0.9551505402302256
+shape-50040,shapes,1500,16,2,BMS,auto 0.0,0,HDBSCAN,0.989354676160807
+shape-50040,shapes,1500,16,2,BMS,auto 0.0,0,spectral,0.004915248734731649
+shape-50040,shapes,1500,16,2,MBMS,T(d),12,LiftClust v1,0.9551505402302256
+shape-50040,shapes,1500,16,2,MBMS,T(d),12,HDBSCAN,0.989354676160807
+shape-50040,shapes,1500,16,2,MBMS,T(d),12,spectral,0.004915248734731649
+shape-50040,shapes,1500,16,2,MBMS,auto 0.0,80,LiftClust v1,0.9551505402302256
+shape-50040,shapes,1500,16,2,MBMS,auto 0.0,80,HDBSCAN,0.989354676160807
+shape-50040,shapes,1500,16,2,MBMS,auto 0.0,80,spectral,0.004915248734731649
+shape-50041,shapes,1500,16,2,none,-,0,LiftClust v1,0.02626629994548263
+shape-50041,shapes,1500,16,2,none,-,0,HDBSCAN,0.9411074730212488
+shape-50041,shapes,1500,16,2,none,-,0,spectral,0.3485243786022021
+shape-50041,shapes,1500,16,2,kNN-smoothing,-,4,LiftClust v1,0.9946702222475231
+shape-50041,shapes,1500,16,2,kNN-smoothing,-,4,HDBSCAN,0.018712789670496874
+shape-50041,shapes,1500,16,2,kNN-smoothing,-,4,spectral,0.23504257800488684
+shape-50041,shapes,1500,16,2,lift move,T(d),12,LiftClust v1,0.9946702222475231
+shape-50041,shapes,1500,16,2,lift move,T(d),12,HDBSCAN,0.021635904221695285
+shape-50041,shapes,1500,16,2,lift move,T(d),12,spectral,0.9946702222222222
+shape-50041,shapes,1500,16,2,lift move,auto 0.0,13,LiftClust v1,0.9946702222475231
+shape-50041,shapes,1500,16,2,lift move,auto 0.0,13,HDBSCAN,0.02261204905389016
+shape-50041,shapes,1500,16,2,lift move,auto 0.0,13,spectral,0.7257248926421012
+shape-50041,shapes,1500,16,2,BMS,T(d),12,LiftClust v1,0.2134951894216243
+shape-50041,shapes,1500,16,2,BMS,T(d),12,HDBSCAN,0.02355259942847667
+shape-50041,shapes,1500,16,2,BMS,T(d),12,spectral,0.010080309285536835
+shape-50041,shapes,1500,16,2,BMS,auto 0.0,2,LiftClust v1,0.9946702222475231
+shape-50041,shapes,1500,16,2,BMS,auto 0.0,2,HDBSCAN,0.03796663967373638
+shape-50041,shapes,1500,16,2,BMS,auto 0.0,2,spectral,0.9973333321497305
+shape-50041,shapes,1500,16,2,MBMS,T(d),12,LiftClust v1,0.9551505402302256
+shape-50041,shapes,1500,16,2,MBMS,T(d),12,HDBSCAN,0.989354676160807
+shape-50041,shapes,1500,16,2,MBMS,T(d),12,spectral,0.010439922731139547
+shape-50041,shapes,1500,16,2,MBMS,auto 0.0,13,LiftClust v1,0.9551505402302256
+shape-50041,shapes,1500,16,2,MBMS,auto 0.0,13,HDBSCAN,0.989354676160807
+shape-50041,shapes,1500,16,2,MBMS,auto 0.0,13,spectral,0.010160179135761937
+shape-50042,shapes,1500,16,2,none,-,0,LiftClust v1,0.02670049341252067
+shape-50042,shapes,1500,16,2,none,-,0,HDBSCAN,0.381705764014065
+shape-50042,shapes,1500,16,2,none,-,0,spectral,0.08468894882699597
+shape-50042,shapes,1500,16,2,kNN-smoothing,-,4,LiftClust v1,0.9867022400395167
+shape-50042,shapes,1500,16,2,kNN-smoothing,-,4,HDBSCAN,0.01968013663894165
+shape-50042,shapes,1500,16,2,kNN-smoothing,-,4,spectral,0.0010674249337121703
+shape-50042,shapes,1500,16,2,lift move,T(d),12,LiftClust v1,0.986702240418269
+shape-50042,shapes,1500,16,2,lift move,T(d),12,HDBSCAN,1.0
+shape-50042,shapes,1500,16,2,lift move,T(d),12,spectral,0.025380022426329495
+shape-50042,shapes,1500,16,2,lift move,auto 0.0,11,LiftClust v1,0.986702240418269
+shape-50042,shapes,1500,16,2,lift move,auto 0.0,11,HDBSCAN,0.9973333321497305
+shape-50042,shapes,1500,16,2,lift move,auto 0.0,11,spectral,0.02668803837051798
+shape-50042,shapes,1500,16,2,BMS,T(d),12,LiftClust v1,0.5056342819073307
+shape-50042,shapes,1500,16,2,BMS,T(d),12,HDBSCAN,0.022408984854733333
+shape-50042,shapes,1500,16,2,BMS,T(d),12,spectral,0.09427656541007622
+shape-50042,shapes,1500,16,2,BMS,auto 0.0,3,LiftClust v1,0.06322872047929036
+shape-50042,shapes,1500,16,2,BMS,auto 0.0,3,HDBSCAN,0.021071240569459533
+shape-50042,shapes,1500,16,2,BMS,auto 0.0,3,spectral,0.9946702222222222
+shape-50042,shapes,1500,16,2,MBMS,T(d),12,LiftClust v1,0.08573910800719274
+shape-50042,shapes,1500,16,2,MBMS,T(d),12,HDBSCAN,0.5484292814819709
+shape-50042,shapes,1500,16,2,MBMS,T(d),12,spectral,0.03727524510333301
+shape-50042,shapes,1500,16,2,MBMS,auto 0.0,6,LiftClust v1,0.05172841835134666
+shape-50042,shapes,1500,16,2,MBMS,auto 0.0,6,HDBSCAN,0.6160084412873094
+shape-50042,shapes,1500,16,2,MBMS,auto 0.0,6,spectral,0.05509918520870599
+shape-50043,shapes,1500,16,2,none,-,0,LiftClust v1,0.0001565929624271916
+shape-50043,shapes,1500,16,2,none,-,0,HDBSCAN,0.0027753756809010626
+shape-50043,shapes,1500,16,2,none,-,0,spectral,-0.0002120658494915124
+shape-50043,shapes,1500,16,2,kNN-smoothing,-,4,LiftClust v1,0.131169347887942
+shape-50043,shapes,1500,16,2,kNN-smoothing,-,4,HDBSCAN,0.015341728155356754
+shape-50043,shapes,1500,16,2,kNN-smoothing,-,4,spectral,0.00012457732171308557
+shape-50043,shapes,1500,16,2,lift move,T(d),12,LiftClust v1,0.00022537420363200606
+shape-50043,shapes,1500,16,2,lift move,T(d),12,HDBSCAN,0.042200184304205524
+shape-50043,shapes,1500,16,2,lift move,T(d),12,spectral,-0.0002662913823455837
+shape-50043,shapes,1500,16,2,lift move,auto 0.0,26,LiftClust v1,-2.8390444320421836e-05
+shape-50043,shapes,1500,16,2,lift move,auto 0.0,26,HDBSCAN,0.044051578642259094
+shape-50043,shapes,1500,16,2,lift move,auto 0.0,26,spectral,-0.00035480122316893333
+shape-50043,shapes,1500,16,2,BMS,T(d),12,LiftClust v1,0.3375772402294963
+shape-50043,shapes,1500,16,2,BMS,T(d),12,HDBSCAN,0.019343749574970794
+shape-50043,shapes,1500,16,2,BMS,T(d),12,spectral,0.011811688869412014
+shape-50043,shapes,1500,16,2,BMS,auto 0.0,4,LiftClust v1,0.9603735648000313
+shape-50043,shapes,1500,16,2,BMS,auto 0.0,4,HDBSCAN,0.03348368766926762
+shape-50043,shapes,1500,16,2,BMS,auto 0.0,4,spectral,0.9656108367417326
+shape-50043,shapes,1500,16,2,MBMS,T(d),12,LiftClust v1,0.011165753608672361
+shape-50043,shapes,1500,16,2,MBMS,T(d),12,HDBSCAN,0.01085135275705149
+shape-50043,shapes,1500,16,2,MBMS,T(d),12,spectral,-0.0006512028622487735
+shape-50043,shapes,1500,16,2,MBMS,auto 0.0,8,LiftClust v1,0.00024157789255458797
+shape-50043,shapes,1500,16,2,MBMS,auto 0.0,8,HDBSCAN,0.010220871373941206
+shape-50043,shapes,1500,16,2,MBMS,auto 0.0,8,spectral,-0.0006669819637213821
+shape-50044,shapes,1500,32,2,none,-,0,LiftClust v1,0.1943959489754614
+shape-50044,shapes,1500,32,2,none,-,0,HDBSCAN,0.9973333321497305
+shape-50044,shapes,1500,32,2,none,-,0,spectral,0.5433768427095224
+shape-50044,shapes,1500,32,2,kNN-smoothing,-,4,LiftClust v1,1.0
+shape-50044,shapes,1500,32,2,kNN-smoothing,-,4,HDBSCAN,0.015417329473781695
+shape-50044,shapes,1500,32,2,kNN-smoothing,-,4,spectral,0.025506505989090492
+shape-50044,shapes,1500,32,2,lift move,T(d),5,LiftClust v1,1.0
+shape-50044,shapes,1500,32,2,lift move,T(d),5,HDBSCAN,0.040527926980075846
+shape-50044,shapes,1500,32,2,lift move,T(d),5,spectral,0.00090019192696755
+shape-50044,shapes,1500,32,2,lift move,auto 0.0,0,LiftClust v1,0.1943959489754614
+shape-50044,shapes,1500,32,2,lift move,auto 0.0,0,HDBSCAN,0.9973333321497305
+shape-50044,shapes,1500,32,2,lift move,auto 0.0,0,spectral,0.5433768427095224
+shape-50044,shapes,1500,32,2,BMS,T(d),5,LiftClust v1,0.6885951786612169
+shape-50044,shapes,1500,32,2,BMS,T(d),5,HDBSCAN,0.030771997725514432
+shape-50044,shapes,1500,32,2,BMS,T(d),5,spectral,0.14591620363025443
+shape-50044,shapes,1500,32,2,BMS,auto 0.0,0,LiftClust v1,0.1943959489754614
+shape-50044,shapes,1500,32,2,BMS,auto 0.0,0,HDBSCAN,0.9973333321497305
+shape-50044,shapes,1500,32,2,BMS,auto 0.0,0,spectral,0.5433768427095224
+shape-50044,shapes,1500,32,2,MBMS,T(d),5,LiftClust v1,0.1943959489754614
+shape-50044,shapes,1500,32,2,MBMS,T(d),5,HDBSCAN,0.9973333321497305
+shape-50044,shapes,1500,32,2,MBMS,T(d),5,spectral,0.5433768427095224
+shape-50044,shapes,1500,32,2,MBMS,auto 0.0,80,LiftClust v1,0.1943959489754614
+shape-50044,shapes,1500,32,2,MBMS,auto 0.0,80,HDBSCAN,0.9973333321497305
+shape-50044,shapes,1500,32,2,MBMS,auto 0.0,80,spectral,0.5433768427095224
+shape-50045,shapes,1500,32,2,none,-,0,LiftClust v1,0.1180008144202441
+shape-50045,shapes,1500,32,2,none,-,0,HDBSCAN,0.9946702222475231
+shape-50045,shapes,1500,32,2,none,-,0,spectral,0.44589509456548504
+shape-50045,shapes,1500,32,2,kNN-smoothing,-,4,LiftClust v1,0.9946702222475231
+shape-50045,shapes,1500,32,2,kNN-smoothing,-,4,HDBSCAN,0.01850261322910024
+shape-50045,shapes,1500,32,2,kNN-smoothing,-,4,spectral,0.035626560027668217
+shape-50045,shapes,1500,32,2,lift move,T(d),5,LiftClust v1,0.9946702222475231
+shape-50045,shapes,1500,32,2,lift move,T(d),5,HDBSCAN,0.9946702222475231
+shape-50045,shapes,1500,32,2,lift move,T(d),5,spectral,0.9946702222475231
+shape-50045,shapes,1500,32,2,lift move,auto 0.0,17,LiftClust v1,0.9946702222475231
+shape-50045,shapes,1500,32,2,lift move,auto 0.0,17,HDBSCAN,0.02453766898682031
+shape-50045,shapes,1500,32,2,lift move,auto 0.0,17,spectral,0.9946702222475231
+shape-50045,shapes,1500,32,2,BMS,T(d),5,LiftClust v1,0.9973333321497305
+shape-50045,shapes,1500,32,2,BMS,T(d),5,HDBSCAN,0.02759427287940263
+shape-50045,shapes,1500,32,2,BMS,T(d),5,spectral,0.2657667288482949
+shape-50045,shapes,1500,32,2,BMS,auto 0.0,2,LiftClust v1,0.9946702222475231
+shape-50045,shapes,1500,32,2,BMS,auto 0.0,2,HDBSCAN,0.028191077647760816
+shape-50045,shapes,1500,32,2,BMS,auto 0.0,2,spectral,0.9946702222475231
+shape-50045,shapes,1500,32,2,MBMS,T(d),5,LiftClust v1,0.9603735753341588
+shape-50045,shapes,1500,32,2,MBMS,T(d),5,HDBSCAN,1.0
+shape-50045,shapes,1500,32,2,MBMS,T(d),5,spectral,0.4161145911834876
+shape-50045,shapes,1500,32,2,MBMS,auto 0.0,6,LiftClust v1,0.9603735753341588
+shape-50045,shapes,1500,32,2,MBMS,auto 0.0,6,HDBSCAN,1.0
+shape-50045,shapes,1500,32,2,MBMS,auto 0.0,6,spectral,0.4143948472994878
+shape-50046,shapes,1500,32,2,none,-,0,LiftClust v1,0.005732174637221202
+shape-50046,shapes,1500,32,2,none,-,0,HDBSCAN,0.13766515836464008
+shape-50046,shapes,1500,32,2,none,-,0,spectral,-0.0006674379863595329
+shape-50046,shapes,1500,32,2,kNN-smoothing,-,4,LiftClust v1,0.936981967425371
+shape-50046,shapes,1500,32,2,kNN-smoothing,-,4,HDBSCAN,0.018220117161936264
+shape-50046,shapes,1500,32,2,kNN-smoothing,-,4,spectral,0.10462232588509313
+shape-50046,shapes,1500,32,2,lift move,T(d),5,LiftClust v1,0.9577602756611612
+shape-50046,shapes,1500,32,2,lift move,T(d),5,HDBSCAN,0.9867022400395167
+shape-50046,shapes,1500,32,2,lift move,T(d),5,spectral,0.006854849393867474
+shape-50046,shapes,1500,32,2,lift move,auto 0.0,18,LiftClust v1,0.04869510604411412
+shape-50046,shapes,1500,32,2,lift move,auto 0.0,18,HDBSCAN,0.5126125695928205
+shape-50046,shapes,1500,32,2,lift move,auto 0.0,18,spectral,-0.0004891853485546484
+shape-50046,shapes,1500,32,2,BMS,T(d),5,LiftClust v1,0.9946702222222222
+shape-50046,shapes,1500,32,2,BMS,T(d),5,HDBSCAN,0.029357825816200937
+shape-50046,shapes,1500,32,2,BMS,T(d),5,spectral,0.022513233110776965
+shape-50046,shapes,1500,32,2,BMS,auto 0.0,3,LiftClust v1,0.9946702222222222
+shape-50046,shapes,1500,32,2,BMS,auto 0.0,3,HDBSCAN,0.02899438922527243
+shape-50046,shapes,1500,32,2,BMS,auto 0.0,3,spectral,0.9946702222222222
+shape-50046,shapes,1500,32,2,MBMS,T(d),5,LiftClust v1,0.0050918657988277055
+shape-50046,shapes,1500,32,2,MBMS,T(d),5,HDBSCAN,0.5308267130260722
+shape-50046,shapes,1500,32,2,MBMS,T(d),5,spectral,-0.0004107019889460369
+shape-50046,shapes,1500,32,2,MBMS,auto 0.0,10,LiftClust v1,0.004536755183955335
+shape-50046,shapes,1500,32,2,MBMS,auto 0.0,10,HDBSCAN,0.5266192274844939
+shape-50046,shapes,1500,32,2,MBMS,auto 0.0,10,spectral,-0.0002665477922060583
+shape-50047,shapes,1500,32,2,none,-,0,LiftClust v1,0.0
+shape-50047,shapes,1500,32,2,none,-,0,HDBSCAN,0.013541509202245674
+shape-50047,shapes,1500,32,2,none,-,0,spectral,-0.0005536982617240254
+shape-50047,shapes,1500,32,2,kNN-smoothing,-,4,LiftClust v1,-7.453362417283099e-05
+shape-50047,shapes,1500,32,2,kNN-smoothing,-,4,HDBSCAN,0.011226242248359048
+shape-50047,shapes,1500,32,2,kNN-smoothing,-,4,spectral,-2.7231289618998664e-06
+shape-50047,shapes,1500,32,2,lift move,T(d),5,LiftClust v1,-0.0004348736689915216
+shape-50047,shapes,1500,32,2,lift move,T(d),5,HDBSCAN,0.00401036157582299
+shape-50047,shapes,1500,32,2,lift move,T(d),5,spectral,-0.0005533990308023713
+shape-50047,shapes,1500,32,2,lift move,auto 0.0,24,LiftClust v1,0.004811093564793546
+shape-50047,shapes,1500,32,2,lift move,auto 0.0,24,HDBSCAN,0.04430843665466202
+shape-50047,shapes,1500,32,2,lift move,auto 0.0,24,spectral,-0.00036688205409043007
+shape-50047,shapes,1500,32,2,BMS,T(d),5,LiftClust v1,0.37582024894884747
+shape-50047,shapes,1500,32,2,BMS,T(d),5,HDBSCAN,0.029629887966181677
+shape-50047,shapes,1500,32,2,BMS,T(d),5,spectral,0.056578519427133406
+shape-50047,shapes,1500,32,2,BMS,auto 0.0,4,LiftClust v1,0.09290863943759699
+shape-50047,shapes,1500,32,2,BMS,auto 0.0,4,HDBSCAN,0.03314263740793676
+shape-50047,shapes,1500,32,2,BMS,auto 0.0,4,spectral,0.8512148631336893
+shape-50047,shapes,1500,32,2,MBMS,T(d),5,LiftClust v1,0.005726285445148087
+shape-50047,shapes,1500,32,2,MBMS,T(d),5,HDBSCAN,0.008103573490950726
+shape-50047,shapes,1500,32,2,MBMS,T(d),5,spectral,-0.0006657765902201139
+shape-50047,shapes,1500,32,2,MBMS,auto 0.0,13,LiftClust v1,0.0002066973665766535
+shape-50047,shapes,1500,32,2,MBMS,auto 0.0,13,HDBSCAN,0.005660024002245851
+shape-50047,shapes,1500,32,2,MBMS,auto 0.0,13,spectral,0.0006293665262258303
+shape-50048,shapes,1500,64,2,none,-,0,LiftClust v1,0.9761280770611195
+shape-50048,shapes,1500,64,2,none,-,0,HDBSCAN,0.9920106702364507
+shape-50048,shapes,1500,64,2,none,-,0,spectral,0.009614893342814304
+shape-50048,shapes,1500,64,2,kNN-smoothing,-,4,LiftClust v1,0.9920106703123026
+shape-50048,shapes,1500,64,2,kNN-smoothing,-,4,HDBSCAN,0.013869469903537221
+shape-50048,shapes,1500,64,2,kNN-smoothing,-,4,spectral,0.0012488914620559929
+shape-50048,shapes,1500,64,2,lift move,T(d),2,LiftClust v1,0.9920106702364507
+shape-50048,shapes,1500,64,2,lift move,T(d),2,HDBSCAN,0.5154046239425165
+shape-50048,shapes,1500,64,2,lift move,T(d),2,spectral,0.2728046258216192
+shape-50048,shapes,1500,64,2,lift move,auto 0.0,0,LiftClust v1,0.9761280770611195
+shape-50048,shapes,1500,64,2,lift move,auto 0.0,0,HDBSCAN,0.9920106702364507
+shape-50048,shapes,1500,64,2,lift move,auto 0.0,0,spectral,0.009614893342814304
+shape-50048,shapes,1500,64,2,BMS,T(d),2,LiftClust v1,0.9973333321497305
+shape-50048,shapes,1500,64,2,BMS,T(d),2,HDBSCAN,0.5159333790199583
+shape-50048,shapes,1500,64,2,BMS,T(d),2,spectral,0.9973333321497305
+shape-50048,shapes,1500,64,2,BMS,auto 0.0,0,LiftClust v1,0.9761280770611195
+shape-50048,shapes,1500,64,2,BMS,auto 0.0,0,HDBSCAN,0.9920106702364507
+shape-50048,shapes,1500,64,2,BMS,auto 0.0,0,spectral,0.009614893342814304
+shape-50048,shapes,1500,64,2,MBMS,T(d),2,LiftClust v1,0.9761280770611195
+shape-50048,shapes,1500,64,2,MBMS,T(d),2,HDBSCAN,0.9920106702364507
+shape-50048,shapes,1500,64,2,MBMS,T(d),2,spectral,0.009614893342814304
+shape-50048,shapes,1500,64,2,MBMS,auto 0.0,1,LiftClust v1,0.9761280770611195
+shape-50048,shapes,1500,64,2,MBMS,auto 0.0,1,HDBSCAN,0.9920106702364507
+shape-50048,shapes,1500,64,2,MBMS,auto 0.0,1,spectral,0.009614893342814304
+shape-50049,shapes,1500,64,2,none,-,0,LiftClust v1,0.01869298317638987
+shape-50049,shapes,1500,64,2,none,-,0,HDBSCAN,0.2873835160604271
+shape-50049,shapes,1500,64,2,none,-,0,spectral,0.12151284550915968
+shape-50049,shapes,1500,64,2,kNN-smoothing,-,4,LiftClust v1,0.9840533618157543
+shape-50049,shapes,1500,64,2,kNN-smoothing,-,4,HDBSCAN,0.020830906095443275
+shape-50049,shapes,1500,64,2,kNN-smoothing,-,4,spectral,0.01221974031458058
+shape-50049,shapes,1500,64,2,lift move,T(d),2,LiftClust v1,0.986702240418269
+shape-50049,shapes,1500,64,2,lift move,T(d),2,HDBSCAN,0.9920106702364507
+shape-50049,shapes,1500,64,2,lift move,T(d),2,spectral,0.9946702222475231
+shape-50049,shapes,1500,64,2,lift move,auto 0.0,12,LiftClust v1,0.9920106703123026
+shape-50049,shapes,1500,64,2,lift move,auto 0.0,12,HDBSCAN,0.5074358952585404
+shape-50049,shapes,1500,64,2,lift move,auto 0.0,12,spectral,0.9525443600363476
+shape-50049,shapes,1500,64,2,BMS,T(d),2,LiftClust v1,0.9920106703123026
+shape-50049,shapes,1500,64,2,BMS,T(d),2,HDBSCAN,0.5099975248208453
+shape-50049,shapes,1500,64,2,BMS,T(d),2,spectral,0.9973333321497305
+shape-50049,shapes,1500,64,2,BMS,auto 0.0,2,LiftClust v1,0.9920106703123026
+shape-50049,shapes,1500,64,2,BMS,auto 0.0,2,HDBSCAN,0.5099975248208453
+shape-50049,shapes,1500,64,2,BMS,auto 0.0,2,spectral,0.9973333321497305
+shape-50049,shapes,1500,64,2,MBMS,T(d),2,LiftClust v1,0.9369820030243183
+shape-50049,shapes,1500,64,2,MBMS,T(d),2,HDBSCAN,0.9893546762113411
+shape-50049,shapes,1500,64,2,MBMS,T(d),2,spectral,0.29411355250793747
+shape-50049,shapes,1500,64,2,MBMS,auto 0.0,9,LiftClust v1,0.9447471691042854
+shape-50049,shapes,1500,64,2,MBMS,auto 0.0,9,HDBSCAN,0.9867022400395167
+shape-50049,shapes,1500,64,2,MBMS,auto 0.0,9,spectral,0.27420029064930534
+shape-50050,shapes,1500,64,2,none,-,0,LiftClust v1,0.006390846835306581
+shape-50050,shapes,1500,64,2,none,-,0,HDBSCAN,0.04446903026395991
+shape-50050,shapes,1500,64,2,none,-,0,spectral,-0.0006654345737301981
+shape-50050,shapes,1500,64,2,kNN-smoothing,-,4,LiftClust v1,0.7325588861460345
+shape-50050,shapes,1500,64,2,kNN-smoothing,-,4,HDBSCAN,0.018390505790216997
+shape-50050,shapes,1500,64,2,kNN-smoothing,-,4,spectral,0.000672573857429751
+shape-50050,shapes,1500,64,2,lift move,T(d),2,LiftClust v1,0.04358127837061831
+shape-50050,shapes,1500,64,2,lift move,T(d),2,HDBSCAN,0.9920106702364507
+shape-50050,shapes,1500,64,2,lift move,T(d),2,spectral,0.30728245772479307
+shape-50050,shapes,1500,64,2,lift move,auto 0.0,16,LiftClust v1,0.08259966077656655
+shape-50050,shapes,1500,64,2,lift move,auto 0.0,16,HDBSCAN,0.5115320544471735
+shape-50050,shapes,1500,64,2,lift move,auto 0.0,16,spectral,0.00011981570962466245
+shape-50050,shapes,1500,64,2,BMS,T(d),2,LiftClust v1,0.9973333321497305
+shape-50050,shapes,1500,64,2,BMS,T(d),2,HDBSCAN,0.9946702222475231
+shape-50050,shapes,1500,64,2,BMS,T(d),2,spectral,0.9946702222475231
+shape-50050,shapes,1500,64,2,BMS,auto 0.0,3,LiftClust v1,0.9946702222475231
+shape-50050,shapes,1500,64,2,BMS,auto 0.0,3,HDBSCAN,0.0213330783379221
+shape-50050,shapes,1500,64,2,BMS,auto 0.0,3,spectral,0.9946702222475231
+shape-50050,shapes,1500,64,2,MBMS,T(d),2,LiftClust v1,0.033315675985269175
+shape-50050,shapes,1500,64,2,MBMS,T(d),2,HDBSCAN,0.025506783348824686
+shape-50050,shapes,1500,64,2,MBMS,T(d),2,spectral,-0.000488287714629167
+shape-50050,shapes,1500,64,2,MBMS,auto 0.0,16,LiftClust v1,0.0004838926091961402
+shape-50050,shapes,1500,64,2,MBMS,auto 0.0,16,HDBSCAN,0.0275247587969827
+shape-50050,shapes,1500,64,2,MBMS,auto 0.0,16,spectral,0.0008288192416741381
+shape-50051,shapes,1500,64,2,none,-,0,LiftClust v1,-0.0004439780084003865
+shape-50051,shapes,1500,64,2,none,-,0,HDBSCAN,0.016109416711588945
+shape-50051,shapes,1500,64,2,none,-,0,spectral,-0.0002665477922060583
+shape-50051,shapes,1500,64,2,kNN-smoothing,-,4,LiftClust v1,0.006676138109972381
+shape-50051,shapes,1500,64,2,kNN-smoothing,-,4,HDBSCAN,0.007990798043722849
+shape-50051,shapes,1500,64,2,kNN-smoothing,-,4,spectral,2.1518838906737713e-05
+shape-50051,shapes,1500,64,2,lift move,T(d),2,LiftClust v1,-0.00026642433559016093
+shape-50051,shapes,1500,64,2,lift move,T(d),2,HDBSCAN,0.016454992580384444
+shape-50051,shapes,1500,64,2,lift move,T(d),2,spectral,0.00019414554300212696
+shape-50051,shapes,1500,64,2,lift move,auto 0.0,20,LiftClust v1,0.08488017903514457
+shape-50051,shapes,1500,64,2,lift move,auto 0.0,20,HDBSCAN,0.03255936010395831
+shape-50051,shapes,1500,64,2,lift move,auto 0.0,20,spectral,-0.0006654345737301981
+shape-50051,shapes,1500,64,2,BMS,T(d),2,LiftClust v1,0.02332368308173821
+shape-50051,shapes,1500,64,2,BMS,T(d),2,HDBSCAN,0.1538341750298777
+shape-50051,shapes,1500,64,2,BMS,T(d),2,spectral,-0.000488857640744382
+shape-50051,shapes,1500,64,2,BMS,auto 0.0,4,LiftClust v1,0.2826024895325912
+shape-50051,shapes,1500,64,2,BMS,auto 0.0,4,HDBSCAN,0.03349291080390968
+shape-50051,shapes,1500,64,2,BMS,auto 0.0,4,spectral,0.015390179502261955
+shape-50051,shapes,1500,64,2,MBMS,T(d),2,LiftClust v1,0.0011179070688460825
+shape-50051,shapes,1500,64,2,MBMS,T(d),2,HDBSCAN,0.013229767826839715
+shape-50051,shapes,1500,64,2,MBMS,T(d),2,spectral,-0.0006389223058836231
+shape-50051,shapes,1500,64,2,MBMS,auto 0.0,13,LiftClust v1,0.0
+shape-50051,shapes,1500,64,2,MBMS,auto 0.0,13,HDBSCAN,0.0034505405768616624
+shape-50051,shapes,1500,64,2,MBMS,auto 0.0,13,spectral,-0.00036656863262028206
+shape-50052,shapes,1500,128,2,none,-,0,LiftClust v1,0.9603735753341588
+shape-50052,shapes,1500,128,2,none,-,0,HDBSCAN,0.9920106702364507
+shape-50052,shapes,1500,128,2,none,-,0,spectral,0.013432895532454516
+shape-50052,shapes,1500,128,2,kNN-smoothing,-,4,LiftClust v1,0.9920106702364507
+shape-50052,shapes,1500,128,2,kNN-smoothing,-,4,HDBSCAN,0.015032626572924328
+shape-50052,shapes,1500,128,2,kNN-smoothing,-,4,spectral,0.16602198114105338
+shape-50052,shapes,1500,128,2,lift move,T(d),1,LiftClust v1,0.9787662807998315
+shape-50052,shapes,1500,128,2,lift move,T(d),1,HDBSCAN,0.5130450460997447
+shape-50052,shapes,1500,128,2,lift move,T(d),1,spectral,0.30433085113338043
+shape-50052,shapes,1500,128,2,lift move,auto 0.0,0,LiftClust v1,0.9603735753341588
+shape-50052,shapes,1500,128,2,lift move,auto 0.0,0,HDBSCAN,0.9920106702364507
+shape-50052,shapes,1500,128,2,lift move,auto 0.0,0,spectral,0.013432895532454516
+shape-50052,shapes,1500,128,2,BMS,T(d),1,LiftClust v1,0.9946702222475231
+shape-50052,shapes,1500,128,2,BMS,T(d),1,HDBSCAN,0.5153343193912817
+shape-50052,shapes,1500,128,2,BMS,T(d),1,spectral,0.9973333321497305
+shape-50052,shapes,1500,128,2,BMS,auto 0.0,0,LiftClust v1,0.9603735753341588
+shape-50052,shapes,1500,128,2,BMS,auto 0.0,0,HDBSCAN,0.9920106702364507
+shape-50052,shapes,1500,128,2,BMS,auto 0.0,0,spectral,0.013432895532454516
+shape-50052,shapes,1500,128,2,MBMS,T(d),1,LiftClust v1,0.9603735753341588
+shape-50052,shapes,1500,128,2,MBMS,T(d),1,HDBSCAN,0.9920106702364507
+shape-50052,shapes,1500,128,2,MBMS,T(d),1,spectral,0.013432895532454516
+shape-50052,shapes,1500,128,2,MBMS,auto 0.0,59,LiftClust v1,0.9603735753341588
+shape-50052,shapes,1500,128,2,MBMS,auto 0.0,59,HDBSCAN,0.9920106702364507
+shape-50052,shapes,1500,128,2,MBMS,auto 0.0,59,spectral,0.013432895532454516
+shape-50053,shapes,1500,128,2,none,-,0,LiftClust v1,0.024122726220887233
+shape-50053,shapes,1500,128,2,none,-,0,HDBSCAN,0.4572182948769903
+shape-50053,shapes,1500,128,2,none,-,0,spectral,0.2812320368793737
+shape-50053,shapes,1500,128,2,kNN-smoothing,-,4,LiftClust v1,0.9973333321497305
+shape-50053,shapes,1500,128,2,kNN-smoothing,-,4,HDBSCAN,0.022344802845376113
+shape-50053,shapes,1500,128,2,kNN-smoothing,-,4,spectral,0.0016045077068647256
+shape-50053,shapes,1500,128,2,lift move,T(d),1,LiftClust v1,0.09373049135159595
+shape-50053,shapes,1500,128,2,lift move,T(d),1,HDBSCAN,0.9973333321497305
+shape-50053,shapes,1500,128,2,lift move,T(d),1,spectral,0.9946702222222222
+shape-50053,shapes,1500,128,2,lift move,auto 0.0,11,LiftClust v1,0.9840533624970526
+shape-50053,shapes,1500,128,2,lift move,auto 0.0,11,HDBSCAN,0.9973333321497305
+shape-50053,shapes,1500,128,2,lift move,auto 0.0,11,spectral,0.9946702222475231
+shape-50053,shapes,1500,128,2,BMS,T(d),1,LiftClust v1,0.986702240418269
+shape-50053,shapes,1500,128,2,BMS,T(d),1,HDBSCAN,0.9973333321497305
+shape-50053,shapes,1500,128,2,BMS,T(d),1,spectral,0.9292488622786879
+shape-50053,shapes,1500,128,2,BMS,auto 0.0,2,LiftClust v1,0.9946702222475231
+shape-50053,shapes,1500,128,2,BMS,auto 0.0,2,HDBSCAN,0.5118052184594171
+shape-50053,shapes,1500,128,2,BMS,auto 0.0,2,spectral,0.9946702222475231
+shape-50053,shapes,1500,128,2,MBMS,T(d),1,LiftClust v1,0.04992385650986803
+shape-50053,shapes,1500,128,2,MBMS,T(d),1,HDBSCAN,0.5862849503895043
+shape-50053,shapes,1500,128,2,MBMS,T(d),1,spectral,0.43526681118599925
+shape-50053,shapes,1500,128,2,MBMS,auto 0.0,10,LiftClust v1,0.33141016048530614
+shape-50053,shapes,1500,128,2,MBMS,auto 0.0,10,HDBSCAN,0.9946702222222222
+shape-50053,shapes,1500,128,2,MBMS,auto 0.0,10,spectral,0.533585198148138
+shape-50054,shapes,1500,128,2,none,-,0,LiftClust v1,0.005072920358644595
+shape-50054,shapes,1500,128,2,none,-,0,HDBSCAN,0.03797347699576546
+shape-50054,shapes,1500,128,2,none,-,0,spectral,-0.00041138109877404016
+shape-50054,shapes,1500,128,2,kNN-smoothing,-,4,LiftClust v1,0.09862834937933976
+shape-50054,shapes,1500,128,2,kNN-smoothing,-,4,HDBSCAN,0.018358190701131455
+shape-50054,shapes,1500,128,2,kNN-smoothing,-,4,spectral,3.932792905283346e-05
+shape-50054,shapes,1500,128,2,lift move,T(d),1,LiftClust v1,0.0023231490607226956
+shape-50054,shapes,1500,128,2,lift move,T(d),1,HDBSCAN,0.06764584638619446
+shape-50054,shapes,1500,128,2,lift move,T(d),1,spectral,-0.00031819589582455306
+shape-50054,shapes,1500,128,2,lift move,auto 0.0,16,LiftClust v1,0.0006737388480158797
+shape-50054,shapes,1500,128,2,lift move,auto 0.0,16,HDBSCAN,0.047792127108638
+shape-50054,shapes,1500,128,2,lift move,auto 0.0,16,spectral,0.002470920278204219
+shape-50054,shapes,1500,128,2,BMS,T(d),1,LiftClust v1,0.9369819841778219
+shape-50054,shapes,1500,128,2,BMS,T(d),1,HDBSCAN,0.9867022400395167
+shape-50054,shapes,1500,128,2,BMS,T(d),1,spectral,0.2631187798407266
+shape-50054,shapes,1500,128,2,BMS,auto 0.0,3,LiftClust v1,0.32225417614284285
+shape-50054,shapes,1500,128,2,BMS,auto 0.0,3,HDBSCAN,0.022141831463196815
+shape-50054,shapes,1500,128,2,BMS,auto 0.0,3,spectral,0.39068994875849294
+shape-50054,shapes,1500,128,2,MBMS,T(d),1,LiftClust v1,-0.00038702331748207287
+shape-50054,shapes,1500,128,2,MBMS,T(d),1,HDBSCAN,0.0013449623410781706
+shape-50054,shapes,1500,128,2,MBMS,T(d),1,spectral,-0.0005537030114226376
+shape-50054,shapes,1500,128,2,MBMS,auto 0.0,11,LiftClust v1,0.0015477794168821104
+shape-50054,shapes,1500,128,2,MBMS,auto 0.0,11,HDBSCAN,0.025206272405050117
+shape-50054,shapes,1500,128,2,MBMS,auto 0.0,11,spectral,-0.0004895415529397356
+shape-50055,shapes,1500,128,2,none,-,0,LiftClust v1,-0.00047680196709194754
+shape-50055,shapes,1500,128,2,none,-,0,HDBSCAN,0.0033259164739543674
+shape-50055,shapes,1500,128,2,none,-,0,spectral,-0.00045067661536711296
+shape-50055,shapes,1500,128,2,kNN-smoothing,-,4,LiftClust v1,-0.00041045504014626733
+shape-50055,shapes,1500,128,2,kNN-smoothing,-,4,HDBSCAN,0.003672775488396392
+shape-50055,shapes,1500,128,2,kNN-smoothing,-,4,spectral,3.584119903749753e-05
+shape-50055,shapes,1500,128,2,lift move,T(d),1,LiftClust v1,0.00029710261777523336
+shape-50055,shapes,1500,128,2,lift move,T(d),1,HDBSCAN,0.0023601866806107
+shape-50055,shapes,1500,128,2,lift move,T(d),1,spectral,4.775060110264346e-05
+shape-50055,shapes,1500,128,2,lift move,auto 0.0,22,LiftClust v1,0.018320971671896544
+shape-50055,shapes,1500,128,2,lift move,auto 0.0,22,HDBSCAN,0.05508386904377781
+shape-50055,shapes,1500,128,2,lift move,auto 0.0,22,spectral,-0.0003661697328514072
+shape-50055,shapes,1500,128,2,BMS,T(d),1,LiftClust v1,0.0015477794168821104
+shape-50055,shapes,1500,128,2,BMS,T(d),1,HDBSCAN,0.0008967508029778191
+shape-50055,shapes,1500,128,2,BMS,T(d),1,spectral,-0.0003156696590170503
+shape-50055,shapes,1500,128,2,BMS,auto 0.0,4,LiftClust v1,0.0030080350356044097
+shape-50055,shapes,1500,128,2,BMS,auto 0.0,4,HDBSCAN,0.034882007843619195
+shape-50055,shapes,1500,128,2,BMS,auto 0.0,4,spectral,0.0006295752658009972
+shape-50055,shapes,1500,128,2,MBMS,T(d),1,LiftClust v1,0.0010652048662704687
+shape-50055,shapes,1500,128,2,MBMS,T(d),1,HDBSCAN,0.00762734705479553
+shape-50055,shapes,1500,128,2,MBMS,T(d),1,spectral,-0.0006034712692775959
+shape-50055,shapes,1500,128,2,MBMS,auto 0.0,15,LiftClust v1,0.0004922190937325549
+shape-50055,shapes,1500,128,2,MBMS,auto 0.0,15,HDBSCAN,0.00026361893142437607
+shape-50055,shapes,1500,128,2,MBMS,auto 0.0,15,spectral,-0.0006514498706216413
+blob-51000,blobs,3213,4,7,none,-,0,LiftClust v1,0.6809619921036228
+blob-51000,blobs,3213,4,7,none,-,0,HDBSCAN,0.5535980545346193
+blob-51000,blobs,3213,4,7,none,-,0,spectral,0.7270475154605458
+blob-51000,blobs,3213,4,7,kNN-smoothing,-,4,LiftClust v1,0.5226065227808351
+blob-51000,blobs,3213,4,7,kNN-smoothing,-,4,HDBSCAN,0.03513787326601657
+blob-51000,blobs,3213,4,7,kNN-smoothing,-,4,spectral,0.0016852032899379605
+blob-51000,blobs,3213,4,7,lift move,T(d),56,LiftClust v1,0.45223018004209337
+blob-51000,blobs,3213,4,7,lift move,T(d),56,HDBSCAN,0.668977374892976
+blob-51000,blobs,3213,4,7,lift move,T(d),56,spectral,0.6943179565038061
+blob-51000,blobs,3213,4,7,lift move,auto 0.0,0,LiftClust v1,0.6809619921036228
+blob-51000,blobs,3213,4,7,lift move,auto 0.0,0,HDBSCAN,0.5535980545346193
+blob-51000,blobs,3213,4,7,lift move,auto 0.0,0,spectral,0.7270475154605458
+blob-51000,blobs,3213,4,7,BMS,T(d),56,LiftClust v1,0.09571040378835947
+blob-51000,blobs,3213,4,7,BMS,T(d),56,HDBSCAN,0.6750601543686012
+blob-51000,blobs,3213,4,7,BMS,T(d),56,spectral,0.049791949324082305
+blob-51000,blobs,3213,4,7,BMS,auto 0.0,0,LiftClust v1,0.6809619921036228
+blob-51000,blobs,3213,4,7,BMS,auto 0.0,0,HDBSCAN,0.5535980545346193
+blob-51000,blobs,3213,4,7,BMS,auto 0.0,0,spectral,0.7270475154605458
+blob-51000,blobs,3213,4,7,MBMS,T(d),56,LiftClust v1,0.6676321152018594
+blob-51000,blobs,3213,4,7,MBMS,T(d),56,HDBSCAN,0.4653403395446779
+blob-51000,blobs,3213,4,7,MBMS,T(d),56,spectral,0.6126969173716509
+blob-51000,blobs,3213,4,7,MBMS,auto 0.0,3,LiftClust v1,0.7186097869228654
+blob-51000,blobs,3213,4,7,MBMS,auto 0.0,3,HDBSCAN,0.308988544262461
+blob-51000,blobs,3213,4,7,MBMS,auto 0.0,3,spectral,0.7060845962259581
+blob-51001,blobs,4376,64,2,none,-,0,LiftClust v1,-0.022831703474509572
+blob-51001,blobs,4376,64,2,none,-,0,HDBSCAN,0.0
+blob-51001,blobs,4376,64,2,none,-,0,spectral,0.872732803700677
+blob-51001,blobs,4376,64,2,kNN-smoothing,-,4,LiftClust v1,0.7521878562019815
+blob-51001,blobs,4376,64,2,kNN-smoothing,-,4,HDBSCAN,0.0013782786580595428
+blob-51001,blobs,4376,64,2,kNN-smoothing,-,4,spectral,-0.017285174804683265
+blob-51001,blobs,4376,64,2,lift move,T(d),2,LiftClust v1,-0.03322477598899338
+blob-51001,blobs,4376,64,2,lift move,T(d),2,HDBSCAN,0.8122496219107441
+blob-51001,blobs,4376,64,2,lift move,T(d),2,spectral,0.923921196869465
+blob-51001,blobs,4376,64,2,lift move,auto 0.0,9,LiftClust v1,0.9277288920023224
+blob-51001,blobs,4376,64,2,lift move,auto 0.0,9,HDBSCAN,0.9071829646124847
+blob-51001,blobs,4376,64,2,lift move,auto 0.0,9,spectral,0.9307801984716945
+blob-51001,blobs,4376,64,2,BMS,T(d),2,LiftClust v1,0.9199788947101855
+blob-51001,blobs,4376,64,2,BMS,T(d),2,HDBSCAN,0.9207985525394343
+blob-51001,blobs,4376,64,2,BMS,T(d),2,spectral,0.9242376465993727
+blob-51001,blobs,4376,64,2,BMS,auto 0.0,23,LiftClust v1,-0.04961200598996843
+blob-51001,blobs,4376,64,2,BMS,auto 0.0,23,HDBSCAN,0.003353624659534266
+blob-51001,blobs,4376,64,2,BMS,auto 0.0,23,spectral,0.09017340426575104
+blob-51001,blobs,4376,64,2,MBMS,T(d),2,LiftClust v1,0.4876118625198504
+blob-51001,blobs,4376,64,2,MBMS,T(d),2,HDBSCAN,0.8622070076939721
+blob-51001,blobs,4376,64,2,MBMS,T(d),2,spectral,0.8773003263466465
+blob-51001,blobs,4376,64,2,MBMS,auto 0.0,1,LiftClust v1,0.8335916240968972
+blob-51001,blobs,4376,64,2,MBMS,auto 0.0,1,HDBSCAN,0.5706751774120435
+blob-51001,blobs,4376,64,2,MBMS,auto 0.0,1,spectral,0.876514680904
+blob-51002,blobs,1128,2,2,none,-,0,LiftClust v1,0.31730467179776306
+blob-51002,blobs,1128,2,2,none,-,0,HDBSCAN,0.025522627609191124
+blob-51002,blobs,1128,2,2,none,-,0,spectral,0.44869671824997603
+blob-51002,blobs,1128,2,2,kNN-smoothing,-,4,LiftClust v1,0.286129854065648
+blob-51002,blobs,1128,2,2,kNN-smoothing,-,4,HDBSCAN,0.009364983269614153
+blob-51002,blobs,1128,2,2,kNN-smoothing,-,4,spectral,1.5343451158391508e-05
+blob-51002,blobs,1128,2,2,lift move,T(d),80,LiftClust v1,0.029001178865801117
+blob-51002,blobs,1128,2,2,lift move,T(d),80,HDBSCAN,0.01597119989831371
+blob-51002,blobs,1128,2,2,lift move,T(d),80,spectral,-0.00046372931104122307
+blob-51002,blobs,1128,2,2,lift move,auto 0.0,0,LiftClust v1,0.31730467179776306
+blob-51002,blobs,1128,2,2,lift move,auto 0.0,0,HDBSCAN,0.025522627609191124
+blob-51002,blobs,1128,2,2,lift move,auto 0.0,0,spectral,0.44869671824997603
+blob-51002,blobs,1128,2,2,BMS,T(d),80,LiftClust v1,0.006485709955769841
+blob-51002,blobs,1128,2,2,BMS,T(d),80,HDBSCAN,0.024570291146102596
+blob-51002,blobs,1128,2,2,BMS,T(d),80,spectral,0.00329782443126221
+blob-51002,blobs,1128,2,2,BMS,auto 0.0,0,LiftClust v1,0.31730467179776306
+blob-51002,blobs,1128,2,2,BMS,auto 0.0,0,HDBSCAN,0.025522627609191124
+blob-51002,blobs,1128,2,2,BMS,auto 0.0,0,spectral,0.44869671824997603
+blob-51002,blobs,1128,2,2,MBMS,T(d),80,LiftClust v1,0.038416310382250726
+blob-51002,blobs,1128,2,2,MBMS,T(d),80,HDBSCAN,0.013878502719732733
+blob-51002,blobs,1128,2,2,MBMS,T(d),80,spectral,0.023143087133031034
+blob-51002,blobs,1128,2,2,MBMS,auto 0.0,0,LiftClust v1,0.31730467179776306
+blob-51002,blobs,1128,2,2,MBMS,auto 0.0,0,HDBSCAN,0.025522627609191124
+blob-51002,blobs,1128,2,2,MBMS,auto 0.0,0,spectral,0.44869671824997603
+blob-51003,blobs,804,32,2,none,-,0,LiftClust v1,0.008379121967895005
+blob-51003,blobs,804,32,2,none,-,0,HDBSCAN,0.0
+blob-51003,blobs,804,32,2,none,-,0,spectral,0.6135211728674678
+blob-51003,blobs,804,32,2,kNN-smoothing,-,4,LiftClust v1,0.06256775282378885
+blob-51003,blobs,804,32,2,kNN-smoothing,-,4,HDBSCAN,0.019897097748641495
+blob-51003,blobs,804,32,2,kNN-smoothing,-,4,spectral,-4.8490076658403006e-05
+blob-51003,blobs,804,32,2,lift move,T(d),5,LiftClust v1,0.6018686644451068
+blob-51003,blobs,804,32,2,lift move,T(d),5,HDBSCAN,0.5563842104925252
+blob-51003,blobs,804,32,2,lift move,T(d),5,spectral,0.6371627884285532
+blob-51003,blobs,804,32,2,lift move,auto 0.0,8,LiftClust v1,0.49147881772796986
+blob-51003,blobs,804,32,2,lift move,auto 0.0,8,HDBSCAN,0.5161956638545115
+blob-51003,blobs,804,32,2,lift move,auto 0.0,8,spectral,0.6411461826923024
+blob-51003,blobs,804,32,2,BMS,T(d),5,LiftClust v1,0.3707566745547659
+blob-51003,blobs,804,32,2,BMS,T(d),5,HDBSCAN,0.6252852404908571
+blob-51003,blobs,804,32,2,BMS,T(d),5,spectral,0.6371637962557514
+blob-51003,blobs,804,32,2,BMS,auto 0.0,8,LiftClust v1,0.013387947155305197
+blob-51003,blobs,804,32,2,BMS,auto 0.0,8,HDBSCAN,0.6174291175567038
+blob-51003,blobs,804,32,2,BMS,auto 0.0,8,spectral,0.07828570719493935
+blob-51003,blobs,804,32,2,MBMS,T(d),5,LiftClust v1,0.5020107069145009
+blob-51003,blobs,804,32,2,MBMS,T(d),5,HDBSCAN,0.00020013158219945795
+blob-51003,blobs,804,32,2,MBMS,T(d),5,spectral,0.5600890207085518
+blob-51003,blobs,804,32,2,MBMS,auto 0.0,1,LiftClust v1,0.09608042853669387
+blob-51003,blobs,804,32,2,MBMS,auto 0.0,1,HDBSCAN,0.4338694077887043
+blob-51003,blobs,804,32,2,MBMS,auto 0.0,1,spectral,0.5713336776369146
+blob-51004,blobs,5054,16,6,none,-,0,LiftClust v1,0.034341392259399035
+blob-51004,blobs,5054,16,6,none,-,0,HDBSCAN,0.007264583907434759
+blob-51004,blobs,5054,16,6,none,-,0,spectral,0.5804412171170732
+blob-51004,blobs,5054,16,6,kNN-smoothing,-,4,LiftClust v1,0.3333470480118633
+blob-51004,blobs,5054,16,6,kNN-smoothing,-,4,HDBSCAN,0.013198541128126313
+blob-51004,blobs,5054,16,6,kNN-smoothing,-,4,spectral,0.10942199722042731
+blob-51004,blobs,5054,16,6,lift move,T(d),12,LiftClust v1,0.572026698501915
+blob-51004,blobs,5054,16,6,lift move,T(d),12,HDBSCAN,0.4532131927639307
+blob-51004,blobs,5054,16,6,lift move,T(d),12,spectral,0.5201676754979784
+blob-51004,blobs,5054,16,6,lift move,auto 0.0,10,LiftClust v1,0.571212297379526
+blob-51004,blobs,5054,16,6,lift move,auto 0.0,10,HDBSCAN,0.5521333828341654
+blob-51004,blobs,5054,16,6,lift move,auto 0.0,10,spectral,0.5104389585175685
+blob-51004,blobs,5054,16,6,BMS,T(d),12,LiftClust v1,0.22696217175631178
+blob-51004,blobs,5054,16,6,BMS,T(d),12,HDBSCAN,0.5248877485892588
+blob-51004,blobs,5054,16,6,BMS,T(d),12,spectral,0.009168705057908105
+blob-51004,blobs,5054,16,6,BMS,auto 0.0,7,LiftClust v1,0.10263387711391311
+blob-51004,blobs,5054,16,6,BMS,auto 0.0,7,HDBSCAN,0.5368561336730637
+blob-51004,blobs,5054,16,6,BMS,auto 0.0,7,spectral,0.006300513271631817
+blob-51004,blobs,5054,16,6,MBMS,T(d),12,LiftClust v1,0.40219060722306355
+blob-51004,blobs,5054,16,6,MBMS,T(d),12,HDBSCAN,0.00012067663487006408
+blob-51004,blobs,5054,16,6,MBMS,T(d),12,spectral,0.5778829739612773
+blob-51004,blobs,5054,16,6,MBMS,auto 0.0,2,LiftClust v1,0.4098731055757769
+blob-51004,blobs,5054,16,6,MBMS,auto 0.0,2,HDBSCAN,0.027920143289311843
+blob-51004,blobs,5054,16,6,MBMS,auto 0.0,2,spectral,0.578991815140268
+blob-51005,blobs,2784,2,6,none,-,0,LiftClust v1,0.6398253705708734
+blob-51005,blobs,2784,2,6,none,-,0,HDBSCAN,0.47595816746434816
+blob-51005,blobs,2784,2,6,none,-,0,spectral,0.644974156865517
+blob-51005,blobs,2784,2,6,kNN-smoothing,-,4,LiftClust v1,0.5276020992200589
+blob-51005,blobs,2784,2,6,kNN-smoothing,-,4,HDBSCAN,0.4752132264657204
+blob-51005,blobs,2784,2,6,kNN-smoothing,-,4,spectral,0.16222304743332353
+blob-51005,blobs,2784,2,6,lift move,T(d),80,LiftClust v1,0.2319006070700617
+blob-51005,blobs,2784,2,6,lift move,T(d),80,HDBSCAN,0.6446186900072077
+blob-51005,blobs,2784,2,6,lift move,T(d),80,spectral,0.0852641130393566
+blob-51005,blobs,2784,2,6,lift move,auto 0.0,0,LiftClust v1,0.6398253705708734
+blob-51005,blobs,2784,2,6,lift move,auto 0.0,0,HDBSCAN,0.47595816746434816
+blob-51005,blobs,2784,2,6,lift move,auto 0.0,0,spectral,0.644974156865517
+blob-51005,blobs,2784,2,6,BMS,T(d),80,LiftClust v1,0.10775803577023216
+blob-51005,blobs,2784,2,6,BMS,T(d),80,HDBSCAN,0.4731946443283106
+blob-51005,blobs,2784,2,6,BMS,T(d),80,spectral,0.1242513171427268
+blob-51005,blobs,2784,2,6,BMS,auto 0.0,0,LiftClust v1,0.6398253705708734
+blob-51005,blobs,2784,2,6,BMS,auto 0.0,0,HDBSCAN,0.47595816746434816
+blob-51005,blobs,2784,2,6,BMS,auto 0.0,0,spectral,0.644974156865517
+blob-51005,blobs,2784,2,6,MBMS,T(d),80,LiftClust v1,0.42282464022246213
+blob-51005,blobs,2784,2,6,MBMS,T(d),80,HDBSCAN,0.4766891981540723
+blob-51005,blobs,2784,2,6,MBMS,T(d),80,spectral,0.06292306460301372
+blob-51005,blobs,2784,2,6,MBMS,auto 0.0,0,LiftClust v1,0.6398253705708734
+blob-51005,blobs,2784,2,6,MBMS,auto 0.0,0,HDBSCAN,0.47595816746434816
+blob-51005,blobs,2784,2,6,MBMS,auto 0.0,0,spectral,0.644974156865517
+blob-51006,blobs,3849,2,10,none,-,0,LiftClust v1,0.2793909725224992
+blob-51006,blobs,3849,2,10,none,-,0,HDBSCAN,0.22908670246385598
+blob-51006,blobs,3849,2,10,none,-,0,spectral,0.33139269447172515
+blob-51006,blobs,3849,2,10,kNN-smoothing,-,4,LiftClust v1,0.1947940655252885
+blob-51006,blobs,3849,2,10,kNN-smoothing,-,4,HDBSCAN,0.08426990151593472
+blob-51006,blobs,3849,2,10,kNN-smoothing,-,4,spectral,0.03250354701169174
+blob-51006,blobs,3849,2,10,lift move,T(d),80,LiftClust v1,0.12068665964379896
+blob-51006,blobs,3849,2,10,lift move,T(d),80,HDBSCAN,0.33285729923687685
+blob-51006,blobs,3849,2,10,lift move,T(d),80,spectral,0.12630164337607727
+blob-51006,blobs,3849,2,10,lift move,auto 0.0,0,LiftClust v1,0.2793909725224992
+blob-51006,blobs,3849,2,10,lift move,auto 0.0,0,HDBSCAN,0.22908670246385598
+blob-51006,blobs,3849,2,10,lift move,auto 0.0,0,spectral,0.33139269447172515
+blob-51006,blobs,3849,2,10,BMS,T(d),80,LiftClust v1,0.023678936771259543
+blob-51006,blobs,3849,2,10,BMS,T(d),80,HDBSCAN,0.07797119791073329
+blob-51006,blobs,3849,2,10,BMS,T(d),80,spectral,0.05841171595443418
+blob-51006,blobs,3849,2,10,BMS,auto 0.0,0,LiftClust v1,0.2793909725224992
+blob-51006,blobs,3849,2,10,BMS,auto 0.0,0,HDBSCAN,0.22908670246385598
+blob-51006,blobs,3849,2,10,BMS,auto 0.0,0,spectral,0.33139269447172515
+blob-51006,blobs,3849,2,10,MBMS,T(d),80,LiftClust v1,0.28513849302980004
+blob-51006,blobs,3849,2,10,MBMS,T(d),80,HDBSCAN,0.23376670240522168
+blob-51006,blobs,3849,2,10,MBMS,T(d),80,spectral,0.04865063089130075
+blob-51006,blobs,3849,2,10,MBMS,auto 0.0,0,LiftClust v1,0.2793909725224992
+blob-51006,blobs,3849,2,10,MBMS,auto 0.0,0,HDBSCAN,0.22908670246385598
+blob-51006,blobs,3849,2,10,MBMS,auto 0.0,0,spectral,0.33139269447172515
+blob-51007,blobs,5683,16,10,none,-,0,LiftClust v1,0.0047835455179428095
+blob-51007,blobs,5683,16,10,none,-,0,HDBSCAN,0.08279215498448955
+blob-51007,blobs,5683,16,10,none,-,0,spectral,0.470972739616934
+blob-51007,blobs,5683,16,10,kNN-smoothing,-,4,LiftClust v1,0.048176482002162804
+blob-51007,blobs,5683,16,10,kNN-smoothing,-,4,HDBSCAN,0.07790815725957832
+blob-51007,blobs,5683,16,10,kNN-smoothing,-,4,spectral,0.11263664729459986
+blob-51007,blobs,5683,16,10,lift move,T(d),12,LiftClust v1,0.18114674446467405
+blob-51007,blobs,5683,16,10,lift move,T(d),12,HDBSCAN,0.12032359106655013
+blob-51007,blobs,5683,16,10,lift move,T(d),12,spectral,0.3536306152406309
+blob-51007,blobs,5683,16,10,lift move,auto 0.0,34,LiftClust v1,0.20433237806164706
+blob-51007,blobs,5683,16,10,lift move,auto 0.0,34,HDBSCAN,0.2194234237141277
+blob-51007,blobs,5683,16,10,lift move,auto 0.0,34,spectral,0.1240980228980691
+blob-51007,blobs,5683,16,10,BMS,T(d),12,LiftClust v1,0.03559597658358189
+blob-51007,blobs,5683,16,10,BMS,T(d),12,HDBSCAN,0.34982707888058
+blob-51007,blobs,5683,16,10,BMS,T(d),12,spectral,0.025022289037707767
+blob-51007,blobs,5683,16,10,BMS,auto 0.0,12,LiftClust v1,0.03559597658358189
+blob-51007,blobs,5683,16,10,BMS,auto 0.0,12,HDBSCAN,0.34982707888058
+blob-51007,blobs,5683,16,10,BMS,auto 0.0,12,spectral,0.025022289037707767
+blob-51007,blobs,5683,16,10,MBMS,T(d),12,LiftClust v1,0.2579679968130587
+blob-51007,blobs,5683,16,10,MBMS,T(d),12,HDBSCAN,4.862411294286391e-05
+blob-51007,blobs,5683,16,10,MBMS,T(d),12,spectral,0.5991505005997642
+blob-51007,blobs,5683,16,10,MBMS,auto 0.0,5,LiftClust v1,0.07535710601547727
+blob-51007,blobs,5683,16,10,MBMS,auto 0.0,5,HDBSCAN,0.2592367025685683
+blob-51007,blobs,5683,16,10,MBMS,auto 0.0,5,spectral,0.5933168371770571
+blob-51008,blobs,3198,8,5,none,-,0,LiftClust v1,0.29863300002175075
+blob-51008,blobs,3198,8,5,none,-,0,HDBSCAN,0.32616019876256935
+blob-51008,blobs,3198,8,5,none,-,0,spectral,0.6859946691918817
+blob-51008,blobs,3198,8,5,kNN-smoothing,-,4,LiftClust v1,0.39659647683000004
+blob-51008,blobs,3198,8,5,kNN-smoothing,-,4,HDBSCAN,0.02373798076162343
+blob-51008,blobs,3198,8,5,kNN-smoothing,-,4,spectral,0.002421991444165808
+blob-51008,blobs,3198,8,5,lift move,T(d),26,LiftClust v1,0.4289690496623272
+blob-51008,blobs,3198,8,5,lift move,T(d),26,HDBSCAN,0.47648821584430034
+blob-51008,blobs,3198,8,5,lift move,T(d),26,spectral,0.5699429165016497
+blob-51008,blobs,3198,8,5,lift move,auto 0.0,11,LiftClust v1,0.42768600542186364
+blob-51008,blobs,3198,8,5,lift move,auto 0.0,11,HDBSCAN,0.3306286561809597
+blob-51008,blobs,3198,8,5,lift move,auto 0.0,11,spectral,0.6899082702352107
+blob-51008,blobs,3198,8,5,BMS,T(d),26,LiftClust v1,0.08247999156792853
+blob-51008,blobs,3198,8,5,BMS,T(d),26,HDBSCAN,0.3852239777007973
+blob-51008,blobs,3198,8,5,BMS,T(d),26,spectral,0.0025968254347814744
+blob-51008,blobs,3198,8,5,BMS,auto 0.0,8,LiftClust v1,0.04801979042364425
+blob-51008,blobs,3198,8,5,BMS,auto 0.0,8,HDBSCAN,0.3896713679776486
+blob-51008,blobs,3198,8,5,BMS,auto 0.0,8,spectral,0.015619237772247429
+blob-51008,blobs,3198,8,5,MBMS,T(d),26,LiftClust v1,0.633748130285408
+blob-51008,blobs,3198,8,5,MBMS,T(d),26,HDBSCAN,0.4118808872998177
+blob-51008,blobs,3198,8,5,MBMS,T(d),26,spectral,0.684439250077122
+blob-51008,blobs,3198,8,5,MBMS,auto 0.0,2,LiftClust v1,0.38967722428021234
+blob-51008,blobs,3198,8,5,MBMS,auto 0.0,2,HDBSCAN,0.018261348293739127
+blob-51008,blobs,3198,8,5,MBMS,auto 0.0,2,spectral,0.7059144486288098
+blob-51009,blobs,1120,8,2,none,-,0,LiftClust v1,0.5098008850155687
+blob-51009,blobs,1120,8,2,none,-,0,HDBSCAN,0.564408693797762
+blob-51009,blobs,1120,8,2,none,-,0,spectral,0.8821523392474679
+blob-51009,blobs,1120,8,2,kNN-smoothing,-,4,LiftClust v1,0.7748281718108848
+blob-51009,blobs,1120,8,2,kNN-smoothing,-,4,HDBSCAN,0.025850244606972925
+blob-51009,blobs,1120,8,2,kNN-smoothing,-,4,spectral,-3.00379073831341e-05
+blob-51009,blobs,1120,8,2,lift move,T(d),26,LiftClust v1,0.8855131770822107
+blob-51009,blobs,1120,8,2,lift move,T(d),26,HDBSCAN,0.8922538768359158
+blob-51009,blobs,1120,8,2,lift move,T(d),26,spectral,0.878798037070135
+blob-51009,blobs,1120,8,2,lift move,auto 0.0,3,LiftClust v1,0.8687731302996383
+blob-51009,blobs,1120,8,2,lift move,auto 0.0,3,HDBSCAN,0.00017873554088748762
+blob-51009,blobs,1120,8,2,lift move,auto 0.0,3,spectral,0.8754499324704124
+blob-51009,blobs,1120,8,2,BMS,T(d),26,LiftClust v1,0.017244963014527527
+blob-51009,blobs,1120,8,2,BMS,T(d),26,HDBSCAN,0.8721082945735273
+blob-51009,blobs,1120,8,2,BMS,T(d),26,spectral,0.0005500836359676794
+blob-51009,blobs,1120,8,2,BMS,auto 0.0,4,LiftClust v1,0.8654441671493255
+blob-51009,blobs,1120,8,2,BMS,auto 0.0,4,HDBSCAN,0.8687730359792788
+blob-51009,blobs,1120,8,2,BMS,auto 0.0,4,spectral,0.8687730359792788
+blob-51009,blobs,1120,8,2,MBMS,T(d),26,LiftClust v1,0.8754499552059882
+blob-51009,blobs,1120,8,2,MBMS,T(d),26,HDBSCAN,0.8144369645390049
+blob-51009,blobs,1120,8,2,MBMS,T(d),26,spectral,0.8721082887371348
+blob-51009,blobs,1120,8,2,MBMS,auto 0.0,2,LiftClust v1,0.7748298621641315
+blob-51009,blobs,1120,8,2,MBMS,auto 0.0,2,HDBSCAN,0.6745172063576089
+blob-51009,blobs,1120,8,2,MBMS,auto 0.0,2,spectral,0.8588056298274261
+blob-51010,blobs,2723,2,4,none,-,0,LiftClust v1,0.41120936745548337
+blob-51010,blobs,2723,2,4,none,-,0,HDBSCAN,0.02732840165305992
+blob-51010,blobs,2723,2,4,none,-,0,spectral,0.5340346008129323
+blob-51010,blobs,2723,2,4,kNN-smoothing,-,4,LiftClust v1,0.30527450592576183
+blob-51010,blobs,2723,2,4,kNN-smoothing,-,4,HDBSCAN,0.013042739716414115
+blob-51010,blobs,2723,2,4,kNN-smoothing,-,4,spectral,0.025128526537126005
+blob-51010,blobs,2723,2,4,lift move,T(d),80,LiftClust v1,0.06496157053493828
+blob-51010,blobs,2723,2,4,lift move,T(d),80,HDBSCAN,0.6229425033465434
+blob-51010,blobs,2723,2,4,lift move,T(d),80,spectral,0.2678376314770047
+blob-51010,blobs,2723,2,4,lift move,auto 0.0,0,LiftClust v1,0.41120936745548337
+blob-51010,blobs,2723,2,4,lift move,auto 0.0,0,HDBSCAN,0.02732840165305992
+blob-51010,blobs,2723,2,4,lift move,auto 0.0,0,spectral,0.5340346008129323
+blob-51010,blobs,2723,2,4,BMS,T(d),80,LiftClust v1,-0.06240799594985485
+blob-51010,blobs,2723,2,4,BMS,T(d),80,HDBSCAN,0.03260817920552944
+blob-51010,blobs,2723,2,4,BMS,T(d),80,spectral,0.13419602226514812
+blob-51010,blobs,2723,2,4,BMS,auto 0.0,0,LiftClust v1,0.41120936745548337
+blob-51010,blobs,2723,2,4,BMS,auto 0.0,0,HDBSCAN,0.02732840165305992
+blob-51010,blobs,2723,2,4,BMS,auto 0.0,0,spectral,0.5340346008129323
+blob-51010,blobs,2723,2,4,MBMS,T(d),80,LiftClust v1,0.016877028614569817
+blob-51010,blobs,2723,2,4,MBMS,T(d),80,HDBSCAN,0.01815658916083377
+blob-51010,blobs,2723,2,4,MBMS,T(d),80,spectral,0.0032128973760260685
+blob-51010,blobs,2723,2,4,MBMS,auto 0.0,0,LiftClust v1,0.41120936745548337
+blob-51010,blobs,2723,2,4,MBMS,auto 0.0,0,HDBSCAN,0.02732840165305992
+blob-51010,blobs,2723,2,4,MBMS,auto 0.0,0,spectral,0.5340346008129323
+blob-51011,blobs,5892,16,10,none,-,0,LiftClust v1,0.9915731603629079
+blob-51011,blobs,5892,16,10,none,-,0,HDBSCAN,0.9979787546239907
+blob-51011,blobs,5892,16,10,none,-,0,spectral,0.9996591314716563
+blob-51011,blobs,5892,16,10,kNN-smoothing,-,4,LiftClust v1,0.9993188924054881
+blob-51011,blobs,5892,16,10,kNN-smoothing,-,4,HDBSCAN,0.9993188924054881
+blob-51011,blobs,5892,16,10,kNN-smoothing,-,4,spectral,0.9880055941858414
+blob-51011,blobs,5892,16,10,lift move,T(d),12,LiftClust v1,0.9989956092903802
+blob-51011,blobs,5892,16,10,lift move,T(d),12,HDBSCAN,0.9806872018545507
+blob-51011,blobs,5892,16,10,lift move,T(d),12,spectral,1.0
+blob-51011,blobs,5892,16,10,lift move,auto 0.0,0,LiftClust v1,0.9915731603629079
+blob-51011,blobs,5892,16,10,lift move,auto 0.0,0,HDBSCAN,0.9979787546239907
+blob-51011,blobs,5892,16,10,lift move,auto 0.0,0,spectral,0.9996591314716563
+blob-51011,blobs,5892,16,10,BMS,T(d),12,LiftClust v1,0.9393929931774231
+blob-51011,blobs,5892,16,10,BMS,T(d),12,HDBSCAN,0.9989956092903802
+blob-51011,blobs,5892,16,10,BMS,T(d),12,spectral,0.41330466964759677
+blob-51011,blobs,5892,16,10,BMS,auto 0.0,8,LiftClust v1,0.9495164470758573
+blob-51011,blobs,5892,16,10,BMS,auto 0.0,8,HDBSCAN,0.9989956092903802
+blob-51011,blobs,5892,16,10,BMS,auto 0.0,8,spectral,0.3544935548880669
+blob-51011,blobs,5892,16,10,MBMS,T(d),12,LiftClust v1,0.9996591314716563
+blob-51011,blobs,5892,16,10,MBMS,T(d),12,HDBSCAN,1.0
+blob-51011,blobs,5892,16,10,MBMS,T(d),12,spectral,1.0
+blob-51011,blobs,5892,16,10,MBMS,auto 0.0,2,LiftClust v1,0.9996591314716563
+blob-51011,blobs,5892,16,10,MBMS,auto 0.0,2,HDBSCAN,1.0
+blob-51011,blobs,5892,16,10,MBMS,auto 0.0,2,spectral,1.0
+blob-51012,blobs,3817,2,5,none,-,0,LiftClust v1,0.4826106442142781
+blob-51012,blobs,3817,2,5,none,-,0,HDBSCAN,0.30003490624567386
+blob-51012,blobs,3817,2,5,none,-,0,spectral,0.5561536284926226
+blob-51012,blobs,3817,2,5,kNN-smoothing,-,4,LiftClust v1,0.2908283963255497
+blob-51012,blobs,3817,2,5,kNN-smoothing,-,4,HDBSCAN,0.2926679084907521
+blob-51012,blobs,3817,2,5,kNN-smoothing,-,4,spectral,0.10707543150495229
+blob-51012,blobs,3817,2,5,lift move,T(d),80,LiftClust v1,0.024926151557486093
+blob-51012,blobs,3817,2,5,lift move,T(d),80,HDBSCAN,0.29232744333163974
+blob-51012,blobs,3817,2,5,lift move,T(d),80,spectral,0.008164762261885445
+blob-51012,blobs,3817,2,5,lift move,auto 0.0,0,LiftClust v1,0.4826106442142781
+blob-51012,blobs,3817,2,5,lift move,auto 0.0,0,HDBSCAN,0.30003490624567386
+blob-51012,blobs,3817,2,5,lift move,auto 0.0,0,spectral,0.5561536284926226
+blob-51012,blobs,3817,2,5,BMS,T(d),80,LiftClust v1,0.1415903252748831
+blob-51012,blobs,3817,2,5,BMS,T(d),80,HDBSCAN,0.30694287483279686
+blob-51012,blobs,3817,2,5,BMS,T(d),80,spectral,0.06585315509059206
+blob-51012,blobs,3817,2,5,BMS,auto 0.0,0,LiftClust v1,0.4826106442142781
+blob-51012,blobs,3817,2,5,BMS,auto 0.0,0,HDBSCAN,0.30003490624567386
+blob-51012,blobs,3817,2,5,BMS,auto 0.0,0,spectral,0.5561536284926226
+blob-51012,blobs,3817,2,5,MBMS,T(d),80,LiftClust v1,0.19445207105955042
+blob-51012,blobs,3817,2,5,MBMS,T(d),80,HDBSCAN,0.31014485222767324
+blob-51012,blobs,3817,2,5,MBMS,T(d),80,spectral,0.061200179765507484
+blob-51012,blobs,3817,2,5,MBMS,auto 0.0,0,LiftClust v1,0.4826106442142781
+blob-51012,blobs,3817,2,5,MBMS,auto 0.0,0,HDBSCAN,0.30003490624567386
+blob-51012,blobs,3817,2,5,MBMS,auto 0.0,0,spectral,0.5561536284926226
+blob-51013,blobs,2201,8,6,none,-,0,LiftClust v1,0.10097186957088876
+blob-51013,blobs,2201,8,6,none,-,0,HDBSCAN,0.029822757032162497
+blob-51013,blobs,2201,8,6,none,-,0,spectral,0.23767413295375403
+blob-51013,blobs,2201,8,6,kNN-smoothing,-,4,LiftClust v1,0.060561360947349686
+blob-51013,blobs,2201,8,6,kNN-smoothing,-,4,HDBSCAN,0.02184439218903528
+blob-51013,blobs,2201,8,6,kNN-smoothing,-,4,spectral,-0.0019326428980359545
+blob-51013,blobs,2201,8,6,lift move,T(d),26,LiftClust v1,0.2784369677431027
+blob-51013,blobs,2201,8,6,lift move,T(d),26,HDBSCAN,0.0063782977735904614
+blob-51013,blobs,2201,8,6,lift move,T(d),26,spectral,0.21509738733508468
+blob-51013,blobs,2201,8,6,lift move,auto 0.0,16,LiftClust v1,0.32014459133917034
+blob-51013,blobs,2201,8,6,lift move,auto 0.0,16,HDBSCAN,0.006700246372833591
+blob-51013,blobs,2201,8,6,lift move,auto 0.0,16,spectral,0.22554120254241156
+blob-51013,blobs,2201,8,6,BMS,T(d),26,LiftClust v1,0.2247705133123941
+blob-51013,blobs,2201,8,6,BMS,T(d),26,HDBSCAN,0.1125027911548365
+blob-51013,blobs,2201,8,6,BMS,T(d),26,spectral,0.011080372345232103
+blob-51013,blobs,2201,8,6,BMS,auto 0.0,5,LiftClust v1,0.07475546802005868
+blob-51013,blobs,2201,8,6,BMS,auto 0.0,5,HDBSCAN,0.11514574047006063
+blob-51013,blobs,2201,8,6,BMS,auto 0.0,5,spectral,0.0821837476498434
+blob-51013,blobs,2201,8,6,MBMS,T(d),26,LiftClust v1,0.13573238878442384
+blob-51013,blobs,2201,8,6,MBMS,T(d),26,HDBSCAN,0.009972809030255844
+blob-51013,blobs,2201,8,6,MBMS,T(d),26,spectral,0.24126971690569707
+blob-51013,blobs,2201,8,6,MBMS,auto 0.0,3,LiftClust v1,0.13326396028231355
+blob-51013,blobs,2201,8,6,MBMS,auto 0.0,3,HDBSCAN,0.0026635197847835667
+blob-51013,blobs,2201,8,6,MBMS,auto 0.0,3,spectral,0.2326287827123782
+blob-51014,blobs,6000,4,4,none,-,0,LiftClust v1,0.1333348315404572
+blob-51014,blobs,6000,4,4,none,-,0,HDBSCAN,0.0029127645031906736
+blob-51014,blobs,6000,4,4,none,-,0,spectral,0.19238782960388695
+blob-51014,blobs,6000,4,4,kNN-smoothing,-,4,LiftClust v1,0.2052539075497969
+blob-51014,blobs,6000,4,4,kNN-smoothing,-,4,HDBSCAN,0.003953616496642593
+blob-51014,blobs,6000,4,4,kNN-smoothing,-,4,spectral,-0.011340032791251883
+blob-51014,blobs,6000,4,4,lift move,T(d),56,LiftClust v1,0.3521116868294006
+blob-51014,blobs,6000,4,4,lift move,T(d),56,HDBSCAN,0.3511018550019131
+blob-51014,blobs,6000,4,4,lift move,T(d),56,spectral,-0.002467814012331685
+blob-51014,blobs,6000,4,4,lift move,auto 0.0,0,LiftClust v1,0.1333348315404572
+blob-51014,blobs,6000,4,4,lift move,auto 0.0,0,HDBSCAN,0.0029127645031906736
+blob-51014,blobs,6000,4,4,lift move,auto 0.0,0,spectral,0.19238782960388695
+blob-51014,blobs,6000,4,4,BMS,T(d),56,LiftClust v1,-0.026306940693202423
+blob-51014,blobs,6000,4,4,BMS,T(d),56,HDBSCAN,0.01019095702252374
+blob-51014,blobs,6000,4,4,BMS,T(d),56,spectral,-0.033195421707323154
+blob-51014,blobs,6000,4,4,BMS,auto 0.0,0,LiftClust v1,0.1333348315404572
+blob-51014,blobs,6000,4,4,BMS,auto 0.0,0,HDBSCAN,0.0029127645031906736
+blob-51014,blobs,6000,4,4,BMS,auto 0.0,0,spectral,0.19238782960388695
+blob-51014,blobs,6000,4,4,MBMS,T(d),56,LiftClust v1,0.06681763603550603
+blob-51014,blobs,6000,4,4,MBMS,T(d),56,HDBSCAN,0.010575151122040993
+blob-51014,blobs,6000,4,4,MBMS,T(d),56,spectral,0.1810248300479963
+blob-51014,blobs,6000,4,4,MBMS,auto 0.0,8,LiftClust v1,0.1016576996732642
+blob-51014,blobs,6000,4,4,MBMS,auto 0.0,8,HDBSCAN,0.0093022807282997
+blob-51014,blobs,6000,4,4,MBMS,auto 0.0,8,spectral,0.18197734976314647
+blob-51015,blobs,5999,16,8,none,-,0,LiftClust v1,0.6060679285324813
+blob-51015,blobs,5999,16,8,none,-,0,HDBSCAN,0.013369094292436493
+blob-51015,blobs,5999,16,8,none,-,0,spectral,0.8980690472330398
+blob-51015,blobs,5999,16,8,kNN-smoothing,-,4,LiftClust v1,0.853029320412816
+blob-51015,blobs,5999,16,8,kNN-smoothing,-,4,HDBSCAN,0.31597723217748164
+blob-51015,blobs,5999,16,8,kNN-smoothing,-,4,spectral,0.5575125141975512
+blob-51015,blobs,5999,16,8,lift move,T(d),12,LiftClust v1,0.8848401830570319
+blob-51015,blobs,5999,16,8,lift move,T(d),12,HDBSCAN,0.8528122900676153
+blob-51015,blobs,5999,16,8,lift move,T(d),12,spectral,0.7756313196791531
+blob-51015,blobs,5999,16,8,lift move,auto 0.0,35,LiftClust v1,0.6691807351897174
+blob-51015,blobs,5999,16,8,lift move,auto 0.0,35,HDBSCAN,0.7336140770183537
+blob-51015,blobs,5999,16,8,lift move,auto 0.0,35,spectral,0.5476563120637451
+blob-51015,blobs,5999,16,8,BMS,T(d),12,LiftClust v1,0.6500422977447218
+blob-51015,blobs,5999,16,8,BMS,T(d),12,HDBSCAN,0.7537143496383352
+blob-51015,blobs,5999,16,8,BMS,T(d),12,spectral,0.09923693492681276
+blob-51015,blobs,5999,16,8,BMS,auto 0.0,10,LiftClust v1,0.643913755980046
+blob-51015,blobs,5999,16,8,BMS,auto 0.0,10,HDBSCAN,0.7537143496383352
+blob-51015,blobs,5999,16,8,BMS,auto 0.0,10,spectral,0.13907727165926972
+blob-51015,blobs,5999,16,8,MBMS,T(d),12,LiftClust v1,0.5892090691537355
+blob-51015,blobs,5999,16,8,MBMS,T(d),12,HDBSCAN,0.8198114838817075
+blob-51015,blobs,5999,16,8,MBMS,T(d),12,spectral,0.8895990216967372
+blob-51015,blobs,5999,16,8,MBMS,auto 0.0,11,LiftClust v1,0.5985592721155899
+blob-51015,blobs,5999,16,8,MBMS,auto 0.0,11,HDBSCAN,0.8198720194127379
+blob-51015,blobs,5999,16,8,MBMS,auto 0.0,11,spectral,0.8887444208536713
+blob-51016,blobs,1707,64,2,none,-,0,LiftClust v1,0.47221366170848633
+blob-51016,blobs,1707,64,2,none,-,0,HDBSCAN,0.05530088401794393
+blob-51016,blobs,1707,64,2,none,-,0,spectral,0.8298976001056987
+blob-51016,blobs,1707,64,2,kNN-smoothing,-,4,LiftClust v1,0.6131139122168402
+blob-51016,blobs,1707,64,2,kNN-smoothing,-,4,HDBSCAN,0.010707151344700978
+blob-51016,blobs,1707,64,2,kNN-smoothing,-,4,spectral,-0.0028800404716282316
+blob-51016,blobs,1707,64,2,lift move,T(d),2,LiftClust v1,0.7793103798988197
+blob-51016,blobs,1707,64,2,lift move,T(d),2,HDBSCAN,0.790032342695713
+blob-51016,blobs,1707,64,2,lift move,T(d),2,spectral,0.8580754015834143
+blob-51016,blobs,1707,64,2,lift move,auto 0.0,54,LiftClust v1,0.8429304457446591
+blob-51016,blobs,1707,64,2,lift move,auto 0.0,54,HDBSCAN,0.012205715084637582
+blob-51016,blobs,1707,64,2,lift move,auto 0.0,54,spectral,0.4702845957075284
+blob-51016,blobs,1707,64,2,BMS,T(d),2,LiftClust v1,0.8292395543781588
+blob-51016,blobs,1707,64,2,BMS,T(d),2,HDBSCAN,0.8403658265225009
+blob-51016,blobs,1707,64,2,BMS,T(d),2,spectral,0.8580239253593468
+blob-51016,blobs,1707,64,2,BMS,auto 0.0,9,LiftClust v1,-0.04524878142577952
+blob-51016,blobs,1707,64,2,BMS,auto 0.0,9,HDBSCAN,0.8356870002381263
+blob-51016,blobs,1707,64,2,BMS,auto 0.0,9,spectral,0.02790713337150756
+blob-51016,blobs,1707,64,2,MBMS,T(d),2,LiftClust v1,0.4690168895355618
+blob-51016,blobs,1707,64,2,MBMS,T(d),2,HDBSCAN,0.5529799372598022
+blob-51016,blobs,1707,64,2,MBMS,T(d),2,spectral,0.8103544779133509
+blob-51016,blobs,1707,64,2,MBMS,auto 0.0,10,LiftClust v1,0.5642248220295296
+blob-51016,blobs,1707,64,2,MBMS,auto 0.0,10,HDBSCAN,0.14920196413465817
+blob-51016,blobs,1707,64,2,MBMS,auto 0.0,10,spectral,0.8061805217945055
+blob-51017,blobs,6000,64,10,none,-,0,LiftClust v1,0.017625114215671915
+blob-51017,blobs,6000,64,10,none,-,0,HDBSCAN,0.0
+blob-51017,blobs,6000,64,10,none,-,0,spectral,0.2730774096443912
+blob-51017,blobs,6000,64,10,kNN-smoothing,-,4,LiftClust v1,0.055706816347734674
+blob-51017,blobs,6000,64,10,kNN-smoothing,-,4,HDBSCAN,0.011404106151652223
+blob-51017,blobs,6000,64,10,kNN-smoothing,-,4,spectral,0.015071840068484351
+blob-51017,blobs,6000,64,10,lift move,T(d),2,LiftClust v1,0.13832509370870041
+blob-51017,blobs,6000,64,10,lift move,T(d),2,HDBSCAN,0.00024255558691368547
+blob-51017,blobs,6000,64,10,lift move,T(d),2,spectral,0.3461322514649665
+blob-51017,blobs,6000,64,10,lift move,auto 0.0,29,LiftClust v1,0.007901239361926203
+blob-51017,blobs,6000,64,10,lift move,auto 0.0,29,HDBSCAN,0.00012478763948781
+blob-51017,blobs,6000,64,10,lift move,auto 0.0,29,spectral,0.1150029700969722
+blob-51017,blobs,6000,64,10,BMS,T(d),2,LiftClust v1,0.14447085298900111
+blob-51017,blobs,6000,64,10,BMS,T(d),2,HDBSCAN,0.3335132063933221
+blob-51017,blobs,6000,64,10,BMS,T(d),2,spectral,0.32958134031587094
+blob-51017,blobs,6000,64,10,BMS,auto 0.0,9,LiftClust v1,0.1151450813255991
+blob-51017,blobs,6000,64,10,BMS,auto 0.0,9,HDBSCAN,0.02476049184173988
+blob-51017,blobs,6000,64,10,BMS,auto 0.0,9,spectral,0.005882821400166831
+blob-51017,blobs,6000,64,10,MBMS,T(d),2,LiftClust v1,0.05816249000500388
+blob-51017,blobs,6000,64,10,MBMS,T(d),2,HDBSCAN,0.0007379865643111615
+blob-51017,blobs,6000,64,10,MBMS,T(d),2,spectral,0.29848222726249457
+blob-51017,blobs,6000,64,10,MBMS,auto 0.0,14,LiftClust v1,0.035409233975752644
+blob-51017,blobs,6000,64,10,MBMS,auto 0.0,14,HDBSCAN,0.0008519898926291883
+blob-51017,blobs,6000,64,10,MBMS,auto 0.0,14,spectral,0.2964429012728064
+blob-51018,blobs,2252,2,4,none,-,0,LiftClust v1,0.9682378809513484
+blob-51018,blobs,2252,2,4,none,-,0,HDBSCAN,0.9520796751616462
+blob-51018,blobs,2252,2,4,none,-,0,spectral,0.9373999284903399
+blob-51018,blobs,2252,2,4,kNN-smoothing,-,4,LiftClust v1,0.9706107113731347
+blob-51018,blobs,2252,2,4,kNN-smoothing,-,4,HDBSCAN,0.9672105201907442
+blob-51018,blobs,2252,2,4,kNN-smoothing,-,4,spectral,0.19069732784283328
+blob-51018,blobs,2252,2,4,lift move,T(d),80,LiftClust v1,0.5680700099934901
+blob-51018,blobs,2252,2,4,lift move,T(d),80,HDBSCAN,0.8620133261177166
+blob-51018,blobs,2252,2,4,lift move,T(d),80,spectral,0.005329384201214389
+blob-51018,blobs,2252,2,4,lift move,auto 0.0,0,LiftClust v1,0.9682378809513484
+blob-51018,blobs,2252,2,4,lift move,auto 0.0,0,HDBSCAN,0.9520796751616462
+blob-51018,blobs,2252,2,4,lift move,auto 0.0,0,spectral,0.9373999284903399
+blob-51018,blobs,2252,2,4,BMS,T(d),80,LiftClust v1,0.4294484426571564
+blob-51018,blobs,2252,2,4,BMS,T(d),80,HDBSCAN,0.967238551333116
+blob-51018,blobs,2252,2,4,BMS,T(d),80,spectral,0.27225632453036736
+blob-51018,blobs,2252,2,4,BMS,auto 0.0,0,LiftClust v1,0.9682378809513484
+blob-51018,blobs,2252,2,4,BMS,auto 0.0,0,HDBSCAN,0.9520796751616462
+blob-51018,blobs,2252,2,4,BMS,auto 0.0,0,spectral,0.9373999284903399
+blob-51018,blobs,2252,2,4,MBMS,T(d),80,LiftClust v1,0.38586774330108425
+blob-51018,blobs,2252,2,4,MBMS,T(d),80,HDBSCAN,0.923358911191204
+blob-51018,blobs,2252,2,4,MBMS,T(d),80,spectral,0.5123028194708055
+blob-51018,blobs,2252,2,4,MBMS,auto 0.0,0,LiftClust v1,0.9682378809513484
+blob-51018,blobs,2252,2,4,MBMS,auto 0.0,0,HDBSCAN,0.9520796751616462
+blob-51018,blobs,2252,2,4,MBMS,auto 0.0,0,spectral,0.9373999284903399
+blob-51019,blobs,4770,4,5,none,-,0,LiftClust v1,0.9281575052759401
+blob-51019,blobs,4770,4,5,none,-,0,HDBSCAN,0.9478556469462784
+blob-51019,blobs,4770,4,5,none,-,0,spectral,0.8687462358760988
+blob-51019,blobs,4770,4,5,kNN-smoothing,-,4,LiftClust v1,0.9477037894879089
+blob-51019,blobs,4770,4,5,kNN-smoothing,-,4,HDBSCAN,0.7953797539988717
+blob-51019,blobs,4770,4,5,kNN-smoothing,-,4,spectral,0.5282984816467209
+blob-51019,blobs,4770,4,5,lift move,T(d),56,LiftClust v1,0.4050589674795567
+blob-51019,blobs,4770,4,5,lift move,T(d),56,HDBSCAN,0.8061973387896663
+blob-51019,blobs,4770,4,5,lift move,T(d),56,spectral,0.8530064361453251
+blob-51019,blobs,4770,4,5,lift move,auto 0.0,0,LiftClust v1,0.9281575052759401
+blob-51019,blobs,4770,4,5,lift move,auto 0.0,0,HDBSCAN,0.9478556469462784
+blob-51019,blobs,4770,4,5,lift move,auto 0.0,0,spectral,0.8687462358760988
+blob-51019,blobs,4770,4,5,BMS,T(d),56,LiftClust v1,0.15739471683060877
+blob-51019,blobs,4770,4,5,BMS,T(d),56,HDBSCAN,0.8020572700214191
+blob-51019,blobs,4770,4,5,BMS,T(d),56,spectral,0.09599277313381899
+blob-51019,blobs,4770,4,5,BMS,auto 0.0,0,LiftClust v1,0.9281575052759401
+blob-51019,blobs,4770,4,5,BMS,auto 0.0,0,HDBSCAN,0.9478556469462784
+blob-51019,blobs,4770,4,5,BMS,auto 0.0,0,spectral,0.8687462358760988
+blob-51019,blobs,4770,4,5,MBMS,T(d),56,LiftClust v1,0.8526735060319699
+blob-51019,blobs,4770,4,5,MBMS,T(d),56,HDBSCAN,0.8779944892403306
+blob-51019,blobs,4770,4,5,MBMS,T(d),56,spectral,0.87062079440139
+blob-51019,blobs,4770,4,5,MBMS,auto 0.0,5,LiftClust v1,0.9587911265975954
+blob-51019,blobs,4770,4,5,MBMS,auto 0.0,5,HDBSCAN,0.9452200314456218
+blob-51019,blobs,4770,4,5,MBMS,auto 0.0,5,spectral,0.876925177843686
+blob-51020,blobs,5999,64,5,none,-,0,LiftClust v1,0.300851218071362
+blob-51020,blobs,5999,64,5,none,-,0,HDBSCAN,0.11972104962651067
+blob-51020,blobs,5999,64,5,none,-,0,spectral,0.9709241171701584
+blob-51020,blobs,5999,64,5,kNN-smoothing,-,4,LiftClust v1,0.23407166342644997
+blob-51020,blobs,5999,64,5,kNN-smoothing,-,4,HDBSCAN,0.011566008011419734
+blob-51020,blobs,5999,64,5,kNN-smoothing,-,4,spectral,0.0011869429439393133
+blob-51020,blobs,5999,64,5,lift move,T(d),2,LiftClust v1,0.791986744163653
+blob-51020,blobs,5999,64,5,lift move,T(d),2,HDBSCAN,0.0027067772767451464
+blob-51020,blobs,5999,64,5,lift move,T(d),2,spectral,0.9781943580735654
+blob-51020,blobs,5999,64,5,lift move,auto 0.0,42,LiftClust v1,0.600612735428313
+blob-51020,blobs,5999,64,5,lift move,auto 0.0,42,HDBSCAN,0.7575053041755573
+blob-51020,blobs,5999,64,5,lift move,auto 0.0,42,spectral,0.24946013121209826
+blob-51020,blobs,5999,64,5,BMS,T(d),2,LiftClust v1,0.9528675349415671
+blob-51020,blobs,5999,64,5,BMS,T(d),2,HDBSCAN,0.11925205141102668
+blob-51020,blobs,5999,64,5,BMS,T(d),2,spectral,0.9635934298606024
+blob-51020,blobs,5999,64,5,BMS,auto 0.0,22,LiftClust v1,0.41448376256487385
+blob-51020,blobs,5999,64,5,BMS,auto 0.0,22,HDBSCAN,0.4138370599233745
+blob-51020,blobs,5999,64,5,BMS,auto 0.0,22,spectral,0.5243358487791078
+blob-51020,blobs,5999,64,5,MBMS,T(d),2,LiftClust v1,0.4910096131074028
+blob-51020,blobs,5999,64,5,MBMS,T(d),2,HDBSCAN,0.004694777566476691
+blob-51020,blobs,5999,64,5,MBMS,T(d),2,spectral,0.9714018909527146
+blob-51020,blobs,5999,64,5,MBMS,auto 0.0,12,LiftClust v1,0.3499221200326352
+blob-51020,blobs,5999,64,5,MBMS,auto 0.0,12,HDBSCAN,0.0
+blob-51020,blobs,5999,64,5,MBMS,auto 0.0,12,spectral,0.9682680396115798
+blob-51021,blobs,4959,2,4,none,-,0,LiftClust v1,0.9427964787851649
+blob-51021,blobs,4959,2,4,none,-,0,HDBSCAN,0.7334595407238047
+blob-51021,blobs,4959,2,4,none,-,0,spectral,0.805053133730836
+blob-51021,blobs,4959,2,4,kNN-smoothing,-,4,LiftClust v1,0.6806613492918157
+blob-51021,blobs,4959,2,4,kNN-smoothing,-,4,HDBSCAN,0.7401716897053516
+blob-51021,blobs,4959,2,4,kNN-smoothing,-,4,spectral,0.09665010998066616
+blob-51021,blobs,4959,2,4,lift move,T(d),80,LiftClust v1,0.0249222169539692
+blob-51021,blobs,4959,2,4,lift move,T(d),80,HDBSCAN,0.7306664739534411
+blob-51021,blobs,4959,2,4,lift move,T(d),80,spectral,0.14728183096911165
+blob-51021,blobs,4959,2,4,lift move,auto 0.0,0,LiftClust v1,0.9427964787851649
+blob-51021,blobs,4959,2,4,lift move,auto 0.0,0,HDBSCAN,0.7334595407238047
+blob-51021,blobs,4959,2,4,lift move,auto 0.0,0,spectral,0.805053133730836
+blob-51021,blobs,4959,2,4,BMS,T(d),80,LiftClust v1,0.07662894932731978
+blob-51021,blobs,4959,2,4,BMS,T(d),80,HDBSCAN,0.7336393724819594
+blob-51021,blobs,4959,2,4,BMS,T(d),80,spectral,0.08378574889979859
+blob-51021,blobs,4959,2,4,BMS,auto 0.0,0,LiftClust v1,0.9427964787851649
+blob-51021,blobs,4959,2,4,BMS,auto 0.0,0,HDBSCAN,0.7334595407238047
+blob-51021,blobs,4959,2,4,BMS,auto 0.0,0,spectral,0.805053133730836
+blob-51021,blobs,4959,2,4,MBMS,T(d),80,LiftClust v1,0.28258707652156334
+blob-51021,blobs,4959,2,4,MBMS,T(d),80,HDBSCAN,0.7288542359126685
+blob-51021,blobs,4959,2,4,MBMS,T(d),80,spectral,0.1303452915246536
+blob-51021,blobs,4959,2,4,MBMS,auto 0.0,0,LiftClust v1,0.9427964787851649
+blob-51021,blobs,4959,2,4,MBMS,auto 0.0,0,HDBSCAN,0.7334595407238047
+blob-51021,blobs,4959,2,4,MBMS,auto 0.0,0,spectral,0.805053133730836
+blob-51022,blobs,5156,32,7,none,-,0,LiftClust v1,0.9939756019067382
+blob-51022,blobs,5156,32,7,none,-,0,HDBSCAN,0.9990425104059253
+blob-51022,blobs,5156,32,7,none,-,0,spectral,0.9995844659684588
+blob-51022,blobs,5156,32,7,kNN-smoothing,-,4,LiftClust v1,0.9990813861870591
+blob-51022,blobs,5156,32,7,kNN-smoothing,-,4,HDBSCAN,0.7048293201075206
+blob-51022,blobs,5156,32,7,kNN-smoothing,-,4,spectral,0.5546775558495729
+blob-51022,blobs,5156,32,7,lift move,T(d),5,LiftClust v1,0.9982898325797955
+blob-51022,blobs,5156,32,7,lift move,T(d),5,HDBSCAN,0.9982415522501413
+blob-51022,blobs,5156,32,7,lift move,T(d),5,spectral,0.9982898325797955
+blob-51022,blobs,5156,32,7,lift move,auto 0.0,24,LiftClust v1,0.998704657560895
+blob-51022,blobs,5156,32,7,lift move,auto 0.0,24,HDBSCAN,0.9978551006306795
+blob-51022,blobs,5156,32,7,lift move,auto 0.0,24,spectral,0.998704657560895
+blob-51022,blobs,5156,32,7,BMS,T(d),5,LiftClust v1,0.99750419934016
+blob-51022,blobs,5156,32,7,BMS,T(d),5,HDBSCAN,0.99750419934016
+blob-51022,blobs,5156,32,7,BMS,T(d),5,spectral,0.99750419934016
+blob-51022,blobs,5156,32,7,BMS,auto 0.0,7,LiftClust v1,0.8901599255993252
+blob-51022,blobs,5156,32,7,BMS,auto 0.0,7,HDBSCAN,0.9978910628002541
+blob-51022,blobs,5156,32,7,BMS,auto 0.0,7,spectral,0.33475498963574263
+blob-51022,blobs,5156,32,7,MBMS,T(d),5,LiftClust v1,0.9965117696649396
+blob-51022,blobs,5156,32,7,MBMS,T(d),5,HDBSCAN,0.8760156624568176
+blob-51022,blobs,5156,32,7,MBMS,T(d),5,spectral,0.9983675603399984
+blob-51022,blobs,5156,32,7,MBMS,auto 0.0,6,LiftClust v1,0.9965117696649396
+blob-51022,blobs,5156,32,7,MBMS,auto 0.0,6,HDBSCAN,0.8760156624568176
+blob-51022,blobs,5156,32,7,MBMS,auto 0.0,6,spectral,0.9987824007579031
+blob-51023,blobs,1590,16,6,none,-,0,LiftClust v1,0.7930949205727249
+blob-51023,blobs,1590,16,6,none,-,0,HDBSCAN,0.5706565793028912
+blob-51023,blobs,1590,16,6,none,-,0,spectral,0.9567151581065387
+blob-51023,blobs,1590,16,6,kNN-smoothing,-,4,LiftClust v1,0.9564212356715465
+blob-51023,blobs,1590,16,6,kNN-smoothing,-,4,HDBSCAN,0.6718615782904303
+blob-51023,blobs,1590,16,6,kNN-smoothing,-,4,spectral,0.801527393341538
+blob-51023,blobs,1590,16,6,lift move,T(d),12,LiftClust v1,0.9283440639242823
+blob-51023,blobs,1590,16,6,lift move,T(d),12,HDBSCAN,0.9250853913117691
+blob-51023,blobs,1590,16,6,lift move,T(d),12,spectral,0.9510023717183685
+blob-51023,blobs,1590,16,6,lift move,auto 0.0,13,LiftClust v1,0.9298393747760629
+blob-51023,blobs,1590,16,6,lift move,auto 0.0,13,HDBSCAN,0.9250853913117691
+blob-51023,blobs,1590,16,6,lift move,auto 0.0,13,spectral,0.9495150093687797
+blob-51023,blobs,1590,16,6,BMS,T(d),12,LiftClust v1,0.6684291476490759
+blob-51023,blobs,1590,16,6,BMS,T(d),12,HDBSCAN,0.6811516503485587
+blob-51023,blobs,1590,16,6,BMS,T(d),12,spectral,0.2945234802144442
+blob-51023,blobs,1590,16,6,BMS,auto 0.0,5,LiftClust v1,0.6676423293772448
+blob-51023,blobs,1590,16,6,BMS,auto 0.0,5,HDBSCAN,0.6811516503485587
+blob-51023,blobs,1590,16,6,BMS,auto 0.0,5,spectral,0.20233013322113763
+blob-51023,blobs,1590,16,6,MBMS,T(d),12,LiftClust v1,0.8850883137714769
+blob-51023,blobs,1590,16,6,MBMS,T(d),12,HDBSCAN,0.5706565793028912
+blob-51023,blobs,1590,16,6,MBMS,T(d),12,spectral,0.9591061668641093
+blob-51023,blobs,1590,16,6,MBMS,auto 0.0,6,LiftClust v1,0.9143566958790234
+blob-51023,blobs,1590,16,6,MBMS,auto 0.0,6,HDBSCAN,0.5706565793028912
+blob-51023,blobs,1590,16,6,MBMS,auto 0.0,6,spectral,0.9578333582237769
+Test_3_Pollen,real,249,50,11,none,-,0,LiftClust v1,0.20488005232491935
+Test_3_Pollen,real,249,50,11,none,-,0,HDBSCAN,0.8084574535728215
+Test_3_Pollen,real,249,50,11,none,-,0,spectral,0.8373590387111582
+Test_3_Pollen,real,249,50,11,kNN-smoothing,-,4,LiftClust v1,0.3650032929726207
+Test_3_Pollen,real,249,50,11,kNN-smoothing,-,4,HDBSCAN,0.794232808218238
+Test_3_Pollen,real,249,50,11,kNN-smoothing,-,4,spectral,0.7189003953152516
+Test_3_Pollen,real,249,50,11,lift move,T(d),3,LiftClust v1,0.2836784747143109
+Test_3_Pollen,real,249,50,11,lift move,T(d),3,HDBSCAN,0.8242619361666976
+Test_3_Pollen,real,249,50,11,lift move,T(d),3,spectral,0.8260188000648739
+Test_3_Pollen,real,249,50,11,lift move,auto 0.0,1,LiftClust v1,0.20689850381294705
+Test_3_Pollen,real,249,50,11,lift move,auto 0.0,1,HDBSCAN,0.8633939395729079
+Test_3_Pollen,real,249,50,11,lift move,auto 0.0,1,spectral,0.8378544740610571
+Test_3_Pollen,real,249,50,11,BMS,T(d),3,LiftClust v1,0.3597906627203482
+Test_3_Pollen,real,249,50,11,BMS,T(d),3,HDBSCAN,0.8029156877006819
+Test_3_Pollen,real,249,50,11,BMS,T(d),3,spectral,0.6715394841459699
+Test_3_Pollen,real,249,50,11,BMS,auto 0.0,2,LiftClust v1,0.3707952087138629
+Test_3_Pollen,real,249,50,11,BMS,auto 0.0,2,HDBSCAN,0.8081972329315821
+Test_3_Pollen,real,249,50,11,BMS,auto 0.0,2,spectral,0.6689520521340837
+Test_3_Pollen,real,249,50,11,MBMS,T(d),3,LiftClust v1,0.35659007691862327
+Test_3_Pollen,real,249,50,11,MBMS,T(d),3,HDBSCAN,0.8863167098060147
+Test_3_Pollen,real,249,50,11,MBMS,T(d),3,spectral,0.8184201244310936
+Test_3_Pollen,real,249,50,11,MBMS,auto 0.0,4,LiftClust v1,0.35659007691862327
+Test_3_Pollen,real,249,50,11,MBMS,auto 0.0,4,HDBSCAN,0.8667726488809242
+Test_3_Pollen,real,249,50,11,MBMS,auto 0.0,4,spectral,0.816196819377484
+Test_4_Usoskin,real,622,50,4,none,-,0,LiftClust v1,0.5540868792410213
+Test_4_Usoskin,real,622,50,4,none,-,0,HDBSCAN,0.03729114853130084
+Test_4_Usoskin,real,622,50,4,none,-,0,spectral,0.7019695290572207
+Test_4_Usoskin,real,622,50,4,kNN-smoothing,-,4,LiftClust v1,0.639177835115152
+Test_4_Usoskin,real,622,50,4,kNN-smoothing,-,4,HDBSCAN,0.09276398476199157
+Test_4_Usoskin,real,622,50,4,kNN-smoothing,-,4,spectral,0.21775833910940884
+Test_4_Usoskin,real,622,50,4,lift move,T(d),3,LiftClust v1,0.683753529266502
+Test_4_Usoskin,real,622,50,4,lift move,T(d),3,HDBSCAN,0.6174840003039681
+Test_4_Usoskin,real,622,50,4,lift move,T(d),3,spectral,0.5894410209319133
+Test_4_Usoskin,real,622,50,4,lift move,auto 0.0,15,LiftClust v1,0.6046913140430195
+Test_4_Usoskin,real,622,50,4,lift move,auto 0.0,15,HDBSCAN,0.5431609335692495
+Test_4_Usoskin,real,622,50,4,lift move,auto 0.0,15,spectral,0.545316150728691
+Test_4_Usoskin,real,622,50,4,BMS,T(d),3,LiftClust v1,0.3474196778849416
+Test_4_Usoskin,real,622,50,4,BMS,T(d),3,HDBSCAN,0.3154643510029124
+Test_4_Usoskin,real,622,50,4,BMS,T(d),3,spectral,0.6143378251698514
+Test_4_Usoskin,real,622,50,4,BMS,auto 0.0,5,LiftClust v1,0.47300169005809356
+Test_4_Usoskin,real,622,50,4,BMS,auto 0.0,5,HDBSCAN,0.3154643510029124
+Test_4_Usoskin,real,622,50,4,BMS,auto 0.0,5,spectral,0.11276692058577541
+Test_4_Usoskin,real,622,50,4,MBMS,T(d),3,LiftClust v1,0.4445310140350663
+Test_4_Usoskin,real,622,50,4,MBMS,T(d),3,HDBSCAN,0.3500650287002069
+Test_4_Usoskin,real,622,50,4,MBMS,T(d),3,spectral,0.6199654353981325
+Test_4_Usoskin,real,622,50,4,MBMS,auto 0.0,4,LiftClust v1,0.2715657355798664
+Test_4_Usoskin,real,622,50,4,MBMS,auto 0.0,4,HDBSCAN,0.39734032960088106
+Test_4_Usoskin,real,622,50,4,MBMS,auto 0.0,4,spectral,0.6202235854857361
+Adam,real,3660,50,8,none,-,0,LiftClust v1,0.1390334569959817
+Adam,real,3660,50,8,none,-,0,HDBSCAN,0.11996948753696524
+Adam,real,3660,50,8,none,-,0,spectral,0.7315386856755818
+Adam,real,3660,50,8,kNN-smoothing,-,4,LiftClust v1,0.553379034519627
+Adam,real,3660,50,8,kNN-smoothing,-,4,HDBSCAN,0.27978275558240234
+Adam,real,3660,50,8,kNN-smoothing,-,4,spectral,0.15063588914546863
+Adam,real,3660,50,8,lift move,T(d),3,LiftClust v1,0.6986220161369674
+Adam,real,3660,50,8,lift move,T(d),3,HDBSCAN,0.7258304440009796
+Adam,real,3660,50,8,lift move,T(d),3,spectral,0.7336355561914651
+Adam,real,3660,50,8,lift move,auto 0.0,28,LiftClust v1,0.7568474383910092
+Adam,real,3660,50,8,lift move,auto 0.0,28,HDBSCAN,0.4018771456746689
+Adam,real,3660,50,8,lift move,auto 0.0,28,spectral,0.6163140197292257
+Adam,real,3660,50,8,BMS,T(d),3,LiftClust v1,0.47199059302452223
+Adam,real,3660,50,8,BMS,T(d),3,HDBSCAN,0.2898894631782927
+Adam,real,3660,50,8,BMS,T(d),3,spectral,0.657847207459583
+Adam,real,3660,50,8,BMS,auto 0.0,5,LiftClust v1,0.15585343143362723
+Adam,real,3660,50,8,BMS,auto 0.0,5,HDBSCAN,0.27790144949264217
+Adam,real,3660,50,8,BMS,auto 0.0,5,spectral,0.030997234541409815
+Adam,real,3660,50,8,MBMS,T(d),3,LiftClust v1,0.43388016700362697
+Adam,real,3660,50,8,MBMS,T(d),3,HDBSCAN,0.6290584604415014
+Adam,real,3660,50,8,MBMS,T(d),3,spectral,0.7260079857640966
+Adam,real,3660,50,8,MBMS,auto 0.0,9,LiftClust v1,0.5421653229952523
+Adam,real,3660,50,8,MBMS,auto 0.0,9,HDBSCAN,0.5908511192439229
+Adam,real,3660,50,8,MBMS,auto 0.0,9,spectral,0.7234787963015722
+Muraro,real,2122,50,9,none,-,0,LiftClust v1,0.6904982709858091
+Muraro,real,2122,50,9,none,-,0,HDBSCAN,0.35452171069128613
+Muraro,real,2122,50,9,none,-,0,spectral,0.9198429554503381
+Muraro,real,2122,50,9,kNN-smoothing,-,4,LiftClust v1,0.6697526532845157
+Muraro,real,2122,50,9,kNN-smoothing,-,4,HDBSCAN,0.3426319484689823
+Muraro,real,2122,50,9,kNN-smoothing,-,4,spectral,0.19387731468513433
+Muraro,real,2122,50,9,lift move,T(d),3,LiftClust v1,0.6657207758820124
+Muraro,real,2122,50,9,lift move,T(d),3,HDBSCAN,0.8699026017066347
+Muraro,real,2122,50,9,lift move,T(d),3,spectral,0.7372003452965946
+Muraro,real,2122,50,9,lift move,auto 0.0,31,LiftClust v1,0.6588830286839568
+Muraro,real,2122,50,9,lift move,auto 0.0,31,HDBSCAN,0.6865626487480364
+Muraro,real,2122,50,9,lift move,auto 0.0,31,spectral,0.3989223354687779
+Muraro,real,2122,50,9,BMS,T(d),3,LiftClust v1,0.6290637455038238
+Muraro,real,2122,50,9,BMS,T(d),3,HDBSCAN,0.695075474534297
+Muraro,real,2122,50,9,BMS,T(d),3,spectral,0.4862807243532576
+Muraro,real,2122,50,9,BMS,auto 0.0,5,LiftClust v1,0.4718478454523486
+Muraro,real,2122,50,9,BMS,auto 0.0,5,HDBSCAN,0.6279458268237068
+Muraro,real,2122,50,9,BMS,auto 0.0,5,spectral,0.05884264538198692
+Muraro,real,2122,50,9,MBMS,T(d),3,LiftClust v1,0.6790792990016469
+Muraro,real,2122,50,9,MBMS,T(d),3,HDBSCAN,0.3279023622420387
+Muraro,real,2122,50,9,MBMS,T(d),3,spectral,0.7242391153469546
+Muraro,real,2122,50,9,MBMS,auto 0.0,4,LiftClust v1,0.7203796065962214
+Muraro,real,2122,50,9,MBMS,auto 0.0,4,HDBSCAN,0.3279023622420387
+Muraro,real,2122,50,9,MBMS,auto 0.0,4,spectral,0.7234871271173599
+Quake_10x_Bladder,real,2500,50,4,none,-,0,LiftClust v1,0.7400239278550761
+Quake_10x_Bladder,real,2500,50,4,none,-,0,HDBSCAN,0.9872389423363866
+Quake_10x_Bladder,real,2500,50,4,none,-,0,spectral,0.9936839495282417
+Quake_10x_Bladder,real,2500,50,4,kNN-smoothing,-,4,LiftClust v1,0.5528149785998819
+Quake_10x_Bladder,real,2500,50,4,kNN-smoothing,-,4,HDBSCAN,0.892784374633143
+Quake_10x_Bladder,real,2500,50,4,kNN-smoothing,-,4,spectral,0.631455956450103
+Quake_10x_Bladder,real,2500,50,4,lift move,T(d),3,LiftClust v1,0.5664551367062823
+Quake_10x_Bladder,real,2500,50,4,lift move,T(d),3,HDBSCAN,0.894215898754012
+Quake_10x_Bladder,real,2500,50,4,lift move,T(d),3,spectral,0.9912324907139279
+Quake_10x_Bladder,real,2500,50,4,lift move,auto 0.0,26,LiftClust v1,0.3661157315257006
+Quake_10x_Bladder,real,2500,50,4,lift move,auto 0.0,26,HDBSCAN,0.892784374633143
+Quake_10x_Bladder,real,2500,50,4,lift move,auto 0.0,26,spectral,0.8153139354150745
+Quake_10x_Bladder,real,2500,50,4,BMS,T(d),3,LiftClust v1,0.905898253396921
+Quake_10x_Bladder,real,2500,50,4,BMS,T(d),3,HDBSCAN,0.894215898754012
+Quake_10x_Bladder,real,2500,50,4,BMS,T(d),3,spectral,0.7979095808744249
+Quake_10x_Bladder,real,2500,50,4,BMS,auto 0.0,10,LiftClust v1,0.8895787492601079
+Quake_10x_Bladder,real,2500,50,4,BMS,auto 0.0,10,HDBSCAN,0.894215898754012
+Quake_10x_Bladder,real,2500,50,4,BMS,auto 0.0,10,spectral,0.09550786697548228
+Quake_10x_Bladder,real,2500,50,4,MBMS,T(d),3,LiftClust v1,0.6353685644535233
+Quake_10x_Bladder,real,2500,50,4,MBMS,T(d),3,HDBSCAN,0.986754980509511
+Quake_10x_Bladder,real,2500,50,4,MBMS,T(d),3,spectral,0.9945039273040528
+Quake_10x_Bladder,real,2500,50,4,MBMS,auto 0.0,3,LiftClust v1,0.6353685644535233
+Quake_10x_Bladder,real,2500,50,4,MBMS,auto 0.0,3,HDBSCAN,0.986754980509511
+Quake_10x_Bladder,real,2500,50,4,MBMS,auto 0.0,3,spectral,0.9945039273040528
+Quake_10x_Limb_Muscle,real,3909,50,6,none,-,0,LiftClust v1,0.8426981615047703
+Quake_10x_Limb_Muscle,real,3909,50,6,none,-,0,HDBSCAN,0.9424908393055113
+Quake_10x_Limb_Muscle,real,3909,50,6,none,-,0,spectral,0.9891995278721217
+Quake_10x_Limb_Muscle,real,3909,50,6,kNN-smoothing,-,4,LiftClust v1,0.9567958580126119
+Quake_10x_Limb_Muscle,real,3909,50,6,kNN-smoothing,-,4,HDBSCAN,0.709239394599868
+Quake_10x_Limb_Muscle,real,3909,50,6,kNN-smoothing,-,4,spectral,0.06503495895035616
+Quake_10x_Limb_Muscle,real,3909,50,6,lift move,T(d),3,LiftClust v1,0.9219645420215737
+Quake_10x_Limb_Muscle,real,3909,50,6,lift move,T(d),3,HDBSCAN,0.9498636808591857
+Quake_10x_Limb_Muscle,real,3909,50,6,lift move,T(d),3,spectral,0.9889551279718343
+Quake_10x_Limb_Muscle,real,3909,50,6,lift move,auto 0.0,25,LiftClust v1,0.6606210003345367
+Quake_10x_Limb_Muscle,real,3909,50,6,lift move,auto 0.0,25,HDBSCAN,0.8475885753507159
+Quake_10x_Limb_Muscle,real,3909,50,6,lift move,auto 0.0,25,spectral,0.8236008756237626
+Quake_10x_Limb_Muscle,real,3909,50,6,BMS,T(d),3,LiftClust v1,0.7367719552902706
+Quake_10x_Limb_Muscle,real,3909,50,6,BMS,T(d),3,HDBSCAN,0.8355345540633567
+Quake_10x_Limb_Muscle,real,3909,50,6,BMS,T(d),3,spectral,0.16432971909649668
+Quake_10x_Limb_Muscle,real,3909,50,6,BMS,auto 0.0,6,LiftClust v1,0.38583982575514475
+Quake_10x_Limb_Muscle,real,3909,50,6,BMS,auto 0.0,6,HDBSCAN,0.8355345540633567
+Quake_10x_Limb_Muscle,real,3909,50,6,BMS,auto 0.0,6,spectral,0.2666737518809606
+Quake_10x_Limb_Muscle,real,3909,50,6,MBMS,T(d),3,LiftClust v1,0.9782049662563042
+Quake_10x_Limb_Muscle,real,3909,50,6,MBMS,T(d),3,HDBSCAN,0.9523706337796901
+Quake_10x_Limb_Muscle,real,3909,50,6,MBMS,T(d),3,spectral,0.9885057782830313
+Quake_10x_Limb_Muscle,real,3909,50,6,MBMS,auto 0.0,9,LiftClust v1,0.9822424440337953
+Quake_10x_Limb_Muscle,real,3909,50,6,MBMS,auto 0.0,9,HDBSCAN,0.9499412995139245
+Quake_10x_Limb_Muscle,real,3909,50,6,MBMS,auto 0.0,9,spectral,0.9896221203202699
+Quake_10x_Spleen,real,9552,50,5,none,-,0,LiftClust v1,0.2163579919456114
+Quake_10x_Spleen,real,9552,50,5,none,-,0,HDBSCAN,0.009295661997622677
+Quake_10x_Spleen,real,9552,50,5,none,-,0,spectral,0.8950901959287988
+Quake_10x_Spleen,real,9552,50,5,kNN-smoothing,-,4,LiftClust v1,0.47529832471562966
+Quake_10x_Spleen,real,9552,50,5,kNN-smoothing,-,4,HDBSCAN,0.7985418237306211
+Quake_10x_Spleen,real,9552,50,5,kNN-smoothing,-,4,spectral,0.20389690520273931
+Quake_10x_Spleen,real,9552,50,5,lift move,T(d),3,LiftClust v1,0.8027969043569986
+Quake_10x_Spleen,real,9552,50,5,lift move,T(d),3,HDBSCAN,0.7811251214335153
+Quake_10x_Spleen,real,9552,50,5,lift move,T(d),3,spectral,0.464602436233032
+Quake_10x_Spleen,real,9552,50,5,lift move,auto 0.0,37,LiftClust v1,0.35523909496773803
+Quake_10x_Spleen,real,9552,50,5,lift move,auto 0.0,37,HDBSCAN,0.4130971202405456
+Quake_10x_Spleen,real,9552,50,5,lift move,auto 0.0,37,spectral,0.45961973115407795
+Quake_10x_Spleen,real,9552,50,5,BMS,T(d),3,LiftClust v1,0.7630255137374403
+Quake_10x_Spleen,real,9552,50,5,BMS,T(d),3,HDBSCAN,0.8209867452988433
+Quake_10x_Spleen,real,9552,50,5,BMS,T(d),3,spectral,0.8125993360934338
+Quake_10x_Spleen,real,9552,50,5,BMS,auto 0.0,6,LiftClust v1,-0.05940957674825084
+Quake_10x_Spleen,real,9552,50,5,BMS,auto 0.0,6,HDBSCAN,0.8207772429910829
+Quake_10x_Spleen,real,9552,50,5,BMS,auto 0.0,6,spectral,0.24208001722165964
+Quake_10x_Spleen,real,9552,50,5,MBMS,T(d),3,LiftClust v1,0.7947241413845988
+Quake_10x_Spleen,real,9552,50,5,MBMS,T(d),3,HDBSCAN,0.7991603640509185
+Quake_10x_Spleen,real,9552,50,5,MBMS,T(d),3,spectral,0.9185196048368288
+Quake_10x_Spleen,real,9552,50,5,MBMS,auto 0.0,10,LiftClust v1,0.7844350524005977
+Quake_10x_Spleen,real,9552,50,5,MBMS,auto 0.0,10,HDBSCAN,0.8073667468661565
+Quake_10x_Spleen,real,9552,50,5,MBMS,auto 0.0,10,spectral,0.9203012206723792
+Quake_Smart-seq2_Diaphragm,real,870,50,5,none,-,0,LiftClust v1,0.9085466200791469
+Quake_Smart-seq2_Diaphragm,real,870,50,5,none,-,0,HDBSCAN,0.9556496188920988
+Quake_Smart-seq2_Diaphragm,real,870,50,5,none,-,0,spectral,0.9803911444560489
+Quake_Smart-seq2_Diaphragm,real,870,50,5,kNN-smoothing,-,4,LiftClust v1,0.5069433681595984
+Quake_Smart-seq2_Diaphragm,real,870,50,5,kNN-smoothing,-,4,HDBSCAN,0.6486007838099651
+Quake_Smart-seq2_Diaphragm,real,870,50,5,kNN-smoothing,-,4,spectral,0.1566415977395407
+Quake_Smart-seq2_Diaphragm,real,870,50,5,lift move,T(d),3,LiftClust v1,0.6621035886715165
+Quake_Smart-seq2_Diaphragm,real,870,50,5,lift move,T(d),3,HDBSCAN,0.9698697287327476
+Quake_Smart-seq2_Diaphragm,real,870,50,5,lift move,T(d),3,spectral,0.8709968399888974
+Quake_Smart-seq2_Diaphragm,real,870,50,5,lift move,auto 0.0,20,LiftClust v1,0.6698656252350488
+Quake_Smart-seq2_Diaphragm,real,870,50,5,lift move,auto 0.0,20,HDBSCAN,0.9722798052976945
+Quake_Smart-seq2_Diaphragm,real,870,50,5,lift move,auto 0.0,20,spectral,0.8667420633547134
+Quake_Smart-seq2_Diaphragm,real,870,50,5,BMS,T(d),3,LiftClust v1,0.5705332786455014
+Quake_Smart-seq2_Diaphragm,real,870,50,5,BMS,T(d),3,HDBSCAN,0.43761545026879395
+Quake_Smart-seq2_Diaphragm,real,870,50,5,BMS,T(d),3,spectral,0.3218653822579748
+Quake_Smart-seq2_Diaphragm,real,870,50,5,BMS,auto 0.0,4,LiftClust v1,0.2594056365175425
+Quake_Smart-seq2_Diaphragm,real,870,50,5,BMS,auto 0.0,4,HDBSCAN,0.436526481432142
+Quake_Smart-seq2_Diaphragm,real,870,50,5,BMS,auto 0.0,4,spectral,0.25114313048266823
+Quake_Smart-seq2_Diaphragm,real,870,50,5,MBMS,T(d),3,LiftClust v1,0.6499230230350931
+Quake_Smart-seq2_Diaphragm,real,870,50,5,MBMS,T(d),3,HDBSCAN,0.9662152591612682
+Quake_Smart-seq2_Diaphragm,real,870,50,5,MBMS,T(d),3,spectral,0.9815635817323781
+Quake_Smart-seq2_Diaphragm,real,870,50,5,MBMS,auto 0.0,7,LiftClust v1,0.8307345182552126
+Quake_Smart-seq2_Diaphragm,real,870,50,5,MBMS,auto 0.0,7,HDBSCAN,0.9636014309175931
+Quake_Smart-seq2_Diaphragm,real,870,50,5,MBMS,auto 0.0,7,spectral,0.9815635817323781
+Quake_Smart-seq2_Limb_Muscle,real,1090,50,6,none,-,0,LiftClust v1,0.5814146960020817
+Quake_Smart-seq2_Limb_Muscle,real,1090,50,6,none,-,0,HDBSCAN,0.4844542774331047
+Quake_Smart-seq2_Limb_Muscle,real,1090,50,6,none,-,0,spectral,0.9624178176543708
+Quake_Smart-seq2_Limb_Muscle,real,1090,50,6,kNN-smoothing,-,4,LiftClust v1,0.5661156647392277
+Quake_Smart-seq2_Limb_Muscle,real,1090,50,6,kNN-smoothing,-,4,HDBSCAN,0.928902049824894
+Quake_Smart-seq2_Limb_Muscle,real,1090,50,6,kNN-smoothing,-,4,spectral,0.6117826259008143
+Quake_Smart-seq2_Limb_Muscle,real,1090,50,6,lift move,T(d),3,LiftClust v1,0.578774374526291
+Quake_Smart-seq2_Limb_Muscle,real,1090,50,6,lift move,T(d),3,HDBSCAN,0.9501215714356959
+Quake_Smart-seq2_Limb_Muscle,real,1090,50,6,lift move,T(d),3,spectral,0.8313958432593763
+Quake_Smart-seq2_Limb_Muscle,real,1090,50,6,lift move,auto 0.0,19,LiftClust v1,0.4958674853207059
+Quake_Smart-seq2_Limb_Muscle,real,1090,50,6,lift move,auto 0.0,19,HDBSCAN,0.6350444625132872
+Quake_Smart-seq2_Limb_Muscle,real,1090,50,6,lift move,auto 0.0,19,spectral,0.7028462818555975
+Quake_Smart-seq2_Limb_Muscle,real,1090,50,6,BMS,T(d),3,LiftClust v1,0.3341129807300481
+Quake_Smart-seq2_Limb_Muscle,real,1090,50,6,BMS,T(d),3,HDBSCAN,0.6150244381840757
+Quake_Smart-seq2_Limb_Muscle,real,1090,50,6,BMS,T(d),3,spectral,0.53896382908322
+Quake_Smart-seq2_Limb_Muscle,real,1090,50,6,BMS,auto 0.0,8,LiftClust v1,0.5393498513513554
+Quake_Smart-seq2_Limb_Muscle,real,1090,50,6,BMS,auto 0.0,8,HDBSCAN,0.6476083126538595
+Quake_Smart-seq2_Limb_Muscle,real,1090,50,6,BMS,auto 0.0,8,spectral,0.22974733186559104
+Quake_Smart-seq2_Limb_Muscle,real,1090,50,6,MBMS,T(d),3,LiftClust v1,0.7216873175720158
+Quake_Smart-seq2_Limb_Muscle,real,1090,50,6,MBMS,T(d),3,HDBSCAN,0.9468693719710481
+Quake_Smart-seq2_Limb_Muscle,real,1090,50,6,MBMS,T(d),3,spectral,0.6639537443595593
+Quake_Smart-seq2_Limb_Muscle,real,1090,50,6,MBMS,auto 0.0,4,LiftClust v1,0.7291435090298369
+Quake_Smart-seq2_Limb_Muscle,real,1090,50,6,MBMS,auto 0.0,4,HDBSCAN,0.9462892085049406
+Quake_Smart-seq2_Limb_Muscle,real,1090,50,6,MBMS,auto 0.0,4,spectral,0.6621219586541235
+Quake_Smart-seq2_Lung,real,1676,50,11,none,-,0,LiftClust v1,0.4677721268741312
+Quake_Smart-seq2_Lung,real,1676,50,11,none,-,0,HDBSCAN,0.8301460634061607
+Quake_Smart-seq2_Lung,real,1676,50,11,none,-,0,spectral,0.6005495039455259
+Quake_Smart-seq2_Lung,real,1676,50,11,kNN-smoothing,-,4,LiftClust v1,0.5518155415873666
+Quake_Smart-seq2_Lung,real,1676,50,11,kNN-smoothing,-,4,HDBSCAN,0.8002783623822898
+Quake_Smart-seq2_Lung,real,1676,50,11,kNN-smoothing,-,4,spectral,0.23166144808348335
+Quake_Smart-seq2_Lung,real,1676,50,11,lift move,T(d),3,LiftClust v1,0.47707434941482224
+Quake_Smart-seq2_Lung,real,1676,50,11,lift move,T(d),3,HDBSCAN,0.7526024198785023
+Quake_Smart-seq2_Lung,real,1676,50,11,lift move,T(d),3,spectral,0.7222425559504971
+Quake_Smart-seq2_Lung,real,1676,50,11,lift move,auto 0.0,19,LiftClust v1,0.5040502716538702
+Quake_Smart-seq2_Lung,real,1676,50,11,lift move,auto 0.0,19,HDBSCAN,0.4393951469813482
+Quake_Smart-seq2_Lung,real,1676,50,11,lift move,auto 0.0,19,spectral,0.7150983821698979
+Quake_Smart-seq2_Lung,real,1676,50,11,BMS,T(d),3,LiftClust v1,0.5060155671177402
+Quake_Smart-seq2_Lung,real,1676,50,11,BMS,T(d),3,HDBSCAN,0.354219086836938
+Quake_Smart-seq2_Lung,real,1676,50,11,BMS,T(d),3,spectral,0.40290898450302015
+Quake_Smart-seq2_Lung,real,1676,50,11,BMS,auto 0.0,5,LiftClust v1,0.25911229259859353
+Quake_Smart-seq2_Lung,real,1676,50,11,BMS,auto 0.0,5,HDBSCAN,0.38989211535998736
+Quake_Smart-seq2_Lung,real,1676,50,11,BMS,auto 0.0,5,spectral,0.4029669157123409
+Quake_Smart-seq2_Lung,real,1676,50,11,MBMS,T(d),3,LiftClust v1,0.592357343918662
+Quake_Smart-seq2_Lung,real,1676,50,11,MBMS,T(d),3,HDBSCAN,0.8244584967171326
+Quake_Smart-seq2_Lung,real,1676,50,11,MBMS,T(d),3,spectral,0.6219097748731817
+Quake_Smart-seq2_Lung,real,1676,50,11,MBMS,auto 0.0,5,LiftClust v1,0.5338553461020796
+Quake_Smart-seq2_Lung,real,1676,50,11,MBMS,auto 0.0,5,HDBSCAN,0.8227949798523598
+Quake_Smart-seq2_Lung,real,1676,50,11,MBMS,auto 0.0,5,spectral,0.610652704895102
+Quake_Smart-seq2_Trachea,real,1350,50,4,none,-,0,LiftClust v1,0.8360194503140439
+Quake_Smart-seq2_Trachea,real,1350,50,4,none,-,0,HDBSCAN,0.8873833999374025
+Quake_Smart-seq2_Trachea,real,1350,50,4,none,-,0,spectral,0.8711557039058363
+Quake_Smart-seq2_Trachea,real,1350,50,4,kNN-smoothing,-,4,LiftClust v1,0.8633504470368056
+Quake_Smart-seq2_Trachea,real,1350,50,4,kNN-smoothing,-,4,HDBSCAN,0.024817568201372018
+Quake_Smart-seq2_Trachea,real,1350,50,4,kNN-smoothing,-,4,spectral,0.19994088614542757
+Quake_Smart-seq2_Trachea,real,1350,50,4,lift move,T(d),3,LiftClust v1,0.8931256418153304
+Quake_Smart-seq2_Trachea,real,1350,50,4,lift move,T(d),3,HDBSCAN,0.8732091578806195
+Quake_Smart-seq2_Trachea,real,1350,50,4,lift move,T(d),3,spectral,0.8651383928576863
+Quake_Smart-seq2_Trachea,real,1350,50,4,lift move,auto 0.0,14,LiftClust v1,0.3764182122928994
+Quake_Smart-seq2_Trachea,real,1350,50,4,lift move,auto 0.0,14,HDBSCAN,0.10298332447910298
+Quake_Smart-seq2_Trachea,real,1350,50,4,lift move,auto 0.0,14,spectral,0.8607824863164343
+Quake_Smart-seq2_Trachea,real,1350,50,4,BMS,T(d),3,LiftClust v1,0.20004338887424902
+Quake_Smart-seq2_Trachea,real,1350,50,4,BMS,T(d),3,HDBSCAN,0.06723373326937175
+Quake_Smart-seq2_Trachea,real,1350,50,4,BMS,T(d),3,spectral,0.14992513000705804
+Quake_Smart-seq2_Trachea,real,1350,50,4,BMS,auto 0.0,8,LiftClust v1,0.41977181857833495
+Quake_Smart-seq2_Trachea,real,1350,50,4,BMS,auto 0.0,8,HDBSCAN,0.03714968214695584
+Quake_Smart-seq2_Trachea,real,1350,50,4,BMS,auto 0.0,8,spectral,0.15152719410844695
+Quake_Smart-seq2_Trachea,real,1350,50,4,MBMS,T(d),3,LiftClust v1,0.7201151640808602
+Quake_Smart-seq2_Trachea,real,1350,50,4,MBMS,T(d),3,HDBSCAN,0.8666985039613065
+Quake_Smart-seq2_Trachea,real,1350,50,4,MBMS,T(d),3,spectral,0.8392101165031695
+Quake_Smart-seq2_Trachea,real,1350,50,4,MBMS,auto 0.0,8,LiftClust v1,0.6859485360203343
+Quake_Smart-seq2_Trachea,real,1350,50,4,MBMS,auto 0.0,8,HDBSCAN,0.8622985962317667
+Quake_Smart-seq2_Trachea,real,1350,50,4,MBMS,auto 0.0,8,spectral,0.89479151763905
+Romanov,real,2881,50,7,none,-,0,LiftClust v1,0.5065308911589753
+Romanov,real,2881,50,7,none,-,0,HDBSCAN,0.35123059532991213
+Romanov,real,2881,50,7,none,-,0,spectral,0.5819560163116699
+Romanov,real,2881,50,7,kNN-smoothing,-,4,LiftClust v1,0.6420735275988965
+Romanov,real,2881,50,7,kNN-smoothing,-,4,HDBSCAN,0.33075956019997227
+Romanov,real,2881,50,7,kNN-smoothing,-,4,spectral,0.03426728578946782
+Romanov,real,2881,50,7,lift move,T(d),3,LiftClust v1,0.6200104178800864
+Romanov,real,2881,50,7,lift move,T(d),3,HDBSCAN,0.5896045298811025
+Romanov,real,2881,50,7,lift move,T(d),3,spectral,0.5570812289654901
+Romanov,real,2881,50,7,lift move,auto 0.0,17,LiftClust v1,0.49552310409809286
+Romanov,real,2881,50,7,lift move,auto 0.0,17,HDBSCAN,0.5599525887969602
+Romanov,real,2881,50,7,lift move,auto 0.0,17,spectral,0.3016016825855527
+Romanov,real,2881,50,7,BMS,T(d),3,LiftClust v1,0.4504149985485776
+Romanov,real,2881,50,7,BMS,T(d),3,HDBSCAN,0.5733148168999886
+Romanov,real,2881,50,7,BMS,T(d),3,spectral,0.5089709861458376
+Romanov,real,2881,50,7,BMS,auto 0.0,5,LiftClust v1,0.2119150756382071
+Romanov,real,2881,50,7,BMS,auto 0.0,5,HDBSCAN,0.5839187232816655
+Romanov,real,2881,50,7,BMS,auto 0.0,5,spectral,0.042099977799248525
+Romanov,real,2881,50,7,MBMS,T(d),3,LiftClust v1,0.6825939439022322
+Romanov,real,2881,50,7,MBMS,T(d),3,HDBSCAN,0.34422187595055126
+Romanov,real,2881,50,7,MBMS,T(d),3,spectral,0.5689581986285785
+Romanov,real,2881,50,7,MBMS,auto 0.0,7,LiftClust v1,0.6801230757306158
+Romanov,real,2881,50,7,MBMS,auto 0.0,7,HDBSCAN,0.545003236288166
+Romanov,real,2881,50,7,MBMS,auto 0.0,7,spectral,0.5652249538012533
+Young,real,5685,50,11,none,-,0,LiftClust v1,0.29261383769377
+Young,real,5685,50,11,none,-,0,HDBSCAN,0.26764702813118063
+Young,real,5685,50,11,none,-,0,spectral,0.4662089298108203
+Young,real,5685,50,11,kNN-smoothing,-,4,LiftClust v1,0.5034363141175693
+Young,real,5685,50,11,kNN-smoothing,-,4,HDBSCAN,0.2074908199647838
+Young,real,5685,50,11,kNN-smoothing,-,4,spectral,0.2961580464523089
+Young,real,5685,50,11,lift move,T(d),3,LiftClust v1,0.4914053828039184
+Young,real,5685,50,11,lift move,T(d),3,HDBSCAN,0.4953946671790046
+Young,real,5685,50,11,lift move,T(d),3,spectral,0.5954186030690863
+Young,real,5685,50,11,lift move,auto 0.0,22,LiftClust v1,0.3666682883010377
+Young,real,5685,50,11,lift move,auto 0.0,22,HDBSCAN,0.3248210245052161
+Young,real,5685,50,11,lift move,auto 0.0,22,spectral,0.4374927807979385
+Young,real,5685,50,11,BMS,T(d),3,LiftClust v1,0.43814160214383463
+Young,real,5685,50,11,BMS,T(d),3,HDBSCAN,0.3831577078546775
+Young,real,5685,50,11,BMS,T(d),3,spectral,0.3594452586418815
+Young,real,5685,50,11,BMS,auto 0.0,4,LiftClust v1,0.5449292088194441
+Young,real,5685,50,11,BMS,auto 0.0,4,HDBSCAN,0.38016387550290265
+Young,real,5685,50,11,BMS,auto 0.0,4,spectral,0.024837127609554983
+Young,real,5685,50,11,MBMS,T(d),3,LiftClust v1,0.37463705534593617
+Young,real,5685,50,11,MBMS,T(d),3,HDBSCAN,0.3291797439296302
+Young,real,5685,50,11,MBMS,T(d),3,spectral,0.5102179533857366
+Young,real,5685,50,11,MBMS,auto 0.0,13,LiftClust v1,0.434477884512972
+Young,real,5685,50,11,MBMS,auto 0.0,13,HDBSCAN,0.34163303126794614
+Young,real,5685,50,11,MBMS,auto 0.0,13,spectral,0.5163959578362726
+COIL20,real,1440,50,20,none,-,0,LiftClust v1,0.35778396854344174
+COIL20,real,1440,50,20,none,-,0,HDBSCAN,0.7796929273316395
+COIL20,real,1440,50,20,none,-,0,spectral,0.740005231293269
+COIL20,real,1440,50,20,kNN-smoothing,-,4,LiftClust v1,0.562516185571996
+COIL20,real,1440,50,20,kNN-smoothing,-,4,HDBSCAN,0.4266510699858216
+COIL20,real,1440,50,20,kNN-smoothing,-,4,spectral,0.2924924439144831
+COIL20,real,1440,50,20,lift move,T(d),3,LiftClust v1,0.60721946861668
+COIL20,real,1440,50,20,lift move,T(d),3,HDBSCAN,0.6595333919277605
+COIL20,real,1440,50,20,lift move,T(d),3,spectral,0.7596936920343746
+COIL20,real,1440,50,20,lift move,auto 0.0,9,LiftClust v1,0.6288476720612018
+COIL20,real,1440,50,20,lift move,auto 0.0,9,HDBSCAN,0.5371787005686309
+COIL20,real,1440,50,20,lift move,auto 0.0,9,spectral,0.6869862878941114
+COIL20,real,1440,50,20,BMS,T(d),3,LiftClust v1,0.6038197832103915
+COIL20,real,1440,50,20,BMS,T(d),3,HDBSCAN,0.5566116733122123
+COIL20,real,1440,50,20,BMS,T(d),3,spectral,0.3602421219608369
+COIL20,real,1440,50,20,BMS,auto 0.0,2,LiftClust v1,0.6142819207160447
+COIL20,real,1440,50,20,BMS,auto 0.0,2,HDBSCAN,0.5693543629900397
+COIL20,real,1440,50,20,BMS,auto 0.0,2,spectral,0.46314294090405406
+COIL20,real,1440,50,20,MBMS,T(d),3,LiftClust v1,0.5832843242890596
+COIL20,real,1440,50,20,MBMS,T(d),3,HDBSCAN,0.6081821027130953
+COIL20,real,1440,50,20,MBMS,T(d),3,spectral,0.7724984570169647
+COIL20,real,1440,50,20,MBMS,auto 0.0,3,LiftClust v1,0.5832843242890596
+COIL20,real,1440,50,20,MBMS,auto 0.0,3,HDBSCAN,0.6081821027130953
+COIL20,real,1440,50,20,MBMS,auto 0.0,3,spectral,0.7724984570169647

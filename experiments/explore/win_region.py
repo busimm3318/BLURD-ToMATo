@@ -152,7 +152,7 @@ def methods(X, k):
     from liftclust import LiftClust
 
     out = {}
-    est = LiftClust(n_clusters=k).fit(X)
+    est = LiftClust(move=0, n_clusters=k).fit(X)
     out["LiftClust"] = est.labels_
     D, I = est.neighbors_
     out["ToMATo"] = lc.merge(np.log(D.mean(1) + 1e-300), I, k)[0]

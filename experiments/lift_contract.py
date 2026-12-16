@@ -93,7 +93,7 @@ def contract(X, G, M, alpha, use_lift):
 
 def clustered(X, k, G=None):
     G = lc.knn_graph(X, min(48, len(X) - 1)) if G is None else G
-    return LiftClust(n_clusters=k).fit(X, neighbors=G).labels_
+    return LiftClust(move=0, n_clusters=k).fit(X, neighbors=G).labels_
 
 
 def run_set(X, y, configs):

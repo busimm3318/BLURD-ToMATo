@@ -169,14 +169,14 @@ def methods(X, k):
     from liftclust import LiftClust
 
     out = {}
-    est = LiftClust(n_clusters=k).fit(X)
+    est = LiftClust(move=0, n_clusters=k).fit(X)
     out["LiftClust"] = est.labels_
     D, I = est.neighbors_
     out["ToMATo"] = lc.merge(np.log(D.mean(1) + 1e-300), I, k)[0]
     out["HDBSCAN (5)"] = _hdbscan(X, 5)
     out["HDBSCAN (n/2k)"] = _hdbscan(X, max(5, len(X) // (2 * k)))
     out["k-means"] = KMeans(k, n_init=10, random_state=0).fit_predict(X)
-    out["LiftClust (development)"] = LiftClust(n_clusters=k, n_neighbors=32, n_steps=20, blade=0).fit(X).labels_
+    out["LiftClust (development)"] = LiftClust(move=0, n_clusters=k, n_neighbors=32, n_steps=20, blade=0).fit(X).labels_
     return out
 
 

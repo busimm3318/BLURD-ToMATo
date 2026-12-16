@@ -61,7 +61,7 @@ def cluster(X, k, cand, G):
 
     D, I = G
     if CANDIDATES[cand] is None:
-        return LiftClust(n_clusters=k).fit(X, neighbors=G).labels_
+        return LiftClust(move=0, n_clusters=k).fit(X, neighbors=G).labels_
     r, tie = reference_radius(D), D.mean(1)
     z = lift_axes(D, I, r, steps_for(X.shape[1]), CANDIDATES[cand])
     lab, rep = merge(z, I, k, tie=tie)

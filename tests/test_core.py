@@ -8,8 +8,9 @@ from liftclust.datasets import gmm
 
 
 def test_moons_separated():
+    # the final design of version 1 (move = 0) separates two moons; the official design does not (section 15.4)
     X, y = make_moons(3000, noise=0.06, random_state=0)
-    lab = LiftClust(n_clusters=2).fit_predict(X)
+    lab = LiftClust(n_clusters=2, move=0).fit_predict(X)
     assert adjusted_rand_score(y, lab) > 0.99
 
 
@@ -24,7 +25,7 @@ def test_exactly_k_clusters():
 def test_estimator_matches_function():
     X, _, _ = gmm(3000, 3, 5, sep=5.0, seed=2)
     labels, reps, z = lift_cluster(X, 5)
-    est = LiftClust(n_clusters=5, n_neighbors=32, n_steps=20, blade=0, graph="exact").fit(X)   # development version
+    est = LiftClust(n_clusters=5, n_neighbors=32, n_steps=20, blade=0, graph="exact", move=0).fit(X)   # development
     assert np.array_equal(est.labels_, labels)
     assert np.array_equal(est.representatives_, reps)
     assert np.allclose(est.heights_, z)
@@ -45,7 +46,7 @@ def test_no_k_never_mixes_separated_groups():
 def test_shaving_marks_noise():
     rng = np.random.default_rng(0)
     X = np.vstack([rng.normal(0, 0.5, (2000, 2)), rng.uniform(-8, 8, (300, 2))])
-    lab = LiftClust(n_clusters=1, shave=0.2).fit_predict(X)
+    lab = LiftClust(n_clusters=1, shave=0.2, move=0).fit_predict(X)
     assert (lab == -1).sum() > 100
     assert (lab[:2000] == 0).mean() > 0.95
 
@@ -106,13 +107,13 @@ def test_steps_for_dimension():
 
 
 def test_final_design_matches_the_scored_pipeline():
-    # the estimator's defaults reproduce what experiments/lift_design.py scored (m 48, T(d), blade 0.5, exact graph)
+    # move = 0 reproduces what experiments/lift_design.py scored (m 48, T(d), blade 0.5, exact graph)
     from experiments.lift_blade_grid import bladed
     from experiments.lift_downhill import lift_path
     from liftclust import steps_for
 
     X, y, _ = gmm(3000, 8, 6, sep=2.0, seed=4)
-    est = LiftClust(n_clusters=6, graph="exact").fit(X)
+    est = LiftClust(n_clusters=6, graph="exact", move=0).fit(X)
     assert (est.n_neighbors_, est.n_steps_) == (48, steps_for(8))
     D, I = knn_graph(X, 48)
     r = reference_radius(D)
@@ -129,3 +130,18 @@ def test_auto_graph_and_small_n():
     X, _ = make_blobs(40, centers=2, random_state=0)
     est = LiftClust(n_clusters=2).fit(X)                      # n - 1 < 48 neighbours: runs, with m = n - 1
     assert est.n_neighbors_ == 39 and 1 <= len(est.representatives_) <= 2   # fewer basins than k is documented
+
+
+def test_official_design_matches_the_scored_pipeline():
+    # the estimator's defaults (move, then project; section 15.7) reproduce what experiments/lift_project.py scored
+    # as "move + project (axis per step, alpha 0.5)"
+    from experiments.lift_project import cluster
+
+    for d, k, seed in ((8, 6, 4), (32, 5, 2)):
+        X, _, _ = gmm(3000, d, k, sep=2.0, seed=seed)
+        X = np.ascontiguousarray(X, dtype=np.float64)
+        est = LiftClust(n_clusters=k, graph="exact").fit(X)
+        ref = cluster(X, k, "move + project (axis per step, alpha 0.5)", knn_graph(X, 48))
+        assert np.array_equal(est.labels_, ref)
+        assert est.moved_.shape == X.shape and not np.allclose(est.moved_, X)
+    assert LiftClust(n_clusters=2, move=0).fit(X).moved_ is not None

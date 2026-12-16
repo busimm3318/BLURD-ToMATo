@@ -111,7 +111,7 @@ def run(names=SETS, out=OUT["runs"]):
     from experiments.common import NLIST, NPROBES, evaluate, load, prefix
     from liftclust import LiftClust
 
-    LiftClust(n_clusters=3).fit(np.random.default_rng(0).normal(size=(3000, 8)))
+    LiftClust(move=0, n_clusters=3).fit(np.random.default_rng(0).normal(size=(3000, 8)))
     old = pd.read_csv(out) if os.path.exists(out) else None
     done = set(zip(old.dataset, old.seed, old.method)) if old is not None else set()
     rows = old.to_dict("records") if old is not None else []
@@ -134,7 +134,7 @@ def run(names=SETS, out=OUT["runs"]):
                     C, info = km.centroids, {}
                 else:
                     X64 = np.ascontiguousarray(xt, dtype=np.float64)
-                    est = LiftClust(n_clusters=NLIST).fit(X64)
+                    est = LiftClust(move=0, n_clusters=NLIST).fit(X64)
                     C = est.cluster_centers(X64).astype(np.float32)
                     info = dict(graph=est.graph_, m=est.n_neighbors_, T=est.n_steps_)
                 secs = time.perf_counter() - t0

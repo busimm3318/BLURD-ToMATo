@@ -48,7 +48,7 @@ def run(out=OUT):
         X = np.ascontiguousarray(X, dtype=np.float64)
         k, d = len(np.unique(y)), X.shape[1]
         for v, kw in VARIANTS.items():
-            est = LiftClust(n_clusters=k, **kw(d)).fit(X)
+            est = LiftClust(move=0, n_clusters=k, **kw(d)).fit(X)
             rows.append(dict(data=name, family=bench.FAMILY[name], n=len(X), d=d, k=k, variant=v,
                              m=est.n_neighbors_, T=est.n_steps_, ari=lc.scores(y, est.labels_)[0]))
         print(name, {r["variant"]: round(r["ari"], 3) for r in rows if r["data"] == name}, flush=True)

@@ -31,7 +31,7 @@ def main():
             for m, g in ref.groupby("method")]
     for M, a in ((1, 0.5), (3, 0.5), (3, 1.0)):
         Xm = np.ascontiguousarray(contract(X, G, M, a, use_lift=True))
-        lab = LiftClust(n_clusters=1024).fit(Xm, neighbors=lc.knn_graph(Xm, 48, method="nndescent")).labels_
+        lab = LiftClust(move=0, n_clusters=1024).fit(Xm, neighbors=lc.knn_graph(Xm, 48, method="nndescent")).labels_
         kk = lab.max() + 1
         C = np.zeros((kk, X.shape[1]))
         np.add.at(C, lab, X)

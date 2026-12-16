@@ -56,7 +56,7 @@ def main():
     X50, y = lc.dataset("mnist50")
     imgs, y_raw = raw_mnist()
     assert np.array_equal(y, y_raw)
-    est = LiftClust(n_clusters=10).fit(np.ascontiguousarray(X50, dtype=np.float64))
+    est = LiftClust(move=0, n_clusters=10).fit(np.ascontiguousarray(X50, dtype=np.float64))
     lab, reps = est.labels_, est.representatives_
     ari = lc.scores(y, lab)[0]
     order = np.argsort(-np.bincount(lab))
@@ -105,7 +105,7 @@ def main():
 
     # ---------------------------------------------------------------- figure 28: IVF cells on MNIST-784, seed 0
     xt = np.load(prefix("mnist", 0) + "-xt.npy")
-    est = LiftClust(n_clusters=1024).fit(np.ascontiguousarray(xt, dtype=np.float64))
+    est = LiftClust(move=0, n_clusters=1024).fit(np.ascontiguousarray(xt, dtype=np.float64))
     cells = est.labels_
     sizes = np.bincount(cells)
     order = np.argsort(-sizes)

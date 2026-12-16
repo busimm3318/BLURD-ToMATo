@@ -51,7 +51,7 @@ def main():
         X, y = lc.dataset(name) if src == "dev" else neck.load_real(name)
         X = np.ascontiguousarray(X, dtype=np.float64)
         k = len(np.unique(y))
-        res = {"LiftClust": lc.scores(y, LiftClust(n_clusters=k).fit_predict(X))[0],
+        res = {"LiftClust": lc.scores(y, LiftClust(move=0, n_clusters=k).fit_predict(X))[0],
                "spectral": lc.scores(y, SpectralClustering(k, affinity="nearest_neighbors", n_neighbors=10,
                                                            assign_labels="cluster_qr", random_state=0)
                                      .fit_predict(X))[0]}

@@ -146,7 +146,7 @@ def methods(X, k):
         lab = f()
         out.append((name, np.asarray(lab), time.perf_counter() - t0))
 
-    est = LiftClust(n_clusters=k)
+    est = LiftClust(move=0, n_clusters=k)
     timed("LiftClust", lambda: est.fit_predict(X))
 
     def tomato():                                 # same graph and merge; height = log mean neighbour distance
@@ -171,7 +171,7 @@ def cluster(out=OUT["cluster"], names=ALL):
     rows = old.to_dict("records") if old is not None else []
     X = np.random.default_rng(0).normal(size=(2000, 3))          # compile the kernels before any timing
     from liftclust import LiftClust
-    LiftClust(n_clusters=3).fit(X)
+    LiftClust(move=0, n_clusters=3).fit(X)
     for name in names:
         if name in done:
             continue
@@ -221,7 +221,7 @@ def ivf(out=OUT["ivf"], datasets=("nytimes", "sift", "glove")):
     from experiments.common import NLIST, NPROBES, evaluate, load, prefix
     from liftclust import LiftClust
 
-    LiftClust(n_clusters=3).fit(np.random.default_rng(0).normal(size=(3000, 8)))
+    LiftClust(move=0, n_clusters=3).fit(np.random.default_rng(0).normal(size=(3000, 8)))
     old = pd.read_csv(out) if os.path.exists(out) else None
     done = set(zip(old.dataset, old.seed, old.method)) if old is not None else set()
     rows = old.to_dict("records") if old is not None else []
@@ -242,7 +242,7 @@ def ivf(out=OUT["ivf"], datasets=("nytimes", "sift", "glove")):
                     C, info = km.centroids, {}
                 else:
                     X64 = np.ascontiguousarray(xt, dtype=np.float64)
-                    est = LiftClust(n_clusters=NLIST).fit(X64)
+                    est = LiftClust(move=0, n_clusters=NLIST).fit(X64)
                     C = est.cluster_centers(X64).astype(np.float32)
                     info = dict(graph=est.graph_, m=est.n_neighbors_, T=est.n_steps_)
                 secs = time.perf_counter() - t0

@@ -77,7 +77,7 @@ def fits(X, k, graph=None):
     G = lc.knn_graph(X, 48) if graph is None else graph
     out = {}
     for name, (eta, tmul) in CANDIDATES.items():
-        est = LiftClust(n_clusters=k, eta=eta, n_steps=_steps(tmul, d)).fit(X, neighbors=G)
+        est = LiftClust(move=0, n_clusters=k, eta=eta, n_steps=_steps(tmul, d)).fit(X, neighbors=G)
         out[name] = est.labels_
     return out
 
@@ -151,7 +151,7 @@ def stage2(out=None):
         G = lc.knn_graph(X, min(48, len(X) - 1))
         for name in (FINAL, cand):
             eta, tmul = CANDIDATES[name]
-            est = LiftClust(n_clusters=k, eta=eta, n_steps=_steps(tmul, X.shape[1])).fit(X, neighbors=G)
+            est = LiftClust(move=0, n_clusters=k, eta=eta, n_steps=_steps(tmul, X.shape[1])).fit(X, neighbors=G)
             rows.append(dict(data=p, n=len(X), d=X.shape[1], k=k, candidate=name, ari=lc.scores(y, est.labels_)[0]))
         print(p, {r["candidate"]: round(r["ari"], 3) for r in rows if r["data"] == p}, flush=True)
         pd.DataFrame(rows).to_csv(out, index=False)

@@ -29,6 +29,15 @@ Final design (docs/results.md, section 15; the defaults of the LiftClust estimat
     h = z - lambda u, and the basins of h are merged again. Graph: KD-tree up to 3 dimensions, FAISS exact up to
     200,000 elements, NN-descent above.
     These were chosen on development data only, by a rule fixed before the run (experiments/lift_design.py).
+Official design since version 2.0 (docs/results.md, section 15.7; the defaults of the LiftClust estimator)
+    move, then project: before the steps above, T(d) rounds on the 48-NN graph of the original points, each with
+    one new height axis per round (section 15.3): the height step s_i = eta r (1 - 2 f_i), with f_i the share of
+    neighbours nearer than r in (x, all heights so far), adds (s_i - s_j)^2 to the squared lifted distance of every
+    pair; then every element moves half way (move = 0.5) towards the mean x of itself and its neighbours that are
+    nearer than r in the updated lifted space. The height axes are then dropped (the projection onto the original
+    coordinates) and the final design above runs on the moved points. move = 0 is the final design of version 1.
+    Chosen by the author (section 15.4: much better in high dimensions, e.g. 96-D synthetic 0.16 -> 0.67, but it
+    collapses two-dimensional shapes such as two moons 1.00 -> 0.00, and it did not pass the pre-registered rule).
 The development defaults (m = 32, eta = 0.05, T = 20, no blade; M and DEFAULTS below) are what the experiments of
 sections 2-14 used; ``lift_cluster`` keeps them so that those experiments reproduce.
 """
@@ -40,6 +49,7 @@ from numba import njit, prange
 M = 32                                   # development defaults (sections 2-14)
 DEFAULTS = dict(eta=0.05, T=20)
 FINAL = dict(m=48, eta=0.05, blade=0.5)  # the final design (section 15); T from steps_for(d)
+OFFICIAL = dict(m=48, eta=0.05, blade=0.5, move=0.5)   # the official design since 2.0 (section 15.7)
 
 
 def steps_for(d):
@@ -310,6 +320,7 @@ def blade(X, z, labels, reps, r, chunk=50_000):
     F = X[reps]
     s = np.array([np.median(np.sqrt(_sq(X[labels == i], F[i:i + 1])[:, 0])) / np.sqrt(2) for i in range(len(reps))])
     s = np.maximum(s, r)
+    s = np.where(s > 0, s, np.sqrt(np.finfo(np.float64).tiny))   # a basin collapsed onto one point (move, project)
     A = np.exp(-_sq(F, F) / (2 * s[None, :] ** 2))
     try:
         a = np.linalg.solve(A, z[reps])
@@ -319,6 +330,58 @@ def blade(X, z, labels, reps, r, chunk=50_000):
     for c0 in range(0, len(X), chunk):
         u[c0:c0 + chunk] = (a[None, :] * np.exp(-_sq(X[c0:c0 + chunk], F) / (2 * s[None, :] ** 2))).sum(1)
     return u
+
+
+# --------------------------------------------------------------------------------------------- move, then project
+
+@njit(cache=True, parallel=True)
+def _move_round(x, I, E, r2, eta_r, alpha, out):
+    n, m = I.shape
+    d = x.shape[1]
+    D2 = np.empty((n, m))
+    step = np.empty(n)
+    for i in prange(n):
+        c = 0
+        for j in range(m):
+            q = I[i, j]
+            s = 0.0
+            for a in range(d):
+                t = x[i, a] - x[q, a]
+                s += t * t
+            D2[i, j] = s
+            if s + E[i, j] < r2:
+                c += 1
+        step[i] = eta_r * (1.0 - 2.0 * (c / m))
+    for i in prange(n):
+        cnt = 1.0
+        for a in range(d):
+            out[i, a] = 0.0
+        for j in range(m):
+            q = I[i, j]
+            ds = step[i] - step[q]
+            E[i, j] += ds * ds
+            if D2[i, j] + E[i, j] < r2:
+                cnt += 1.0
+                for a in range(d):
+                    out[i, a] += x[q, a]
+        for a in range(d):
+            mean = (x[i, a] + out[i, a]) / cnt
+            out[i, a] = x[i, a] + alpha * (mean - x[i, a])
+
+
+def move_project(X, I, r, T, eta=0.05, alpha=0.5):
+    """Positions after T rounds of "move, then project" (one new height axis per round; see the module docstring).
+
+    I: neighbour lists of the original points; r: their reference radius. The lifted coordinates are dropped, so
+    the result has the shape of X."""
+    x = np.ascontiguousarray(X, dtype=np.float64).copy()
+    I = np.ascontiguousarray(I)
+    E = np.zeros(I.shape)
+    out = np.empty_like(x)
+    for _ in range(T):
+        _move_round(x, I, E, r * r, eta * r, alpha, out)
+        x, out = out, x
+    return x
 
 
 # --------------------------------------------------------------------------------------------- entry points
@@ -335,7 +398,8 @@ def lift_cluster(X, k=None, m=M, eta=None, T=None, graph=None, beta=0.0):
 
 
 class LiftClust:
-    """Lift clustering with a scikit-learn style interface. The defaults are the final design (section 15).
+    """Lift clustering with a scikit-learn style interface. The defaults are the official design (section 15.7):
+    move, then project (move = 0.5), followed by the final design of section 15; move = 0 is that final design alone.
 
     Parameters
     ----------
@@ -356,6 +420,9 @@ class LiftClust:
         How the neighbour graph is built; "auto" = KD-tree up to 3 dimensions, exact up to 200,000, NN-descent above.
     shave : float
         alpha of the density-ratio shaving; 0 (default) labels every element.
+    move : float
+        Share of the way to the mean of the near neighbours that every element moves in each "move, then project"
+        round (0.5); 0 turns the stage off (the final design of version 1).
 
     Attributes
     ----------
@@ -364,12 +431,13 @@ class LiftClust:
     heights_ : (n,) lifted heights z
     surface_ : (n,) heights the clusters were read from (z - lambda u with the blade, else z)
     radius_ : the reference radius r
-    neighbors_ : (D, I), the neighbour graph
+    neighbors_ : (D, I), the neighbour graph the clusters were read from (of the moved points when move > 0)
+    moved_ : (n, d) positions after "move, then project" (X itself when move = 0)
     n_neighbors_, n_steps_, graph_ : the values used
     """
 
     def __init__(self, n_clusters=None, n_neighbors=FINAL["m"], eta=FINAL["eta"], n_steps="auto",
-                 blade=FINAL["blade"], beta=0.0, graph="auto", shave=0.0):
+                 blade=FINAL["blade"], beta=0.0, graph="auto", shave=0.0, move=OFFICIAL["move"]):
         self.n_clusters = n_clusters
         self.n_neighbors = n_neighbors
         self.eta = eta
@@ -378,8 +446,10 @@ class LiftClust:
         self.beta = beta
         self.graph = graph
         self.shave = shave
+        self.move = move
 
     def fit(self, X, y=None, neighbors=None):
+        """neighbors: optional (D, I) graph of X (of the original points when move > 0)."""
         X = np.asarray(X)
         n, d = X.shape
         self.n_neighbors_ = min(self.n_neighbors, n - 1)
@@ -387,6 +457,11 @@ class LiftClust:
         self.graph_ = auto_graph(n, d) if self.graph == "auto" else self.graph
         if neighbors is None:
             neighbors = knn_graph(X, self.n_neighbors_, method=self.graph_)
+        if self.move > 0:
+            D0, I0 = neighbors
+            X = move_project(X, I0, reference_radius(D0), self.n_steps_, self.eta, self.move)
+            neighbors = knn_graph(X, self.n_neighbors_, method=self.graph_)
+        self.moved_ = X
         D, I = neighbors
         tie = D.mean(1)
         self.radius_ = reference_radius(D)

@@ -93,7 +93,7 @@ def move_project(X, D, I, r, T, per_step, alpha=ETA):
 
 def cluster(X, k, cand, G):
     if cand == FINAL:
-        return LiftClust(n_clusters=k).fit(X, neighbors=G).labels_
+        return LiftClust(move=0, n_clusters=k).fit(X, neighbors=G).labels_
     D, I = G
     r, T = reference_radius(D), steps_for(X.shape[1])
     if cand == "PCA projection":
@@ -101,7 +101,7 @@ def cluster(X, k, cand, G):
     else:
         Xp = move_project(X, D, I, r, T, per_step="axis per step" in cand, alpha=float(cand.split("alpha ")[1][:-1]))
     Xp = np.ascontiguousarray(Xp, dtype=np.float64)
-    return LiftClust(n_clusters=k).fit(Xp, neighbors=lc.knn_graph(Xp, min(48, len(Xp) - 1))).labels_
+    return LiftClust(move=0, n_clusters=k).fit(Xp, neighbors=lc.knn_graph(Xp, min(48, len(Xp) - 1))).labels_
 
 
 def stage1(out=None):

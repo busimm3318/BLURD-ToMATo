@@ -21,7 +21,16 @@ Expected: stage 1 stops it. A smaller eta moves the heights less, towards the fi
 and eta between 0.05 and 0.25 changed the development mean ARI by less than 0.05; the weaknesses of section 16.3
 (small clusters, thin rings) come from the merge, not the step.
 
-    python -m experiments.lift_eta stage1 | stage2 | report
+Extension, larger steps (the author's request after stage 1 stopped the smaller ones; pre-registered before its run):
+    candidates eta 0.1, 0.2, 0.4 (T(d) unchanged) and, for reference only, eta 0.1 with T(d) / 2 (rounded, at least
+    1). The same two stages and criteria (stage 1 on the development data: score >= the final's + 0.01 and no loss
+    above 0.10 on a set of S2; stage 2 on the same 40 unused sets), files lift_eta_up_*.csv.
+    Expected: stage 1 stops them too. T(d) was fitted with eta = 0.05, so a larger eta overshoots the fitted total
+    lift (eta x T) everywhere except where T(d) is clipped at 80 (2-D, where the fit asked for about 120 steps);
+    the smaller steps gained on two 2-D sets, so even there the sign is uncertain.
+
+    python -m experiments.lift_eta stage1 | stage2 | report       (smaller steps)
+    python -m experiments.lift_eta stage1 up | stage2 up | report up   (larger steps)
 """
 from __future__ import annotations
 
@@ -38,8 +47,20 @@ from liftclust import LiftClust, steps_for
 
 RESULTS = os.path.join(os.path.dirname(__file__), "results")
 OUT = {t: os.path.join(RESULTS, f"lift_eta_{t}.csv") for t in ("stage1", "stage2")}
-CANDIDATES = {"eta 0.05 (final)": (0.05, 1), "eta 0.025": (0.025, 1), "eta 0.0125": (0.0125, 1),
-              "eta 0.025, 2 T": (0.025, 2)}
+
+
+def use(direction):
+    """Switch the candidate set and the output files ("down": smaller steps, "up": larger)."""
+    global CANDIDATES
+    CANDIDATES = SETS[direction]
+    tag = "" if direction == "down" else "up_"
+    OUT.update({t: os.path.join(RESULTS, f"lift_eta_{tag}{t}.csv") for t in ("stage1", "stage2")})
+SETS = {"down": {"eta 0.05 (final)": (0.05, 1), "eta 0.025": (0.025, 1), "eta 0.0125": (0.0125, 1),
+                 "eta 0.025, 2 T": (0.025, 2)},
+        "up": {"eta 0.05 (final)": (0.05, 1), "eta 0.1": (0.1, 1), "eta 0.2": (0.2, 1), "eta 0.4": (0.4, 1),
+               "eta 0.1, T / 2": (0.1, 0.5)}}
+REFERENCE = {"eta 0.025, 2 T", "eta 0.1, T / 2"}             # reported, never taken on
+CANDIDATES = SETS["down"]
 FINAL = "eta 0.05 (final)"
 DATA = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "bench", "cdv1")
 URL = "https://raw.githubusercontent.com/gagolews/clustering-data-v1/master/{}.{}.gz"
@@ -47,12 +68,16 @@ STAGE2 = tuple(f"uci/{n}" for n in ("ecoli", "glass", "ionosphere", "sonar", "st
     tuple(f"{b}/{b}_{d}_{s}" for b in ("g2mg", "h2mg") for d in (2, 8, 32, 128) for s in (10, 30, 50, 70))
 
 
+def _steps(tmul, d):
+    return int(min(max(round(tmul * steps_for(d)), 1), 160))
+
+
 def fits(X, k, graph=None):
     d = X.shape[1]
     G = lc.knn_graph(X, 48) if graph is None else graph
     out = {}
     for name, (eta, tmul) in CANDIDATES.items():
-        est = LiftClust(n_clusters=k, eta=eta, n_steps=min(tmul * steps_for(d), 160)).fit(X, neighbors=G)
+        est = LiftClust(n_clusters=k, eta=eta, n_steps=_steps(tmul, d)).fit(X, neighbors=G)
         out[name] = est.labels_
     return out
 
@@ -88,7 +113,7 @@ def decide1():
         res.append(dict(candidate=c, S1=s1, S2=s2, score=(s1 + s2) / 2, worst_loss=loss))
     t = pd.DataFrame(res).set_index("candidate")
     base = t.loc[FINAL, "score"]
-    go = t[(t.index != FINAL) & (t.index != "eta 0.025, 2 T") & (t.score >= base + 0.01) & (t.worst_loss <= 0.10)]
+    go = t[(t.index != FINAL) & ~t.index.isin(REFERENCE) & (t.score >= base + 0.01) & (t.worst_loss <= 0.10)]
     return t, (go.score.idxmax() if len(go) else None), A
 
 
@@ -124,7 +149,7 @@ def stage2(out=OUT["stage2"]):
         G = lc.knn_graph(X, min(48, len(X) - 1))
         for name in (FINAL, cand):
             eta, tmul = CANDIDATES[name]
-            est = LiftClust(n_clusters=k, eta=eta, n_steps=min(tmul * steps_for(X.shape[1]), 160)).fit(X, neighbors=G)
+            est = LiftClust(n_clusters=k, eta=eta, n_steps=_steps(tmul, X.shape[1])).fit(X, neighbors=G)
             rows.append(dict(data=p, n=len(X), d=X.shape[1], k=k, candidate=name, ari=lc.scores(y, est.labels_)[0]))
         print(p, {r["candidate"]: round(r["ari"], 3) for r in rows if r["data"] == p}, flush=True)
         pd.DataFrame(rows).to_csv(out, index=False)
@@ -149,4 +174,6 @@ def report():
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 2:
+        use(sys.argv[2])
     {"stage1": stage1, "stage2": stage2, "report": report}[sys.argv[1] if len(sys.argv) > 1 else "report"]()

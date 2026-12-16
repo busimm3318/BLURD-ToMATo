@@ -1,0 +1,193 @@
+part,data,d,candidate,ari
+S1,d3-easy-100,3,final,0.987989844237682
+S1,d3-easy-100,3,"axis per step, eta 0.05",0.9885134341680745
+S1,d3-easy-100,3,"axis per step, eta 0.1",0.9881001692244287
+S1,d3-easy-101,3,final,0.9886093131173278
+S1,d3-easy-101,3,"axis per step, eta 0.05",0.9889483774481438
+S1,d3-easy-101,3,"axis per step, eta 0.1",0.9893828261986032
+S1,d3-easy-102,3,final,0.9887736482096658
+S1,d3-easy-102,3,"axis per step, eta 0.05",0.9889867676507523
+S1,d3-easy-102,3,"axis per step, eta 0.1",0.989202481663048
+S1,d3-medium-100,3,final,0.8674238973948559
+S1,d3-medium-100,3,"axis per step, eta 0.05",0.6928164930224161
+S1,d3-medium-100,3,"axis per step, eta 0.1",0.7991849077746677
+S1,d3-medium-101,3,final,0.8872388089207792
+S1,d3-medium-101,3,"axis per step, eta 0.05",0.8271742765444619
+S1,d3-medium-101,3,"axis per step, eta 0.1",0.8294255226540898
+S1,d3-medium-102,3,final,0.8082241298954399
+S1,d3-medium-102,3,"axis per step, eta 0.05",0.8159395986204007
+S1,d3-medium-102,3,"axis per step, eta 0.1",0.8887474775023225
+S1,d3-hard-100,3,final,0.6811007704712628
+S1,d3-hard-100,3,"axis per step, eta 0.05",0.5794501560482515
+S1,d3-hard-100,3,"axis per step, eta 0.1",0.6304198778685725
+S1,d3-hard-101,3,final,0.6185341543237136
+S1,d3-hard-101,3,"axis per step, eta 0.05",0.5775364521887936
+S1,d3-hard-101,3,"axis per step, eta 0.1",0.5824904124095401
+S1,d3-hard-102,3,final,0.6407926640025516
+S1,d3-hard-102,3,"axis per step, eta 0.05",0.7042245589239114
+S1,d3-hard-102,3,"axis per step, eta 0.1",0.6974363959149272
+S1,d6-easy-100,6,final,0.9892204752123851
+S1,d6-easy-100,6,"axis per step, eta 0.05",0.9884438179468186
+S1,d6-easy-100,6,"axis per step, eta 0.1",0.9892113394915876
+S1,d6-easy-101,6,final,0.9894599072226199
+S1,d6-easy-101,6,"axis per step, eta 0.05",0.879536933936339
+S1,d6-easy-101,6,"axis per step, eta 0.1",0.9888120519859823
+S1,d6-easy-102,6,final,0.9895822787674289
+S1,d6-easy-102,6,"axis per step, eta 0.05",0.8758927906217888
+S1,d6-easy-102,6,"axis per step, eta 0.1",0.9897936601413081
+S1,d6-medium-100,6,final,0.8873473044574641
+S1,d6-medium-100,6,"axis per step, eta 0.05",0.7034357527430251
+S1,d6-medium-100,6,"axis per step, eta 0.1",0.7934376657945815
+S1,d6-medium-101,6,final,0.8103771536767149
+S1,d6-medium-101,6,"axis per step, eta 0.05",0.6309615151908858
+S1,d6-medium-101,6,"axis per step, eta 0.1",0.7010078229119018
+S1,d6-medium-102,6,final,0.8664386087923446
+S1,d6-medium-102,6,"axis per step, eta 0.05",0.8626206150940887
+S1,d6-medium-102,6,"axis per step, eta 0.1",0.785765774974738
+S1,d6-hard-100,6,final,0.6065035462653654
+S1,d6-hard-100,6,"axis per step, eta 0.05",0.5778358535048762
+S1,d6-hard-100,6,"axis per step, eta 0.1",0.5138151436688498
+S1,d6-hard-101,6,final,0.4536634849482693
+S1,d6-hard-101,6,"axis per step, eta 0.05",0.5534425934470991
+S1,d6-hard-101,6,"axis per step, eta 0.1",0.5296234279403896
+S1,d6-hard-102,6,final,0.6822887513680365
+S1,d6-hard-102,6,"axis per step, eta 0.05",0.6142978417343898
+S1,d6-hard-102,6,"axis per step, eta 0.1",0.5920462748867801
+S1,d12-easy-100,12,final,0.9833955317784193
+S1,d12-easy-100,12,"axis per step, eta 0.05",0.9827094229171496
+S1,d12-easy-100,12,"axis per step, eta 0.1",0.9823294879948887
+S1,d12-easy-101,12,final,0.9804157298292735
+S1,d12-easy-101,12,"axis per step, eta 0.05",0.8493167398275727
+S1,d12-easy-101,12,"axis per step, eta 0.1",0.8796980710797946
+S1,d12-easy-102,12,final,0.9838701154036429
+S1,d12-easy-102,12,"axis per step, eta 0.05",0.9734047605000108
+S1,d12-easy-102,12,"axis per step, eta 0.1",0.9871843724816821
+S1,d12-medium-100,12,final,0.731956872390577
+S1,d12-medium-100,12,"axis per step, eta 0.05",0.7416763804926468
+S1,d12-medium-100,12,"axis per step, eta 0.1",0.8211960262460505
+S1,d12-medium-101,12,final,0.7751597931441294
+S1,d12-medium-101,12,"axis per step, eta 0.05",0.7988029785084895
+S1,d12-medium-101,12,"axis per step, eta 0.1",0.7455366320664709
+S1,d12-medium-102,12,final,0.7427466998020655
+S1,d12-medium-102,12,"axis per step, eta 0.05",0.7879523814385587
+S1,d12-medium-102,12,"axis per step, eta 0.1",0.7013497842787705
+S1,d12-hard-100,12,final,0.521924982681932
+S1,d12-hard-100,12,"axis per step, eta 0.05",0.48657145326652257
+S1,d12-hard-100,12,"axis per step, eta 0.1",0.5509512818894566
+S1,d12-hard-101,12,final,0.23312818209507374
+S1,d12-hard-101,12,"axis per step, eta 0.05",0.4508961313537314
+S1,d12-hard-101,12,"axis per step, eta 0.1",0.3907853847347192
+S1,d12-hard-102,12,final,0.32603976717224775
+S1,d12-hard-102,12,"axis per step, eta 0.05",0.4599502802813295
+S1,d12-hard-102,12,"axis per step, eta 0.1",0.38235812631297306
+S1,d24-easy-100,24,final,0.8798937682725783
+S1,d24-easy-100,24,"axis per step, eta 0.05",0.8540163857967873
+S1,d24-easy-100,24,"axis per step, eta 0.1",0.8749714227955799
+S1,d24-easy-101,24,final,0.9631156177701896
+S1,d24-easy-101,24,"axis per step, eta 0.05",0.9763046303479547
+S1,d24-easy-101,24,"axis per step, eta 0.1",0.9763951736156237
+S1,d24-easy-102,24,final,0.962611707620099
+S1,d24-easy-102,24,"axis per step, eta 0.05",0.9532867025151724
+S1,d24-easy-102,24,"axis per step, eta 0.1",0.9663457642903917
+S1,d24-medium-100,24,final,0.6255864816577885
+S1,d24-medium-100,24,"axis per step, eta 0.05",0.6969779730507991
+S1,d24-medium-100,24,"axis per step, eta 0.1",0.5574233673953132
+S1,d24-medium-101,24,final,0.6758601368057442
+S1,d24-medium-101,24,"axis per step, eta 0.05",0.6124185310130429
+S1,d24-medium-101,24,"axis per step, eta 0.1",0.6944860191884263
+S1,d24-medium-102,24,final,0.4880683863335329
+S1,d24-medium-102,24,"axis per step, eta 0.05",0.4841285460563983
+S1,d24-medium-102,24,"axis per step, eta 0.1",0.5323460606206335
+S1,d24-hard-100,24,final,0.3673051882549588
+S1,d24-hard-100,24,"axis per step, eta 0.05",0.4232334487772808
+S1,d24-hard-100,24,"axis per step, eta 0.1",0.39997782376211505
+S1,d24-hard-101,24,final,0.15407987133460657
+S1,d24-hard-101,24,"axis per step, eta 0.05",0.18187502552909315
+S1,d24-hard-101,24,"axis per step, eta 0.1",0.18139984458125524
+S1,d24-hard-102,24,final,0.16241349001261268
+S1,d24-hard-102,24,"axis per step, eta 0.05",0.1477283963078048
+S1,d24-hard-102,24,"axis per step, eta 0.1",0.15555997562750984
+S1,d48-easy-100,48,final,0.9084024938565477
+S1,d48-easy-100,48,"axis per step, eta 0.05",0.7631617601219332
+S1,d48-easy-100,48,"axis per step, eta 0.1",0.8204522925541372
+S1,d48-easy-101,48,final,0.7996939246144347
+S1,d48-easy-101,48,"axis per step, eta 0.05",0.7977907263126232
+S1,d48-easy-101,48,"axis per step, eta 0.1",0.7918409265975473
+S1,d48-easy-102,48,final,0.666945621424975
+S1,d48-easy-102,48,"axis per step, eta 0.05",0.6773551338494164
+S1,d48-easy-102,48,"axis per step, eta 0.1",0.823698071711831
+S1,d48-medium-100,48,final,0.3665512217291571
+S1,d48-medium-100,48,"axis per step, eta 0.05",0.3836110324311619
+S1,d48-medium-100,48,"axis per step, eta 0.1",0.2308138978711824
+S1,d48-medium-101,48,final,0.29019229221141224
+S1,d48-medium-101,48,"axis per step, eta 0.05",0.19288999489469036
+S1,d48-medium-101,48,"axis per step, eta 0.1",0.20999989696225044
+S1,d48-medium-102,48,final,0.22409091050654423
+S1,d48-medium-102,48,"axis per step, eta 0.05",0.24730910277530024
+S1,d48-medium-102,48,"axis per step, eta 0.1",0.28795859042503014
+S1,d48-hard-100,48,final,0.09678894261034277
+S1,d48-hard-100,48,"axis per step, eta 0.05",0.10473464134502362
+S1,d48-hard-100,48,"axis per step, eta 0.1",0.04729088771967752
+S1,d48-hard-101,48,final,0.11245457785596243
+S1,d48-hard-101,48,"axis per step, eta 0.05",0.07169114609935792
+S1,d48-hard-101,48,"axis per step, eta 0.1",0.13212030835853586
+S1,d48-hard-102,48,final,0.019563068646296797
+S1,d48-hard-102,48,"axis per step, eta 0.05",0.043438781288646464
+S1,d48-hard-102,48,"axis per step, eta 0.1",0.015062559957199025
+S1,d96-easy-100,96,final,0.2585210070649637
+S1,d96-easy-100,96,"axis per step, eta 0.05",0.2585210070649637
+S1,d96-easy-100,96,"axis per step, eta 0.1",0.36340424610728894
+S1,d96-easy-101,96,final,0.5132619710622253
+S1,d96-easy-101,96,"axis per step, eta 0.05",0.5132619710622253
+S1,d96-easy-101,96,"axis per step, eta 0.1",0.5207588990374827
+S1,d96-easy-102,96,final,0.4901413270180976
+S1,d96-easy-102,96,"axis per step, eta 0.05",0.4901413270180976
+S1,d96-easy-102,96,"axis per step, eta 0.1",0.4054535407552245
+S1,d96-medium-100,96,final,0.0501591334947592
+S1,d96-medium-100,96,"axis per step, eta 0.05",0.0501591334947592
+S1,d96-medium-100,96,"axis per step, eta 0.1",0.0292612474422969
+S1,d96-medium-101,96,final,0.00883094911726729
+S1,d96-medium-101,96,"axis per step, eta 0.05",0.00883094911726729
+S1,d96-medium-101,96,"axis per step, eta 0.1",0.03801566182525846
+S1,d96-medium-102,96,final,0.08682169369852619
+S1,d96-medium-102,96,"axis per step, eta 0.05",0.08682169369852619
+S1,d96-medium-102,96,"axis per step, eta 0.1",0.03822068589703299
+S1,d96-hard-100,96,final,0.016643876021140883
+S1,d96-hard-100,96,"axis per step, eta 0.05",0.016643876021140883
+S1,d96-hard-100,96,"axis per step, eta 0.1",0.013456065259912615
+S1,d96-hard-101,96,final,0.01615093280439228
+S1,d96-hard-101,96,"axis per step, eta 0.05",0.01615093280439228
+S1,d96-hard-101,96,"axis per step, eta 0.1",0.005355506197653125
+S1,d96-hard-102,96,final,0.0007322470040426448
+S1,d96-hard-102,96,"axis per step, eta 0.05",0.0007322470040426448
+S1,d96-hard-102,96,"axis per step, eta 0.1",0.009111632825162051
+S2,gmm-4000-2-6-6.0-1,2,final,0.5797418404046207
+S2,gmm-4000-2-6-6.0-1,2,"axis per step, eta 0.05",0.6162472366143272
+S2,gmm-4000-2-6-6.0-1,2,"axis per step, eta 0.1",0.6158331499741747
+S2,gmm-4000-2-6-3.0-1,2,final,0.11852292253724962
+S2,gmm-4000-2-6-3.0-1,2,"axis per step, eta 0.05",0.14020016001294308
+S2,gmm-4000-2-6-3.0-1,2,"axis per step, eta 0.1",0.14234560638377197
+S2,gmm-10000-8-20-1.5-3,8,final,0.7353243305725681
+S2,gmm-10000-8-20-1.5-3,8,"axis per step, eta 0.05",0.663808895491077
+S2,gmm-10000-8-20-1.5-3,8,"axis per step, eta 0.1",0.7120546408832148
+S2,moons,2,final,1.0
+S2,moons,2,"axis per step, eta 0.05",1.0
+S2,moons,2,"axis per step, eta 0.1",1.0
+S2,circles,2,final,1.0
+S2,circles,2,"axis per step, eta 0.05",1.0
+S2,circles,2,"axis per step, eta 0.1",1.0
+S2,aniso,2,final,0.9919207069703262
+S2,aniso,2,"axis per step, eta 0.05",0.9937122433293416
+S2,aniso,2,"axis per step, eta 0.1",0.9922204658832319
+S2,varied,2,final,0.8529058015103829
+S2,varied,2,"axis per step, eta 0.05",0.8940491980882899
+S2,varied,2,"axis per step, eta 0.1",0.8926904828982333
+S2,gmm-100000-8-20-1.5-5,8,final,0.4559745710909562
+S2,gmm-100000-8-20-1.5-5,8,"axis per step, eta 0.05",0.3707826674945702
+S2,gmm-100000-8-20-1.5-5,8,"axis per step, eta 0.1",0.31369621431181677
+S2,digits,64,final,0.5765165635701485
+S2,digits,64,"axis per step, eta 0.05",0.5765165635701485
+S2,digits,64,"axis per step, eta 0.1",0.5769655160303518
+S2,mnist50,50,final,0.2709575710904337
+S2,mnist50,50,"axis per step, eta 0.05",0.2537128340217351
+S2,mnist50,50,"axis per step, eta 0.1",0.21774093547101175

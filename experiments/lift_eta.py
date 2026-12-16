@@ -82,7 +82,8 @@ def fits(X, k, graph=None):
     return out
 
 
-def stage1(out=OUT["stage1"]):
+def stage1(out=None):
+    out = out or OUT["stage1"]
     rows = []
     for d in ld.D_CHECK:
         for level in ld.LEVELS:
@@ -134,7 +135,8 @@ def _load(p):
     return np.ascontiguousarray(X, dtype=np.float64), y
 
 
-def stage2(out=OUT["stage2"]):
+def stage2(out=None):
+    out = out or OUT["stage2"]
     _, cand, _ = decide1()
     if cand is None:
         print("stage 1 stopped every candidate; stage 2 not run")

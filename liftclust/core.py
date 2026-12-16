@@ -451,6 +451,8 @@ class LiftClust:
     def fit(self, X, y=None, neighbors=None):
         """neighbors: optional (D, I) graph of X (of the original points when move > 0)."""
         X = np.asarray(X)
+        if not np.isfinite(X).all():
+            raise ValueError("X contains NaN or infinite values")
         n, d = X.shape
         self.n_neighbors_ = min(self.n_neighbors, n - 1)
         self.n_steps_ = steps_for(d) if self.n_steps == "auto" else int(self.n_steps)

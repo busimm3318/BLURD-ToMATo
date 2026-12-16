@@ -236,5 +236,57 @@ def report():
     print("niche holds (beats both):", all(verdict.values()))
 
 
+
+def figure(names=("wut/labirynth", "wut/z2", "graves/parabolic", "fcps/target", "wut/smile", "graves/ring_outliers")):
+    """Figure 29: six real neck sets, true labels against LiftClust, ToMATo and HDBSCAN (its better setting)."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from scipy.optimize import linear_sum_assignment
+
+    from experiments.common import FIG, INK, INK2, SERIES, SURFACE, korean_font
+
+    plt.rcParams.update({"font.family": korean_font(), "axes.unicode_minus": False, "figure.facecolor": SURFACE})
+    A = table(pd.read_csv(OUT["runs"])).loc["real"]
+    cols = ["정답", "LiftClust", "ToMATo", "HDBSCAN (나은 설정)"]
+    fig, axes = plt.subplots(len(names), 4, figsize=(11.5, 2.75 * len(names)))
+    gray = "#b9b8b3"
+
+    def colours(y, lab):
+        """Colour each found cluster as the true cluster it overlaps most (one to one); the rest grey."""
+        ty, tl = np.unique(y), np.unique(lab)
+        M = np.array([[np.sum((y == a) & (lab == b)) for b in tl] for a in ty])
+        r, c = linear_sum_assignment(-M)
+        cmap = {tl[j]: SERIES[i % len(SERIES)] for i, j in zip(r, c)}
+        return [cmap.get(v, gray) for v in lab]
+
+    for row, name in enumerate(names):
+        X, y = load_real(name)
+        k = len(np.unique(y))
+        found = methods(X, k)
+        h = max(("HDBSCAN (5)", "HDBSCAN (n/2k)"), key=lambda m: A.loc[name, m])
+        for col, (title, lab) in enumerate(zip(cols, (y, found["LiftClust"], found["ToMATo"], found[h]))):
+            ax = axes[row, col]
+            truth = [SERIES[i % len(SERIES)] for i in np.searchsorted(np.unique(y), y)]   # same order as colours()
+            ax.scatter(X[:, 0], X[:, 1], s=4, c=colours(y, lab) if col else truth, linewidths=0)
+            ax.set_xticks([])
+            ax.set_yticks([])
+            ax.set_facecolor(SURFACE)
+            for sp in ax.spines.values():
+                sp.set_color("#e4e3df")
+            if col == 0:
+                ax.set_ylabel(f"{name.split('/')[1]}\nn {len(X):,}, k {k}", fontsize=9.5, color=INK2)
+            ari = "" if col == 0 else f"  ARI {lc.scores(y, lab)[0]:.2f}"
+            ax.set_title(f"{title}{ari}" if row == 0 else ari.strip(), fontsize=10, color=INK, loc="left")
+    fig.text(0.01, 0.005, "색: 찾은 군집마다 가장 많이 겹치는 정답 군집의 색(일대일), 남는 군집은 회색. 위 세 줄은 LiftClust가 "
+             "앞선 곳, 아래 세 줄은 HDBSCAN이 앞선 곳.", fontsize=9, color=INK2)
+    fig.subplots_adjust(bottom=0.03)
+    out = os.path.join(FIG, "fig29_necks.png")
+    fig.savefig(out, dpi=150, bbox_inches="tight", facecolor=SURFACE)
+    print(out)
+
+
 if __name__ == "__main__":
-    {"fetch": fetch, "select": select, "run": run, "report": report}[sys.argv[1] if len(sys.argv) > 1 else "report"]()
+    {"fetch": fetch, "select": select, "run": run, "report": report, "figure": figure}[
+        sys.argv[1] if len(sys.argv) > 1 else "report"]()

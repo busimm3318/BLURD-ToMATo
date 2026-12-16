@@ -56,6 +56,8 @@ The full report, in Korean, is [docs/results.md](docs/results.md). All criteria 
 
 - **Official design (version 2.0, move then project).** On the 54 synthetic Gaussian sets of section 15.6 it scores 0.731 against 0.578 for the version-1 design and 0.879 for k-means (equal to the Bayes limit); it beats ToMATo and version 1 from 12 dimensions up, ties spectral clustering and GMM at 24–48 dimensions, and never beats k-means. On 2-D shapes it collapses (two moons, circles, anisotropic and varied blobs 0.00–0.10).
 
+- **Where the official design wins outright.** On scikit-learn generators (section 16.6, pre-registered), two moons or two circles embedded in 32 or 64 dimensions with small Gaussian noise in the extra dimensions: on 120 fresh scenes it beat each of eight methods head to head (k-means, GMM, Ward, average and single linkage, spectral, ToMATo, HDBSCAN; closest HDBSCAN +0.089 ARI), and the best of them on each scene 16 times against 10 losses. The region is narrow: not at 16 dimensions or below, not at 128, and nowhere for blob-like data.
+
 In short, the version-1 design (`move=0`) is a reasonable density-based clusterer for non-convex, low-dimensional data; the official design trades that for accuracy in higher dimensions. Neither is a faster or better k-means.
 
 ### Repository layout
@@ -114,6 +116,7 @@ See section 18 of [docs/results.md](docs/results.md) for every command.
 | 변형 (지수 하강, 깎기, 군집 수 = 라벨 수, 스트림, 분지를 곱셈으로 깊게 파기) | 판정을 바꾸지 못함. 스트림은 0/3, 지수형 곱셈은 해롭고 포화형은 거의 영향 없음 |
 | 이웃 수 m | 모형 자체를 바꿈. m = 4는 무너지고, m = 64는 고차원에서 조금 나음. 분지 부족은 어떤 m으로도 해결되지 않음 |
 | 공식 설계 (버전 2.0, 움직인 뒤 정사영) | 15.6절 합성 54개에서 0.731 (버전 1은 0.578, k-means는 이론상 최선과 같은 0.879). 12차원부터 ToMATo와 버전 1을 이기고, 24–48차원에서는 스펙트럴·GMM과 비슷하며, k-means는 한 번도 이기지 못함. 2차원 모양 데이터에서는 무너짐 (반달·동심원·비스듬한·퍼짐이 다른 덩어리 0.00–0.10) |
+| 공식 설계가 모든 방법을 이기는 영역 | scikit-learn 생성기에서 32·64차원에 묻힌 반달·동심원(사전 기준, 16.6절). 새 장면 120개에서 8개 방법을 모두 1:1로 이김(가장 가까운 HDBSCAN +0.089). 영역은 좁음: 16차원 이하·128차원·덩어리 계열에서는 성립하지 않음 |
 | 확정 설계(버전 1)의 공개 벤치마크 (46개, 개발에 쓰지 않음) | k를 받는 6개 방법 가운데 정확도 꼴찌입니다. k-means와 1:1에서 이김 2 / 짐 19, 같은 그래프의 ToMATo에게도 7 / 12입니다. 시간은 k-means의 0.4배입니다. IVF는 새 데이터 NYTimes에서 k-means와 거의 같습니다(1.016 / 1.003배) |
 | 속도 | 시간의 95%가 이웃 그래프이고, 그래프 방법은 결과를 바꾸지 않음. NN-descent를 쓰면 k = 1024에서 FAISS k-means보다 빠름 (SIFT 9.1초 대 14.4초). 다만 검색 비용은 3–9배. 2차원에서는 KD-트리가 FAISS 정확 탐색보다 4–5배 빠름 |
 

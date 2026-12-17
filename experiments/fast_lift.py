@@ -47,6 +47,13 @@ beyond 0.02; time ratio = median over the 60 sets of P's time / the opponent's t
                              interval above 0 and wins > losses
     G  NN-descent from 20,000 points (the 6 large sets): median 48-NN recall >= 0.98, median ARI between P's labels
        with exact and NN-descent graphs >= 0.95, and median time ratio NN-descent / exact <= 0.5
+Deviation during the confirmation (committed before the rerun): on the 50,000-point set scikit-learn's default
+eigen solver for spectral clustering (ARPACK in shift-invert mode, a sparse LU of the graph Laplacian) was still running
+after 16 minutes with 6 GB of memory, and would not finish on 100,000 points. The run was stopped; from 20,000 points
+spectral clustering now uses eigen_solver="lobpcg" (the large-graph solver of scikit-learn that needs no extra package;
+pyamg is not installed), which is the fair setting for it. The 20,000-point set had finished with ARPACK (its results
+were seen: P 0.999 in 1.2 s, ToMATo 0.993 in 0.46 s); it is rerun with the new setting. The 54 smaller sets keep the
+default solver.
 Expected: C1 holds (accuracy clearly; time about 2.5x); C2 and C3 hold on accuracy but are uncertain on time (on
 1,500-point sets spectral clustering and HDBSCAN took 0.03 s against P's 0.025 s; they fall behind on the large
 sets); C4 uncertain (development +0.030, mostly from blobs and the two real sets); G holds.
@@ -341,7 +348,8 @@ def confirm(out=OUT["confirm"], gout=OUT["graph"]):
         res["kNN-smoothing + ToMATo"] = (lc.scores(y, lab)[0], t)
         lab, t = timed(lambda: KMeans(k, n_init=10, random_state=0).fit_predict(X))
         res["k-means"] = (lc.scores(y, lab)[0], t)
-        lab, t = timed(lambda: SpectralClustering(k, affinity="nearest_neighbors", n_neighbors=10,
+        solver = "lobpcg" if n >= NND_FROM else None          # see "Deviation" in the module docstring
+        lab, t = timed(lambda: SpectralClustering(k, affinity="nearest_neighbors", n_neighbors=10, eigen_solver=solver,
                                                   assign_labels="cluster_qr", random_state=0).fit_predict(X))
         res["spectral"] = (lc.scores(y, lab)[0], t)
         best = None

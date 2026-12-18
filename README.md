@@ -2,7 +2,7 @@
 
 **BLU**rring mean shift, **R**egraph, **D**ensity merge: ToMATo clustering after a short blur.
 
-[한국어](README.ko.md)
+[한국어](https://github.com/busimm3318/BLURD-ToMATo/blob/main/README.ko.md)
 
 BLURD ToMATo is a density-based clustering method for point clouds:
 
@@ -23,7 +23,7 @@ labels = BlurdToMATo(n_clusters=3).fit_predict(X)     # X: (n_samples, n_feature
 ## Install
 
 ```bash
-pip install blurd-tomato                                         # once released on PyPI
+pip install blurd-tomato                                         # from PyPI
 pip install "git+https://github.com/busimm3318/BLURD-ToMATo"     # latest main
 ```
 
@@ -104,7 +104,8 @@ that carry no cluster structure. It also suits large sets where spectral cluster
 largest gap of the persistence values. That found the true k in 52 of the 94 research sets: the 34 development sets
 plus the 60 confirmation sets. `persistence_` holds the diagram if you want to choose k yourself.
 
-To run a one-minute check on synthetic data, install `blurd-tomato[bench]` and run `python benchmarks/benchmark.py`.
+To run a one-minute check on synthetic data, install `blurd-tomato[bench]` and run
+`python benchmarks/benchmark.py` from a clone of this repository.
 
 ## API
 
@@ -159,4 +160,4 @@ combination and its evaluation:
 
 ## License
 
-Apache License 2.0. See [LICENSE](LICENSE).
+Apache License 2.0. See [LICENSE](https://github.com/busimm3318/BLURD-ToMATo/blob/main/LICENSE).

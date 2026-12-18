@@ -2,7 +2,7 @@
 
 **BLU**rring mean shift, **R**egraph, **D**ensity merge: 짧게 흐린 뒤 ToMATo로 군집을 나누는 방법.
 
-[English](README.md)
+[English](https://github.com/busimm3318/BLURD-ToMATo/blob/main/README.md)
 
 BLURD ToMATo는 점 데이터를 위한 밀도 기반 군집화 방법이다.
 
@@ -23,7 +23,7 @@ labels = BlurdToMATo(n_clusters=3).fit_predict(X)     # X: (점 개수, 차원 �
 ## 설치
 
 ```bash
-pip install blurd-tomato                                         # PyPI 배포 후
+pip install blurd-tomato                                         # PyPI에서
 pip install "git+https://github.com/busimm3318/BLURD-ToMATo"     # 최신 main
 ```
 
@@ -100,7 +100,8 @@ HDBSCAN을 뺀 모든 방법에 실제 군집 수를 주었다. 표의 값은 �
 자른다. 이 규칙은 연구 데이터 94개(개발 34개, 확인 60개) 중 52개에서 실제 k를 찾았다. 직접 고르고 싶으면
 `persistence_`의 지속성 도표를 보면 된다.
 
-합성 데이터로 1분 안에 확인하려면 `blurd-tomato[bench]`를 설치하고 `python benchmarks/benchmark.py`를 실행한다.
+합성 데이터로 1분 안에 확인하려면 `blurd-tomato[bench]`를 설치하고, 이 저장소를 받은 폴더에서
+`python benchmarks/benchmark.py`를 실행한다.
 
 ## API
 
@@ -153,4 +154,4 @@ LiftClust 고유의 장치는 하나도 남지 않았다. BLURD ToMATo는 알려
 
 ## 라이선스
 
-Apache License 2.0. [LICENSE](LICENSE)를 보라.
+Apache License 2.0. [LICENSE](https://github.com/busimm3318/BLURD-ToMATo/blob/main/LICENSE)를 보라.

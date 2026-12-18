@@ -17,6 +17,7 @@ Algorithm (defaults in brackets)
 """
 from __future__ import annotations
 
+import numbers
 import warnings
 
 import numpy as np
@@ -26,6 +27,7 @@ N_NEIGHBORS = 48
 ROUNDS = 2
 STEP = 1.0
 NNDESCENT_FROM = 20_000
+GRAPHS = ("auto", "kdtree", "exact", "nndescent")
 
 
 # --------------------------------------------------------------------------------------------- graph
@@ -35,11 +37,24 @@ def auto_graph(n, d):
     return "kdtree" if d <= 3 else ("exact" if n < NNDESCENT_FROM else "nndescent")
 
 
+def _drop_self(D, I):
+    """Remove each point from its own list of m + 1 results, wherever it stands; drop the last result if the point
+    is not in its list. With duplicate points the point itself need not come first, since its duplicates are at
+    distance 0 too."""
+    n, m1 = I.shape
+    is_self = I == np.arange(n)[:, None]
+    has_self = is_self.any(axis=1)
+    drop = np.where(has_self, is_self.argmax(axis=1), m1 - 1)
+    keep = np.ones((n, m1), dtype=bool)
+    keep[np.arange(n), drop] = False
+    return D[keep].reshape(n, m1 - 1), I[keep].reshape(n, m1 - 1)
+
+
 def knn_graph(X, m=N_NEIGHBORS, method="auto"):
     """(distances, indices) of the m nearest neighbours of every point, the point itself excluded.
 
-    method "kdtree": scipy cKDTree on all threads (exact, float64); "exact": FAISS IndexFlatL2 (exact, float32
-    distances); "nndescent": pynndescent (approximate); "auto": see `auto_graph`."""
+    Distances are Euclidean. method "kdtree": scipy cKDTree on all threads (exact, float64); "exact": FAISS
+    IndexFlatL2 (exact, float32 distances); "nndescent": pynndescent (approximate); "auto": see `auto_graph`."""
     X = np.asarray(X)
     if method == "auto":
         method = auto_graph(*X.shape)
@@ -47,27 +62,22 @@ def knn_graph(X, m=N_NEIGHBORS, method="auto"):
         from scipy.spatial import cKDTree
 
         X64 = np.ascontiguousarray(X, dtype=np.float64)
-        D, I = cKDTree(X64).query(X64, m + 1, workers=-1)
-        self_first = I[:, 0] == np.arange(len(X64))
-        D = np.where(self_first[:, None], D[:, 1:], D[:, :-1])
-        I = np.where(self_first[:, None], I[:, 1:], I[:, :-1])
+        D, I = _drop_self(*cKDTree(X64).query(X64, m + 1, workers=-1))
         return np.ascontiguousarray(D, dtype=np.float64), np.ascontiguousarray(I, dtype=np.int64)
     X32 = np.ascontiguousarray(X, dtype=np.float32)
     if method == "nndescent":
         from pynndescent import NNDescent
 
         I, D = NNDescent(X32, n_neighbors=m + 1, random_state=0, n_jobs=-1).neighbor_graph
-        return D[:, 1:].astype(np.float64), I[:, 1:].astype(np.int64)
+        D, I = _drop_self(D, I)
+        return D.astype(np.float64), I.astype(np.int64)
     if method != "exact":
         raise ValueError(f"unknown graph method {method!r}")
     import faiss
 
     index = faiss.IndexFlatL2(X32.shape[1])
     index.add(X32)
-    D, I = index.search(X32, m + 1)
-    self_first = I[:, 0] == np.arange(len(X32))
-    D = np.where(self_first[:, None], D[:, 1:], D[:, :-1])
-    I = np.where(self_first[:, None], I[:, 1:], I[:, :-1])
+    D, I = _drop_self(*index.search(X32, m + 1))
     return np.sqrt(np.maximum(D, 0)).astype(np.float64), I.astype(np.int64)
 
 
@@ -269,17 +279,21 @@ def merge(z, I, k=None):
 class BlurdToMATo:
     """BLURD ToMATo clustering with a scikit-learn style interface.
 
+    Distances are Euclidean, so features measured in very different units should be scaled first (for example with
+    scikit-learn's StandardScaler). For cosine similarity, L2-normalise the rows first: for unit vectors
+    |a - b|^2 = 2 - 2 cos(a, b), so the neighbours are the same.
+
     Parameters
     ----------
     n_clusters : int or None
         Number of clusters. None cuts at the largest gap of the persistence values (a heuristic; give k when known).
         If the neighbour graph falls into more than k separate pieces, every piece stays a cluster and a warning
         is raised.
-    n_neighbors : int
-        Size m of the neighbour lists (48; at most n - 1).
-    rounds : int
+    n_neighbors : int >= 2
+        Size m of the neighbour lists (48; clipped to n - 1).
+    rounds : int >= 0
         Blurring rounds (2). 0 gives plain ToMATo on the m-NN graph.
-    step : float
+    step : float in (0, 1]
         Share of the way to the neighbour mean moved per round (1.0).
     graph : {"auto", "kdtree", "exact", "nndescent"}
         Neighbour search; "auto" = KD-tree up to 3 dimensions, exact below 20,000 points, NN-descent from 20,000.
@@ -306,12 +320,29 @@ class BlurdToMATo:
         self.step = step
         self.graph = graph
 
+    def _check_params(self, n):
+        def integer(name, v, lo):
+            if isinstance(v, bool) or not isinstance(v, numbers.Integral) or v < lo:
+                raise ValueError(f"{name} must be an integer >= {lo}, got {v!r}")
+
+        if self.n_clusters is not None:
+            integer("n_clusters", self.n_clusters, 1)
+            if self.n_clusters > n:
+                raise ValueError(f"n_clusters={self.n_clusters} is more than the {n} points")
+        integer("n_neighbors", self.n_neighbors, 2)
+        integer("rounds", self.rounds, 0)
+        if isinstance(self.step, bool) or not isinstance(self.step, numbers.Real) or not 0 < self.step <= 1:
+            raise ValueError(f"step must be a number in (0, 1], got {self.step!r}")
+        if self.graph not in GRAPHS:
+            raise ValueError(f"graph must be one of {GRAPHS}, got {self.graph!r}")
+
     def fit(self, X, y=None):
         X = np.ascontiguousarray(np.asarray(X, dtype=np.float64))
         if X.ndim != 2 or len(X) < 3:
             raise ValueError("X must be a 2-D array with at least 3 rows")
         if not np.isfinite(X).all():
             raise ValueError("X contains NaN or infinite values")
+        self._check_params(len(X))
         n, d = X.shape
         self.n_neighbors_ = min(int(self.n_neighbors), n - 1)
         self.graph_ = auto_graph(n, d) if self.graph == "auto" else self.graph

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.1 (unreleased)
+
+- Fix: with duplicate points, a point could appear in its own neighbour list. The neighbour search assumed that each
+  point comes first among its own results. Duplicates at distance 0 can come before it, and then the last true
+  neighbour was dropped instead of the point. The point is now removed wherever it stands, for all three graph
+  builders.
+- Parameter checks: `n_clusters` (None or 1 to n), `n_neighbors` (integer >= 2), `rounds` (integer >= 0), `step`
+  (in (0, 1]) and `graph` raise `ValueError` when out of range.
+- Tests for duplicate points, identical points and invalid parameters.
+- README: input notes (Euclidean distance, scaling, cosine similarity), limits of the evaluation, accuracy without
+  the true k, a time-limit benchmark on large noisy shapes, figures in place of tables.
+
 ## 0.1.0 (2026-12-18)
 
 First release.

@@ -1,0 +1,372 @@
+part,data,kind,n,d,k,method,k_found,ari
+development,shape-40000,shapes,1500,2,2,"BLURD ToMATo, automatic k",2,1.0
+development,shape-40000,shapes,1500,2,2,"ToMATo, automatic k",2,1.0
+development,shape-40000,shapes,1500,2,2,"BLURD ToMATo, true k",2,1.0
+development,shape-40000,shapes,1500,2,2,"HDBSCAN, best setting",2,1.0
+development,shape-40001,shapes,1500,2,2,"BLURD ToMATo, automatic k",2,1.0
+development,shape-40001,shapes,1500,2,2,"ToMATo, automatic k",2,1.0
+development,shape-40001,shapes,1500,2,2,"BLURD ToMATo, true k",2,1.0
+development,shape-40001,shapes,1500,2,2,"HDBSCAN, best setting",2,1.0
+development,shape-40002,shapes,1500,2,2,"BLURD ToMATo, automatic k",2,1.0
+development,shape-40002,shapes,1500,2,2,"ToMATo, automatic k",2,0.997333
+development,shape-40002,shapes,1500,2,2,"BLURD ToMATo, true k",2,1.0
+development,shape-40002,shapes,1500,2,2,"HDBSCAN, best setting",2,0.997333
+development,shape-40003,shapes,1500,8,2,"BLURD ToMATo, automatic k",2,1.0
+development,shape-40003,shapes,1500,8,2,"ToMATo, automatic k",2,1.0
+development,shape-40003,shapes,1500,8,2,"BLURD ToMATo, true k",2,1.0
+development,shape-40003,shapes,1500,8,2,"HDBSCAN, best setting",2,1.0
+development,shape-40004,shapes,1500,8,2,"BLURD ToMATo, automatic k",2,1.0
+development,shape-40004,shapes,1500,8,2,"ToMATo, automatic k",2,0.992011
+development,shape-40004,shapes,1500,8,2,"BLURD ToMATo, true k",2,1.0
+development,shape-40004,shapes,1500,8,2,"HDBSCAN, best setting",2,1.0
+development,shape-40005,shapes,1500,8,2,"BLURD ToMATo, automatic k",2,0.989355
+development,shape-40005,shapes,1500,8,2,"ToMATo, automatic k",3,0.720079
+development,shape-40005,shapes,1500,8,2,"BLURD ToMATo, true k",2,0.989355
+development,shape-40005,shapes,1500,8,2,"HDBSCAN, best setting",2,0.981408
+development,shape-40006,shapes,1500,32,2,"BLURD ToMATo, automatic k",2,1.0
+development,shape-40006,shapes,1500,32,2,"ToMATo, automatic k",2,0.99467
+development,shape-40006,shapes,1500,32,2,"BLURD ToMATo, true k",2,1.0
+development,shape-40006,shapes,1500,32,2,"HDBSCAN, best setting",2,1.0
+development,shape-40007,shapes,1500,32,2,"BLURD ToMATo, automatic k",2,0.99467
+development,shape-40007,shapes,1500,32,2,"ToMATo, automatic k",2,0.934401
+development,shape-40007,shapes,1500,32,2,"BLURD ToMATo, true k",2,0.99467
+development,shape-40007,shapes,1500,32,2,"HDBSCAN, best setting",2,0.99467
+development,shape-40008,shapes,1500,32,2,"BLURD ToMATo, automatic k",2,0.911329
+development,shape-40008,shapes,1500,32,2,"ToMATo, automatic k",2,0.581384
+development,shape-40008,shapes,1500,32,2,"BLURD ToMATo, true k",2,0.911329
+development,shape-40008,shapes,1500,32,2,"HDBSCAN, best setting",2,0.707648
+development,shape-40009,shapes,1500,64,2,"BLURD ToMATo, automatic k",2,1.0
+development,shape-40009,shapes,1500,64,2,"ToMATo, automatic k",2,1.0
+development,shape-40009,shapes,1500,64,2,"BLURD ToMATo, true k",2,1.0
+development,shape-40009,shapes,1500,64,2,"HDBSCAN, best setting",2,1.0
+development,shape-40010,shapes,1500,64,2,"BLURD ToMATo, automatic k",2,0.99467
+development,shape-40010,shapes,1500,64,2,"ToMATo, automatic k",2,0.955151
+development,shape-40010,shapes,1500,64,2,"BLURD ToMATo, true k",2,0.99467
+development,shape-40010,shapes,1500,64,2,"HDBSCAN, best setting",2,0.965611
+development,shape-40011,shapes,1500,64,2,"BLURD ToMATo, automatic k",2,0.898636
+development,shape-40011,shapes,1500,64,2,"ToMATo, automatic k",2,0.094452
+development,shape-40011,shapes,1500,64,2,"BLURD ToMATo, true k",2,0.898636
+development,shape-40011,shapes,1500,64,2,"HDBSCAN, best setting",4,0.253192
+development,shape-40012,shapes,1500,2,2,"BLURD ToMATo, automatic k",2,0.992011
+development,shape-40012,shapes,1500,2,2,"ToMATo, automatic k",2,0.942155
+development,shape-40012,shapes,1500,2,2,"BLURD ToMATo, true k",2,0.992011
+development,shape-40012,shapes,1500,2,2,"HDBSCAN, best setting",2,0.997333
+development,shape-40013,shapes,1500,2,2,"BLURD ToMATo, automatic k",16,0.1457
+development,shape-40013,shapes,1500,2,2,"ToMATo, automatic k",2,0.947343
+development,shape-40013,shapes,1500,2,2,"BLURD ToMATo, true k",2,0.012697
+development,shape-40013,shapes,1500,2,2,"HDBSCAN, best setting",2,0.997333
+development,shape-40014,shapes,1500,2,2,"BLURD ToMATo, automatic k",2,0.992011
+development,shape-40014,shapes,1500,2,2,"ToMATo, automatic k",4,0.763748
+development,shape-40014,shapes,1500,2,2,"BLURD ToMATo, true k",2,0.992011
+development,shape-40014,shapes,1500,2,2,"HDBSCAN, best setting",2,0.99467
+development,shape-40015,shapes,1500,8,2,"BLURD ToMATo, automatic k",3,0.820171
+development,shape-40015,shapes,1500,8,2,"ToMATo, automatic k",2,0.936982
+development,shape-40015,shapes,1500,8,2,"BLURD ToMATo, true k",2,0.986702
+development,shape-40015,shapes,1500,8,2,"HDBSCAN, best setting",2,0.986702
+development,shape-40016,shapes,1500,8,2,"BLURD ToMATo, automatic k",2,0.997333
+development,shape-40016,shapes,1500,8,2,"ToMATo, automatic k",6,0.140261
+development,shape-40016,shapes,1500,8,2,"BLURD ToMATo, true k",2,0.997333
+development,shape-40016,shapes,1500,8,2,"HDBSCAN, best setting",4,0.554724
+development,shape-40017,shapes,1500,8,2,"BLURD ToMATo, automatic k",3,0.273325
+development,shape-40017,shapes,1500,8,2,"ToMATo, automatic k",2,-0.000339
+development,shape-40017,shapes,1500,8,2,"BLURD ToMATo, true k",2,0.163935
+development,shape-40017,shapes,1500,8,2,"HDBSCAN, best setting",7,0.479922
+development,shape-40018,shapes,1500,32,2,"BLURD ToMATo, automatic k",2,0.992011
+development,shape-40018,shapes,1500,32,2,"ToMATo, automatic k",2,0.944747
+development,shape-40018,shapes,1500,32,2,"BLURD ToMATo, true k",2,0.992011
+development,shape-40018,shapes,1500,32,2,"HDBSCAN, best setting",2,0.992011
+development,shape-40019,shapes,1500,32,2,"BLURD ToMATo, automatic k",2,0.970862
+development,shape-40019,shapes,1500,32,2,"ToMATo, automatic k",3,1.8e-05
+development,shape-40019,shapes,1500,32,2,"BLURD ToMATo, true k",2,0.970862
+development,shape-40019,shapes,1500,32,2,"HDBSCAN, best setting",2,0.018693
+development,shape-40020,shapes,1500,32,2,"BLURD ToMATo, automatic k",2,-0.000362
+development,shape-40020,shapes,1500,32,2,"ToMATo, automatic k",2,0.003629
+development,shape-40020,shapes,1500,32,2,"BLURD ToMATo, true k",2,-0.000362
+development,shape-40020,shapes,1500,32,2,"HDBSCAN, best setting",2,0.004903
+development,shape-40021,shapes,1500,64,2,"BLURD ToMATo, automatic k",2,0.992011
+development,shape-40021,shapes,1500,64,2,"ToMATo, automatic k",6,0.348287
+development,shape-40021,shapes,1500,64,2,"BLURD ToMATo, true k",2,0.992011
+development,shape-40021,shapes,1500,64,2,"HDBSCAN, best setting",2,0.992011
+development,shape-40022,shapes,1500,64,2,"BLURD ToMATo, automatic k",5,0.373705
+development,shape-40022,shapes,1500,64,2,"ToMATo, automatic k",3,0.006962
+development,shape-40022,shapes,1500,64,2,"BLURD ToMATo, true k",2,0.145063
+development,shape-40022,shapes,1500,64,2,"HDBSCAN, best setting",2,0.010412
+development,shape-40023,shapes,1500,64,2,"BLURD ToMATo, automatic k",3,0.016101
+development,shape-40023,shapes,1500,64,2,"ToMATo, automatic k",2,0.00831
+development,shape-40023,shapes,1500,64,2,"BLURD ToMATo, true k",2,0.008305
+development,shape-40023,shapes,1500,64,2,"HDBSCAN, best setting",2,6e-05
+development,blob-41000,blobs,1127,2,3,"BLURD ToMATo, automatic k",3,0.987582
+development,blob-41000,blobs,1127,2,3,"ToMATo, automatic k",3,0.989146
+development,blob-41000,blobs,1127,2,3,"BLURD ToMATo, true k",3,0.987582
+development,blob-41000,blobs,1127,2,3,"HDBSCAN, best setting",3,0.987614
+development,blob-41001,blobs,6001,64,10,"BLURD ToMATo, automatic k",6,0.710006
+development,blob-41001,blobs,6001,64,10,"ToMATo, automatic k",2,-0.000606
+development,blob-41001,blobs,6001,64,10,"BLURD ToMATo, true k",10,0.731422
+development,blob-41001,blobs,6001,64,10,"HDBSCAN, best setting",2,0.007448
+development,blob-41002,blobs,2338,64,6,"BLURD ToMATo, automatic k",2,0.208574
+development,blob-41002,blobs,2338,64,6,"ToMATo, automatic k",2,0.007026
+development,blob-41002,blobs,2338,64,6,"BLURD ToMATo, true k",6,0.35866
+development,blob-41002,blobs,2338,64,6,"HDBSCAN, best setting",2,0.019723
+development,blob-41003,blobs,5626,8,6,"BLURD ToMATo, automatic k",5,0.917053
+development,blob-41003,blobs,5626,8,6,"ToMATo, automatic k",2,0.308907
+development,blob-41003,blobs,5626,8,6,"BLURD ToMATo, true k",6,0.986654
+development,blob-41003,blobs,5626,8,6,"HDBSCAN, best setting",6,0.994075
+development,blob-41004,blobs,3024,4,6,"BLURD ToMATo, automatic k",3,0.325168
+development,blob-41004,blobs,3024,4,6,"ToMATo, automatic k",3,0.322657
+development,blob-41004,blobs,3024,4,6,"BLURD ToMATo, true k",6,0.772384
+development,blob-41004,blobs,3024,4,6,"HDBSCAN, best setting",3,0.325188
+development,blob-41005,blobs,6000,8,6,"BLURD ToMATo, automatic k",6,1.0
+development,blob-41005,blobs,6000,8,6,"ToMATo, automatic k",5,0.960052
+development,blob-41005,blobs,6000,8,6,"BLURD ToMATo, true k",6,1.0
+development,blob-41005,blobs,6000,8,6,"HDBSCAN, best setting",6,1.0
+development,blob-41006,blobs,5103,4,9,"BLURD ToMATo, automatic k",3,0.293229
+development,blob-41006,blobs,5103,4,9,"ToMATo, automatic k",3,0.265692
+development,blob-41006,blobs,5103,4,9,"BLURD ToMATo, true k",9,0.403434
+development,blob-41006,blobs,5103,4,9,"HDBSCAN, best setting",6,0.455456
+development,blob-41007,blobs,6000,32,8,"BLURD ToMATo, automatic k",6,0.750222
+development,blob-41007,blobs,6000,32,8,"ToMATo, automatic k",2,0.231318
+development,blob-41007,blobs,6000,32,8,"BLURD ToMATo, true k",8,0.739474
+development,blob-41007,blobs,6000,32,8,"HDBSCAN, best setting",4,0.284538
+development,Test_1_mECS,real,182,50,3,"BLURD ToMATo, automatic k",2,0.293971
+development,Test_1_mECS,real,182,50,3,"ToMATo, automatic k",1,0.0
+development,Test_1_mECS,real,182,50,3,"BLURD ToMATo, true k",2,0.293971
+development,Test_1_mECS,real,182,50,3,"HDBSCAN, best setting",2,0.245526
+development,Test_2_Kolod,real,704,50,3,"BLURD ToMATo, automatic k",3,0.918633
+development,Test_2_Kolod,real,704,50,3,"ToMATo, automatic k",2,0.597206
+development,Test_2_Kolod,real,704,50,3,"BLURD ToMATo, true k",3,0.918633
+development,Test_2_Kolod,real,704,50,3,"HDBSCAN, best setting",4,0.826939
+confirmation,shape-70000,shapes,1500,2,2,"BLURD ToMATo, automatic k",2,1.0
+confirmation,shape-70000,shapes,1500,2,2,"ToMATo, automatic k",2,1.0
+confirmation,shape-70000,shapes,1500,2,2,"BLURD ToMATo, true k",2,1.0
+confirmation,shape-70000,shapes,1500,2,2,"HDBSCAN, best setting",2,1.0
+confirmation,shape-70001,shapes,1500,2,2,"BLURD ToMATo, automatic k",2,1.0
+confirmation,shape-70001,shapes,1500,2,2,"ToMATo, automatic k",2,1.0
+confirmation,shape-70001,shapes,1500,2,2,"BLURD ToMATo, true k",2,1.0
+confirmation,shape-70001,shapes,1500,2,2,"HDBSCAN, best setting",2,1.0
+confirmation,shape-70002,shapes,1500,2,2,"BLURD ToMATo, automatic k",2,1.0
+confirmation,shape-70002,shapes,1500,2,2,"ToMATo, automatic k",2,0.997333
+confirmation,shape-70002,shapes,1500,2,2,"BLURD ToMATo, true k",2,1.0
+confirmation,shape-70002,shapes,1500,2,2,"HDBSCAN, best setting",2,0.997333
+confirmation,shape-70003,shapes,1500,8,2,"BLURD ToMATo, automatic k",2,1.0
+confirmation,shape-70003,shapes,1500,8,2,"ToMATo, automatic k",2,0.997333
+confirmation,shape-70003,shapes,1500,8,2,"BLURD ToMATo, true k",2,1.0
+confirmation,shape-70003,shapes,1500,8,2,"HDBSCAN, best setting",2,1.0
+confirmation,shape-70004,shapes,1500,8,2,"BLURD ToMATo, automatic k",2,1.0
+confirmation,shape-70004,shapes,1500,8,2,"ToMATo, automatic k",2,0.989355
+confirmation,shape-70004,shapes,1500,8,2,"BLURD ToMATo, true k",2,1.0
+confirmation,shape-70004,shapes,1500,8,2,"HDBSCAN, best setting",2,0.997333
+confirmation,shape-70005,shapes,1500,8,2,"BLURD ToMATo, automatic k",2,0.989355
+confirmation,shape-70005,shapes,1500,8,2,"ToMATo, automatic k",2,0.973493
+confirmation,shape-70005,shapes,1500,8,2,"BLURD ToMATo, true k",2,0.989355
+confirmation,shape-70005,shapes,1500,8,2,"HDBSCAN, best setting",2,0.99467
+confirmation,shape-70006,shapes,1500,32,2,"BLURD ToMATo, automatic k",2,1.0
+confirmation,shape-70006,shapes,1500,32,2,"ToMATo, automatic k",2,0.99467
+confirmation,shape-70006,shapes,1500,32,2,"BLURD ToMATo, true k",2,1.0
+confirmation,shape-70006,shapes,1500,32,2,"HDBSCAN, best setting",2,1.0
+confirmation,shape-70007,shapes,1500,32,2,"BLURD ToMATo, automatic k",2,0.989355
+confirmation,shape-70007,shapes,1500,32,2,"ToMATo, automatic k",3,0.691923
+confirmation,shape-70007,shapes,1500,32,2,"BLURD ToMATo, true k",2,0.989355
+confirmation,shape-70007,shapes,1500,32,2,"HDBSCAN, best setting",2,0.978766
+confirmation,shape-70008,shapes,1500,32,2,"BLURD ToMATo, automatic k",2,0.908784
+confirmation,shape-70008,shapes,1500,32,2,"ToMATo, automatic k",4,0.335235
+confirmation,shape-70008,shapes,1500,32,2,"BLURD ToMATo, true k",2,0.908784
+confirmation,shape-70008,shapes,1500,32,2,"HDBSCAN, best setting",2,0.741723
+confirmation,shape-70009,shapes,1500,64,2,"BLURD ToMATo, automatic k",2,1.0
+confirmation,shape-70009,shapes,1500,64,2,"ToMATo, automatic k",2,1.0
+confirmation,shape-70009,shapes,1500,64,2,"BLURD ToMATo, true k",2,1.0
+confirmation,shape-70009,shapes,1500,64,2,"HDBSCAN, best setting",2,1.0
+confirmation,shape-70010,shapes,1500,64,2,"BLURD ToMATo, automatic k",2,0.973493
+confirmation,shape-70010,shapes,1500,64,2,"ToMATo, automatic k",2,0.705404
+confirmation,shape-70010,shapes,1500,64,2,"BLURD ToMATo, true k",2,0.973493
+confirmation,shape-70010,shapes,1500,64,2,"HDBSCAN, best setting",2,0.903703
+confirmation,shape-70011,shapes,1500,64,2,"BLURD ToMATo, automatic k",2,0.913879
+confirmation,shape-70011,shapes,1500,64,2,"ToMATo, automatic k",2,0.223577
+confirmation,shape-70011,shapes,1500,64,2,"BLURD ToMATo, true k",2,0.913879
+confirmation,shape-70011,shapes,1500,64,2,"HDBSCAN, best setting",3,0.290946
+confirmation,shape-70012,shapes,1500,2,2,"BLURD ToMATo, automatic k",2,0.99467
+confirmation,shape-70012,shapes,1500,2,2,"ToMATo, automatic k",2,0.942155
+confirmation,shape-70012,shapes,1500,2,2,"BLURD ToMATo, true k",2,0.99467
+confirmation,shape-70012,shapes,1500,2,2,"HDBSCAN, best setting",2,0.99467
+confirmation,shape-70013,shapes,1500,2,2,"BLURD ToMATo, automatic k",2,0.99467
+confirmation,shape-70013,shapes,1500,2,2,"ToMATo, automatic k",2,0.973493
+confirmation,shape-70013,shapes,1500,2,2,"BLURD ToMATo, true k",2,0.99467
+confirmation,shape-70013,shapes,1500,2,2,"HDBSCAN, best setting",2,0.99467
+confirmation,shape-70014,shapes,1500,2,2,"BLURD ToMATo, automatic k",2,0.997333
+confirmation,shape-70014,shapes,1500,2,2,"ToMATo, automatic k",3,0.766969
+confirmation,shape-70014,shapes,1500,2,2,"BLURD ToMATo, true k",2,0.997333
+confirmation,shape-70014,shapes,1500,2,2,"HDBSCAN, best setting",2,0.99467
+confirmation,shape-70015,shapes,1500,8,2,"BLURD ToMATo, automatic k",2,0.997333
+confirmation,shape-70015,shapes,1500,8,2,"ToMATo, automatic k",2,0.944747
+confirmation,shape-70015,shapes,1500,8,2,"BLURD ToMATo, true k",2,0.997333
+confirmation,shape-70015,shapes,1500,8,2,"HDBSCAN, best setting",2,0.99467
+confirmation,shape-70016,shapes,1500,8,2,"BLURD ToMATo, automatic k",2,0.99467
+confirmation,shape-70016,shapes,1500,8,2,"ToMATo, automatic k",2,0.055177
+confirmation,shape-70016,shapes,1500,8,2,"BLURD ToMATo, true k",2,0.99467
+confirmation,shape-70016,shapes,1500,8,2,"HDBSCAN, best setting",5,0.714509
+confirmation,shape-70017,shapes,1500,8,2,"BLURD ToMATo, automatic k",4,0.264196
+confirmation,shape-70017,shapes,1500,8,2,"ToMATo, automatic k",2,-4.9e-05
+confirmation,shape-70017,shapes,1500,8,2,"BLURD ToMATo, true k",2,0.21865
+confirmation,shape-70017,shapes,1500,8,2,"HDBSCAN, best setting",9,0.359259
+confirmation,shape-70018,shapes,1500,32,2,"BLURD ToMATo, automatic k",3,0.742062
+confirmation,shape-70018,shapes,1500,32,2,"ToMATo, automatic k",4,0.510034
+confirmation,shape-70018,shapes,1500,32,2,"BLURD ToMATo, true k",2,0.989355
+confirmation,shape-70018,shapes,1500,32,2,"HDBSCAN, best setting",2,0.99467
+confirmation,shape-70019,shapes,1500,32,2,"BLURD ToMATo, automatic k",2,0.965611
+confirmation,shape-70019,shapes,1500,32,2,"ToMATo, automatic k",4,0.021697
+confirmation,shape-70019,shapes,1500,32,2,"BLURD ToMATo, true k",2,0.965611
+confirmation,shape-70019,shapes,1500,32,2,"HDBSCAN, best setting",2,0.026266
+confirmation,shape-70020,shapes,1500,32,2,"BLURD ToMATo, automatic k",2,-0.000319
+confirmation,shape-70020,shapes,1500,32,2,"ToMATo, automatic k",2,0.001154
+confirmation,shape-70020,shapes,1500,32,2,"BLURD ToMATo, true k",2,-0.000319
+confirmation,shape-70020,shapes,1500,32,2,"HDBSCAN, best setting",2,0.00917
+confirmation,shape-70021,shapes,1500,64,2,"BLURD ToMATo, automatic k",2,0.997333
+confirmation,shape-70021,shapes,1500,64,2,"ToMATo, automatic k",2,0.947343
+confirmation,shape-70021,shapes,1500,64,2,"BLURD ToMATo, true k",2,0.997333
+confirmation,shape-70021,shapes,1500,64,2,"HDBSCAN, best setting",2,0.99467
+confirmation,shape-70022,shapes,1500,64,2,"BLURD ToMATo, automatic k",4,0.162473
+confirmation,shape-70022,shapes,1500,64,2,"ToMATo, automatic k",3,0.008802
+confirmation,shape-70022,shapes,1500,64,2,"BLURD ToMATo, true k",2,0.221153
+confirmation,shape-70022,shapes,1500,64,2,"HDBSCAN, best setting",3,0.017713
+confirmation,shape-70023,shapes,1500,64,2,"BLURD ToMATo, automatic k",2,-0.000616
+confirmation,shape-70023,shapes,1500,64,2,"ToMATo, automatic k",2,0.004527
+confirmation,shape-70023,shapes,1500,64,2,"BLURD ToMATo, true k",2,-0.000616
+confirmation,shape-70023,shapes,1500,64,2,"HDBSCAN, best setting",2,0.002323
+confirmation,blob-71000,blobs,6001,16,10,"BLURD ToMATo, automatic k",8,0.690593
+confirmation,blob-71000,blobs,6001,16,10,"ToMATo, automatic k",2,0.118052
+confirmation,blob-71000,blobs,6001,16,10,"BLURD ToMATo, true k",9,0.668188
+confirmation,blob-71000,blobs,6001,16,10,"HDBSCAN, best setting",2,0.009046
+confirmation,blob-71001,blobs,4772,64,9,"BLURD ToMATo, automatic k",9,0.148613
+confirmation,blob-71001,blobs,4772,64,9,"ToMATo, automatic k",1,0.0
+confirmation,blob-71001,blobs,4772,64,9,"BLURD ToMATo, true k",9,0.148613
+confirmation,blob-71001,blobs,4772,64,9,"HDBSCAN, best setting",3,0.020013
+confirmation,blob-71002,blobs,2669,8,4,"BLURD ToMATo, automatic k",4,0.705587
+confirmation,blob-71002,blobs,2669,8,4,"ToMATo, automatic k",2,0.178164
+confirmation,blob-71002,blobs,2669,8,4,"BLURD ToMATo, true k",4,0.705587
+confirmation,blob-71002,blobs,2669,8,4,"HDBSCAN, best setting",3,0.096547
+confirmation,blob-71003,blobs,1880,32,8,"BLURD ToMATo, automatic k",2,0.029113
+confirmation,blob-71003,blobs,1880,32,8,"ToMATo, automatic k",2,0.007472
+confirmation,blob-71003,blobs,1880,32,8,"BLURD ToMATo, true k",5,0.06188
+confirmation,blob-71003,blobs,1880,32,8,"HDBSCAN, best setting",3,0.040291
+confirmation,blob-71004,blobs,3245,16,4,"BLURD ToMATo, automatic k",2,0.092239
+confirmation,blob-71004,blobs,3245,16,4,"ToMATo, automatic k",1,0.0
+confirmation,blob-71004,blobs,3245,16,4,"BLURD ToMATo, true k",4,0.127413
+confirmation,blob-71004,blobs,3245,16,4,"HDBSCAN, best setting",2,0.00315
+confirmation,blob-71005,blobs,2065,64,3,"BLURD ToMATo, automatic k",2,-0.002398
+confirmation,blob-71005,blobs,2065,64,3,"ToMATo, automatic k",2,0.007229
+confirmation,blob-71005,blobs,2065,64,3,"BLURD ToMATo, true k",3,-0.016712
+confirmation,blob-71005,blobs,2065,64,3,"HDBSCAN, best setting",1,0.0
+confirmation,blob-71006,blobs,4733,16,5,"BLURD ToMATo, automatic k",2,0.330379
+confirmation,blob-71006,blobs,4733,16,5,"ToMATo, automatic k",2,0.148124
+confirmation,blob-71006,blobs,4733,16,5,"BLURD ToMATo, true k",5,0.52982
+confirmation,blob-71006,blobs,4733,16,5,"HDBSCAN, best setting",3,0.104216
+confirmation,blob-71007,blobs,5847,4,6,"BLURD ToMATo, automatic k",2,0.100155
+confirmation,blob-71007,blobs,5847,4,6,"ToMATo, automatic k",4,0.528897
+confirmation,blob-71007,blobs,5847,4,6,"BLURD ToMATo, true k",6,0.446612
+confirmation,blob-71007,blobs,5847,4,6,"HDBSCAN, best setting",4,0.100157
+confirmation,blob-71008,blobs,6000,8,5,"BLURD ToMATo, automatic k",2,0.130579
+confirmation,blob-71008,blobs,6000,8,5,"ToMATo, automatic k",2,0.203268
+confirmation,blob-71008,blobs,6000,8,5,"BLURD ToMATo, true k",5,0.703864
+confirmation,blob-71008,blobs,6000,8,5,"HDBSCAN, best setting",2,0.331373
+confirmation,blob-71009,blobs,1674,32,2,"BLURD ToMATo, automatic k",2,1.0
+confirmation,blob-71009,blobs,1674,32,2,"ToMATo, automatic k",2,0.991764
+confirmation,blob-71009,blobs,1674,32,2,"BLURD ToMATo, true k",2,1.0
+confirmation,blob-71009,blobs,1674,32,2,"HDBSCAN, best setting",2,1.0
+confirmation,blob-71010,blobs,5999,8,9,"BLURD ToMATo, automatic k",8,0.901037
+confirmation,blob-71010,blobs,5999,8,9,"ToMATo, automatic k",2,0.065261
+confirmation,blob-71010,blobs,5999,8,9,"BLURD ToMATo, true k",9,0.989876
+confirmation,blob-71010,blobs,5999,8,9,"HDBSCAN, best setting",8,0.900687
+confirmation,blob-71011,blobs,6001,64,10,"BLURD ToMATo, automatic k",5,0.485545
+confirmation,blob-71011,blobs,6001,64,10,"ToMATo, automatic k",2,0.04827
+confirmation,blob-71011,blobs,6001,64,10,"BLURD ToMATo, true k",10,0.521578
+confirmation,blob-71011,blobs,6001,64,10,"HDBSCAN, best setting",2,0.001505
+confirmation,blob-71012,blobs,2414,64,3,"BLURD ToMATo, automatic k",3,1.0
+confirmation,blob-71012,blobs,2414,64,3,"ToMATo, automatic k",3,0.997555
+confirmation,blob-71012,blobs,2414,64,3,"BLURD ToMATo, true k",3,1.0
+confirmation,blob-71012,blobs,2414,64,3,"HDBSCAN, best setting",3,1.0
+confirmation,blob-71013,blobs,3830,8,5,"BLURD ToMATo, automatic k",2,0.249814
+confirmation,blob-71013,blobs,3830,8,5,"ToMATo, automatic k",2,0.285311
+confirmation,blob-71013,blobs,3830,8,5,"BLURD ToMATo, true k",5,0.338158
+confirmation,blob-71013,blobs,3830,8,5,"HDBSCAN, best setting",2,0.304276
+confirmation,blob-71014,blobs,465,8,3,"BLURD ToMATo, automatic k",3,1.0
+confirmation,blob-71014,blobs,465,8,3,"ToMATo, automatic k",2,0.561012
+confirmation,blob-71014,blobs,465,8,3,"BLURD ToMATo, true k",3,1.0
+confirmation,blob-71014,blobs,465,8,3,"HDBSCAN, best setting",2,0.57037
+confirmation,blob-71015,blobs,6000,64,5,"BLURD ToMATo, automatic k",5,0.977617
+confirmation,blob-71015,blobs,6000,64,5,"ToMATo, automatic k",2,0.255763
+confirmation,blob-71015,blobs,6000,64,5,"BLURD ToMATo, true k",5,0.977617
+confirmation,blob-71015,blobs,6000,64,5,"HDBSCAN, best setting",3,0.036493
+confirmation,Test_3_Pollen,real,249,50,11,"BLURD ToMATo, automatic k",2,0.14724
+confirmation,Test_3_Pollen,real,249,50,11,"ToMATo, automatic k",2,0.138881
+confirmation,Test_3_Pollen,real,249,50,11,"BLURD ToMATo, true k",3,0.284198
+confirmation,Test_3_Pollen,real,249,50,11,"HDBSCAN, best setting",8,0.808457
+confirmation,Test_4_Usoskin,real,622,50,4,"BLURD ToMATo, automatic k",3,0.359306
+confirmation,Test_4_Usoskin,real,622,50,4,"ToMATo, automatic k",2,0.056782
+confirmation,Test_4_Usoskin,real,622,50,4,"BLURD ToMATo, true k",4,0.65294
+confirmation,Test_4_Usoskin,real,622,50,4,"HDBSCAN, best setting",2,0.037291
+confirmation,Adam,real,3660,50,8,"BLURD ToMATo, automatic k",6,0.581483
+confirmation,Adam,real,3660,50,8,"ToMATo, automatic k",3,0.199989
+confirmation,Adam,real,3660,50,8,"BLURD ToMATo, true k",8,0.667286
+confirmation,Adam,real,3660,50,8,"HDBSCAN, best setting",2,0.149794
+confirmation,Muraro,real,2122,50,9,"BLURD ToMATo, automatic k",7,0.919878
+confirmation,Muraro,real,2122,50,9,"ToMATo, automatic k",3,0.325029
+confirmation,Muraro,real,2122,50,9,"BLURD ToMATo, true k",9,0.663247
+confirmation,Muraro,real,2122,50,9,"HDBSCAN, best setting",6,0.354522
+confirmation,Quake_10x_Bladder,real,2500,50,4,"BLURD ToMATo, automatic k",2,0.894286
+confirmation,Quake_10x_Bladder,real,2500,50,4,"ToMATo, automatic k",2,0.893295
+confirmation,Quake_10x_Bladder,real,2500,50,4,"BLURD ToMATo, true k",4,0.654096
+confirmation,Quake_10x_Bladder,real,2500,50,4,"HDBSCAN, best setting",4,0.990385
+confirmation,Quake_10x_Limb_Muscle,real,3909,50,6,"BLURD ToMATo, automatic k",2,0.113275
+confirmation,Quake_10x_Limb_Muscle,real,3909,50,6,"ToMATo, automatic k",4,0.794469
+confirmation,Quake_10x_Limb_Muscle,real,3909,50,6,"BLURD ToMATo, true k",6,0.959254
+confirmation,Quake_10x_Limb_Muscle,real,3909,50,6,"HDBSCAN, best setting",8,0.95128
+confirmation,Quake_10x_Spleen,real,9552,50,5,"BLURD ToMATo, automatic k",2,0.160723
+confirmation,Quake_10x_Spleen,real,9552,50,5,"ToMATo, automatic k",4,0.915686
+confirmation,Quake_10x_Spleen,real,9552,50,5,"BLURD ToMATo, true k",5,0.885013
+confirmation,Quake_10x_Spleen,real,9552,50,5,"HDBSCAN, best setting",2,0.804498
+confirmation,Quake_Smart-seq2_Diaphragm,real,870,50,5,"BLURD ToMATo, automatic k",4,0.89632
+confirmation,Quake_Smart-seq2_Diaphragm,real,870,50,5,"ToMATo, automatic k",2,0.22652
+confirmation,Quake_Smart-seq2_Diaphragm,real,870,50,5,"BLURD ToMATo, true k",5,0.63504
+confirmation,Quake_Smart-seq2_Diaphragm,real,870,50,5,"HDBSCAN, best setting",4,0.959262
+confirmation,Quake_Smart-seq2_Limb_Muscle,real,1090,50,6,"BLURD ToMATo, automatic k",5,0.649369
+confirmation,Quake_Smart-seq2_Limb_Muscle,real,1090,50,6,"ToMATo, automatic k",3,0.681294
+confirmation,Quake_Smart-seq2_Limb_Muscle,real,1090,50,6,"BLURD ToMATo, true k",6,0.57637
+confirmation,Quake_Smart-seq2_Limb_Muscle,real,1090,50,6,"HDBSCAN, best setting",6,0.972221
+confirmation,Quake_Smart-seq2_Lung,real,1676,50,11,"BLURD ToMATo, automatic k",14,0.38268
+confirmation,Quake_Smart-seq2_Lung,real,1676,50,11,"ToMATo, automatic k",4,0.833592
+confirmation,Quake_Smart-seq2_Lung,real,1676,50,11,"BLURD ToMATo, true k",11,0.573418
+confirmation,Quake_Smart-seq2_Lung,real,1676,50,11,"HDBSCAN, best setting",4,0.833191
+confirmation,Quake_Smart-seq2_Trachea,real,1350,50,4,"BLURD ToMATo, automatic k",3,0.844935
+confirmation,Quake_Smart-seq2_Trachea,real,1350,50,4,"ToMATo, automatic k",5,0.599193
+confirmation,Quake_Smart-seq2_Trachea,real,1350,50,4,"BLURD ToMATo, true k",4,0.886181
+confirmation,Quake_Smart-seq2_Trachea,real,1350,50,4,"HDBSCAN, best setting",6,0.920447
+confirmation,Romanov,real,2881,50,7,"BLURD ToMATo, automatic k",4,0.292085
+confirmation,Romanov,real,2881,50,7,"ToMATo, automatic k",3,0.416567
+confirmation,Romanov,real,2881,50,7,"BLURD ToMATo, true k",7,0.549981
+confirmation,Romanov,real,2881,50,7,"HDBSCAN, best setting",7,0.619522
+confirmation,Young,real,5685,50,11,"BLURD ToMATo, automatic k",2,0.049955
+confirmation,Young,real,5685,50,11,"ToMATo, automatic k",3,0.057207
+confirmation,Young,real,5685,50,11,"BLURD ToMATo, true k",11,0.480926
+confirmation,Young,real,5685,50,11,"HDBSCAN, best setting",17,0.435178
+confirmation,COIL20,real,1440,50,20,"BLURD ToMATo, automatic k",7,0.171895
+confirmation,COIL20,real,1440,50,20,"ToMATo, automatic k",2,0.010845
+confirmation,COIL20,real,1440,50,20,"BLURD ToMATo, true k",15,0.598597
+confirmation,COIL20,real,1440,50,20,"HDBSCAN, best setting",21,0.779693
+confirmation,large-62000,large,20000,32,2,"BLURD ToMATo, automatic k",2,0.999
+confirmation,large-62000,large,20000,32,2,"ToMATo, automatic k",2,0.993411
+confirmation,large-62000,large,20000,32,2,"BLURD ToMATo, true k",2,0.999
+confirmation,large-62001,large,50000,32,2,"BLURD ToMATo, automatic k",2,0.994488
+confirmation,large-62001,large,50000,32,2,"ToMATo, automatic k",6,0.133091
+confirmation,large-62001,large,50000,32,2,"BLURD ToMATo, true k",2,0.994488
+confirmation,large-62002,large,100000,64,2,"BLURD ToMATo, automatic k",2,0.99924
+confirmation,large-62002,large,100000,64,2,"ToMATo, automatic k",2,0.989746
+confirmation,large-62002,large,100000,64,2,"BLURD ToMATo, true k",2,0.99924
+confirmation,large-62003,large,19999,16,8,"BLURD ToMATo, automatic k",2,0.172769
+confirmation,large-62003,large,19999,16,8,"ToMATo, automatic k",2,0.25957
+confirmation,large-62003,large,19999,16,8,"BLURD ToMATo, true k",8,0.970327
+confirmation,large-62003,large,19999,16,8,"HDBSCAN, best setting",8,0.928187
+confirmation,large-62004,large,50000,16,8,"BLURD ToMATo, automatic k",5,0.567471
+confirmation,large-62004,large,50000,16,8,"ToMATo, automatic k",2,0.214228
+confirmation,large-62004,large,50000,16,8,"BLURD ToMATo, true k",8,0.974284
+confirmation,large-62005,large,100000,32,8,"BLURD ToMATo, automatic k",2,0.06758
+confirmation,large-62005,large,100000,32,8,"ToMATo, automatic k",3,0.179063
+confirmation,large-62005,large,100000,32,8,"BLURD ToMATo, true k",8,0.274885

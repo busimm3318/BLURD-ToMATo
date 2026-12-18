@@ -1,3 +1,5 @@
+import warnings
+
 import numpy as np
 import pytest
 from sklearn.datasets import make_blobs, make_circles, make_moons
@@ -151,3 +153,62 @@ def test_merge_on_a_path_with_two_valleys():
     assert set(lab1) == {0} and list(reps1) == [1]
     lab_auto, _ = merge(z, I)
     assert len(np.unique(lab_auto)) == 2
+
+
+# --------------------------------------------------------------------------------------------- edge cases
+
+def duplicated(n_unique=200, copies=3, d=5, seed=4):
+    base = np.random.default_rng(seed).standard_normal((n_unique, d))
+    return np.repeat(base, copies, axis=0)
+
+
+@pytest.mark.parametrize("method,d", [("kdtree", 3), ("exact", 5), ("nndescent", 5)])
+def test_duplicate_points_never_list_themselves(method, d):
+    X = duplicated(d=d)
+    D, I = knn_graph(X, 10, method=method)
+    n = len(X)
+    assert I.shape == D.shape == (n, 10)
+    assert not np.any(I == np.arange(n)[:, None])
+    assert np.all(np.diff(D, axis=1) >= -1e-6)
+    twins = [set(range(3 * (i // 3), 3 * (i // 3) + 3)) - {i} for i in range(n)]
+    found = np.mean([twins[i] <= set(I[i, :4]) for i in range(n)])
+    assert found > (0.95 if method == "nndescent" else 0.999)        # both duplicates come first, at distance 0
+
+
+def test_clustering_with_duplicate_points():
+    X, y = make_blobs(1500, n_features=8, centers=4, random_state=1)
+    X, y = np.repeat(X, 3, axis=0), np.repeat(y, 3)
+    m = BlurdToMATo(n_clusters=4).fit(X)
+    assert not np.any(m.neighbors_[1] == np.arange(len(X))[:, None])
+    assert ari(y, m.labels_) > 0.99
+
+
+def test_all_points_identical():
+    X = np.ones((50, 4))
+    m = BlurdToMATo(n_clusters=2).fit(X)
+    assert m.radius_ == 0
+    assert np.isfinite(m.blurred_).all() and np.isfinite(m.heights_).all()
+    assert len(np.unique(m.labels_)) <= 2
+
+
+@pytest.mark.parametrize("params", [
+    {"n_clusters": 0}, {"n_clusters": -1}, {"n_clusters": 2.5}, {"n_clusters": True}, {"n_clusters": 101},
+    {"n_neighbors": 1}, {"n_neighbors": 0}, {"n_neighbors": 8.0}, {"n_neighbors": True},
+    {"rounds": -1}, {"rounds": 1.5}, {"rounds": None},
+    {"step": 0}, {"step": -0.5}, {"step": 1.5}, {"step": float("nan")}, {"step": "1"}, {"step": True},
+    {"graph": "ball"}, {"graph": None},
+])
+def test_invalid_parameters_are_rejected(params):
+    X = np.random.default_rng(0).standard_normal((100, 3))
+    with pytest.raises(ValueError):
+        BlurdToMATo(**params).fit(X)
+
+
+def test_numpy_integers_and_boundary_values_are_accepted():
+    X = np.random.default_rng(0).standard_normal((100, 3))
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")              # a 2-NN graph falls into many pieces
+        m = BlurdToMATo(n_clusters=np.int64(2), n_neighbors=np.int32(2), rounds=np.int64(0),
+                        step=np.float32(1.0)).fit(X)
+    assert m.n_neighbors_ == 2 and len(m.labels_) == 100
+    BlurdToMATo(n_clusters=100, step=0.01).fit(X)

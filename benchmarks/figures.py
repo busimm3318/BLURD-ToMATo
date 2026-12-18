@@ -6,6 +6,9 @@
 blur_rings   two rings in 32 dimensions (30 of them noise), clustered by ToMATo and by BLURD ToMATo
 rounds       accuracy and time against the number of blur rounds (benchmarks/results/rounds_sweep.csv)
 methods      accuracy against time for six methods (benchmarks/results/confirmation_methods.csv)
+groups       accuracy of the six methods by data group (the same file)
+time_budget  accuracy reached within a time budget on noisy shapes (confirmation_methods.csv and
+             time_budget_large.csv, from benchmarks/time_budget.py)
 """
 from __future__ import annotations
 
@@ -233,16 +236,138 @@ def fig_methods(t, c):
     return fig
 
 
+# --------------------------------------------------------------------------------------------- figure 4
+
+ORDER = ["BLURD ToMATo", "kNN-smoothing + ToMATo", "spectral", "ToMATo", "HDBSCAN", "k-means"]
+
+
+def fig_groups(t, c):
+    groups = (("shapes", "Shapes (24)"), ("blobs", "Blobs (16)"), ("real", "Real (14)"), ("large", "Large (6)"),
+              (None, "All 60"))
+    fig, axes = plt.subplots(1, 5, figsize=(10.4, 3.3), sharey=True, gridspec_kw={"wspace": 0.12})
+    ypos = np.arange(len(ORDER))[::-1]
+    for ax, (kind, title) in zip(axes, groups):
+        sub = c if kind is None else c[c.kind == kind]
+        g = sub.groupby("method").ari.mean().reindex(ORDER)
+        best = g.max()
+        for yp, (name, v) in zip(ypos, g.items()):
+            me = name == "BLURD ToMATo"
+            ax.barh(yp, max(v, 0), height=0.62, color=t["s1"] if me else t["muted"], linewidth=0)
+            ax.text(max(v, 0) + 0.03, yp, f"{v:.2f}", va="center", fontsize=9.5,
+                    color=t["ink"] if v == best else t["ink2"], fontweight="semibold" if v == best else "normal")
+        ax.set_xlim(0, 1.22)
+        ax.set_xticks([0, 0.5, 1])
+        ax.set_xticklabels(["0", "0.5", "1"])
+        for side in ("top", "right", "left"):
+            ax.spines[side].set_visible(False)
+        ax.spines["bottom"].set_linewidth(0.8)
+        ax.tick_params(length=0, pad=5)
+        ax.xaxis.grid(True, color=t["grid"], linewidth=0.8)
+        ax.set_axisbelow(True)
+        ax.set_title(title, fontsize=11.5, pad=8)
+    axes[0].set_yticks(ypos)
+    axes[0].set_yticklabels(ORDER)
+    for lab in axes[0].get_yticklabels():
+        if lab.get_text() == "BLURD ToMATo":
+            lab.set_color(t["ink"])
+            lab.set_fontweight("semibold")
+    fig.text(0.5, -0.04, "mean ARI over the confirmation sets of each group; the best value in each group is in bold",
+             ha="center", color=t["ink2"], fontsize=10)
+    return fig
+
+
+# --------------------------------------------------------------------------------------------- figure 5
+
+def _curve(df, grid):
+    """{method: mean over data sets of ARI if the run finished within the budget, else 0}."""
+    n_sets = df.data.nunique()
+    out = {}
+    for m, g in df.groupby("method"):
+        done = g[g.finished.astype(bool)]
+        sec, ari = done.sec.to_numpy(float), done.ari.to_numpy(float)
+        out[m] = np.array([ari[sec <= T].sum() / n_sets for T in grid])
+    return out
+
+
+def _end_labels(ax, ys, names, t, strong, top=None):
+    """Labels beyond the right edge, pushed apart downwards from the highest, with leader lines."""
+    from matplotlib.transforms import blended_transform_factory
+
+    tr = blended_transform_factory(ax.transAxes, ax.transData)
+    lo, hi = ax.get_ylim()
+    gap = 0.075 * (hi - lo)
+    order = np.argsort(ys)[::-1]
+    pos = np.array(ys, dtype=float)[order]
+    pos[0] = min(pos[0], hi if top is None else top)
+    for i in range(1, len(pos)):
+        pos[i] = min(pos[i], pos[i - 1] - gap)
+    for k, i in enumerate(order):
+        ax.plot([1.0, 1.035], [ys[i], pos[k]], transform=tr, color=t["axis"], linewidth=0.8, clip_on=False)
+        me = names[i] == strong
+        ax.text(1.045, pos[k], names[i], transform=tr, va="center", fontsize=10 if me else 9.5,
+                color=t["ink"] if me else t["ink2"], fontweight="semibold" if me else "normal")
+
+
+ESTABLISHED = ("ToMATo", "spectral", "HDBSCAN", "k-means")
+
+
+def fig_budget(t, small, large):
+    panels = [("small", small, "1,500 points, 2 to 64 dimensions", "24 confirmation sets of the record")]
+    if large is not None:
+        panels.append(("large", large, "20,000 to 100,000 points, 32 or 64 dimensions",
+                       f"{large.data.nunique()} new sets of the same kind"))
+    fig, axes = plt.subplots(1, len(panels), figsize=(11.2, 4.6), gridspec_kw={"wspace": 0.95})
+    axes = np.atleast_1d(axes)
+    for ax, (key, df, title, note) in zip(axes, panels):
+        done = df[df.finished.astype(bool)]
+        lo, hi = done.sec.min() / 1.6, done.sec.max() * 1.6
+        grid = np.geomspace(lo, hi, 1500)
+        cur = _curve(df, grid)
+        ahead = cur["BLURD ToMATo"] > np.max([cur[m] for m in ESTABLISHED if m in cur], axis=0) + 0.005
+        stays = np.flip(np.logical_and.accumulate(np.flip(ahead)))       # ahead from here to the right edge
+        if stays.any():
+            start = grid[np.argmax(stays)]
+            ax.axvspan(start, hi, color=t["s1"], alpha=0.08, linewidth=0, zorder=0)
+            ax.text(start * 1.1, 1.13, f"from {start:.2g} s: BLURD ToMATo ahead of\nToMATo, spectral, HDBSCAN, k-means",
+                    color=t["ink"], fontsize=9.5, va="top")
+        for m in ORDER[::-1]:
+            if m not in cur:
+                continue
+            me = m == "BLURD ToMATo"
+            ax.plot(grid, cur[m], color=t["s1"] if me else t["muted"], linewidth=LW + (0.4 if me else -0.5),
+                    linestyle=(0, (4, 2.5)) if m == "kNN-smoothing + ToMATo" else "-", zorder=3 if me else 2)
+        names = [m for m in ORDER if m in cur]
+        shown = [("kNN-smoothing → ToMATo\n(other denoiser)" if m == "kNN-smoothing + ToMATo" else m) for m in names]
+        ax.set_ylim(0, 1.15)
+        ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8, 1.0])
+        _end_labels(ax, [cur[m][-1] for m in names], shown, t, "BLURD ToMATo", top=1.04)
+        ax.set_xscale("log")
+        ax.set_xlim(lo, hi)
+        ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:g} s"))
+        ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+        ax.set_xlabel("time allowed per data set (log scale)")
+        ax.set_ylabel("mean ARI within the time")
+        frame(ax, t)
+        ax.xaxis.grid(True, color=t["grid"], linewidth=0.8)
+        ax.set_title(title, fontsize=12.5)
+        subtitle(ax, note + "; an unfinished run scores 0", t)
+    return fig
+
+
 def main():
     warnings.simplefilter("ignore")
     os.makedirs(OUT, exist_ok=True)
     r = rings()
     sweep = pd.read_csv(os.path.join(RESULTS, "rounds_sweep.csv"))
     methods = pd.read_csv(os.path.join(RESULTS, "confirmation_methods.csv"))
+    small = methods[methods.kind == "shapes"].assign(finished=1)
+    path = os.path.join(RESULTS, "time_budget_large.csv")
+    large = pd.read_csv(path) if os.path.exists(path) else None
     for mode, t in THEMES.items():
         style(t)
         for name, fig in (("blur_rings", fig_rings(t, r)), ("rounds", fig_rounds(t, sweep)),
-                          ("methods", fig_methods(t, methods))):
+                          ("methods", fig_methods(t, methods)), ("groups", fig_groups(t, methods)),
+                          ("time_budget", fig_budget(t, small, large))):
             fig.savefig(os.path.join(OUT, f"{name}-{mode}.png"), dpi=200, bbox_inches="tight", pad_inches=0.15)
             plt.close(fig)
     print("written to", OUT)

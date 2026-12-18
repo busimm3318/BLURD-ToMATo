@@ -40,21 +40,61 @@ You need Python 3.10 or newer. The dependencies are NumPy, Numba, SciPy, FAISS (
 tested on Linux and macOS. The first call compiles the Numba kernels, which takes a few seconds; the compiled
 kernels are cached on disk.
 
+FAISS and PyNNDescent are both required, although one run uses at most one of them. They build the graphs of the
+evaluated pipeline: FAISS below 20,000 points, NN-descent from 20,000. With them installed, the package reproduces
+the evaluated results exactly. This is an early release (0.1, alpha), and the API may still change.
+
+## Input
+
+- **Distance.** Neighbours are found by Euclidean distance; there is no `metric` option.
+- **Scale.** Scale features measured in very different units first, for example with scikit-learn's
+  `StandardScaler`. Otherwise the feature with the largest spread decides the neighbours.
+- **Cosine similarity.** L2-normalise the rows first. For unit vectors
+  $`\lVert a - b \rVert^2 = 2 - 2 \cos(a, b)`$, so the neighbours are the same as by cosine similarity.
+- **Duplicates** are allowed, but many exact copies fill the neighbour lists and narrow the neighbourhood. In 2-D
+  data this can split clusters: two moons with every point tripled fell from ARI 1.0 to 0.65. There, cluster the
+  distinct rows (`np.unique(X, axis=0, return_inverse=True)`) and map the labels back.
+- **NaN and infinite values** are rejected.
+
+## Where it fits: a time limit
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/busimm3318/BLURD-ToMATo/main/docs/figures/time_budget-dark.png">
+  <img alt="Mean ARI reached within a time limit per data set on noisy shapes, small and large: BLURD ToMATo passes ToMATo, spectral clustering, HDBSCAN and k-means once the limit is about twice plain ToMATo's time, and stays ahead; it ends at 0.84 on the small sets and 0.997 on the large ones" src="https://raw.githubusercontent.com/busimm3318/BLURD-ToMATo/main/docs/figures/time_budget-light.png">
+</picture>
+
+*Accuracy reached within a time limit per data set, on noisy shapes: two moons or two circles whose extra
+coordinates are Gaussian noise. This is the kind of data BLURD ToMATo does best on in the research record. A run
+that does not finish within the limit scores 0, and HDBSCAN was stopped after 100 s. Left: the 24 shape sets of the
+confirmation. Right: 12 new large sets from `benchmarks/time_budget.py` (descriptive, not pre-registered).*
+
+If each data set must be clustered within a fixed time:
+
+- **Very short limits**, below plain ToMATo's own run time: only k-means and part of the ToMATo runs finish, and
+  k-means cannot separate these shapes (ARI 0.13).
+- **About twice plain ToMATo's time or more:** BLURD ToMATo is the most accurate of the established methods, and it
+  stays ahead at every longer limit. It needed a median 1.7 times ToMATo's time on the large sets (2.4 times on the
+  small ones). On the large sets it reached a mean ARI of 0.997. Given 100 s, the others reached 0.53 (ToMATo), 0.42
+  (spectral clustering), 0.28 (HDBSCAN, unfinished on 6 of 12 sets) and 0.13 (k-means).
+- **The one close rival** is kNN-smoothing → ToMATo, the same pipeline with kNN-smoothing instead of the blur. It is
+  about 15 % faster and slightly less accurate: 0.982 on the large sets, and 0.80 against 0.84 on the small ones. So
+  it leads for limits between about 1.5 and 10 s on the large sets.
+
 ## How it works
 
-| step | what it does | default |
-|---|---|---|
-| 1. graph | m nearest neighbours of every point: a KD-tree up to 3 dimensions, exact FAISS search below 20,000 points, NN-descent (PyNNDescent) from 20,000 points | m = 48 |
-| 2. blur | r = median distance to the (m/2)-th neighbour. In each round, every point moves to the mean of itself and its listed neighbours closer than r: a flat-kernel blurring mean shift on the fixed neighbour lists, stopped early | 2 rounds, full step |
-| 3. regraph | the m-NN graph of the blurred points | |
-| 4. merge | ToMATo on the height log(mean neighbour distance). Points are taken from the densest. Each joins the cluster of its densest neighbour already taken, and clusters that meet merge by persistence. The k most persistent clusters are kept. Without k, the cut is at the largest gap of the persistence values | |
+1. **Graph.** Find the m = 48 nearest neighbours of every point. The search uses a KD-tree up to 3 dimensions, exact
+   FAISS search below 20,000 points, and NN-descent (PyNNDescent) from 20,000 points.
+2. **Blur.** Let r be the median distance to the 24th neighbour. In each of 2 rounds, every point moves to the mean of
+   itself and those of its listed neighbours that are closer than r.
+3. **Regraph.** Find the 48 nearest neighbours again, now among the blurred points.
+4. **Merge.** Run ToMATo on the height log(mean neighbour distance). It keeps the k most persistent clusters, or,
+   without k, cuts at the largest gap of the persistence values.
 
 Why each step is there (from the ablations in the research record):
 
 - **The merge must use the rebuilt graph.** Merging on the first graph failed: its edges between clusters survive
   the blur.
-- **The blur must be short.** More blurring collapses thin shapes. On the six 2-D development shapes, 2 full rounds
-  scored 0.997 ARI, 3 rounds 0.813 and 5 rounds 0.315.
+- **The blur must be short.** More blurring collapses thin shapes (figure below).
 - **A plain flat kernel is enough.** A height-filtered variant was no better (−0.016 ARI). The plain kernel also
   beat kNN-smoothing in the same pipeline (+0.049 ARI, 95 % interval [+0.013, +0.093]).
 
@@ -63,8 +103,7 @@ Why each step is there (from the ablations in the research record):
   <img alt="Mean ARI and time against blur rounds on the 60 confirmation sets: +0.12 from the first round, +0.03 from the second, then a decline; time about 2x plain ToMATo from the first round on" src="https://raw.githubusercontent.com/busimm3318/BLURD-ToMATo/main/docs/figures/rounds-light.png">
 </picture>
 
-*Accuracy and time against the number of blur rounds on the 60 confirmation sets. This sweep was not
-pre-registered.*
+*Accuracy and time against the number of blur rounds on the 60 confirmation sets (not pre-registered).*
 
 - **Accuracy:** the first round adds +0.12 mean ARI and the second +0.03. After that the mean falls, because thin
   shapes collapse, although the large and blob sets keep gaining a little.
@@ -77,25 +116,48 @@ pre-registered.*
 
 - $`x_1, \dots, x_n \in \mathbb{R}^D`$ are the points.
 - $`N(i)`$ holds the indices of the $`m`$ nearest neighbours of point $`i`$ (default $`m = 48`$).
-- $`\hat f`$ is the $`k`$-NN density estimate, the inverse of the mean neighbour distance. The merge depends only on
-  the order of $`\hat f`$ and on differences of $`\log \hat f`$.
 
-Plain ToMATo and BLURD ToMATo side by side, as implemented in this package. Plain ToMATo is `rounds=0`.
+**Shared by both methods: the ToMATo merge** (Chazal et al. 2013). It runs on points $`y_i`$ and a neighbour graph
+$`N'(i)`$. The density estimate is the inverse mean neighbour distance:
 
-| step | ToMATo (Chazal et al. 2013) | BLURD ToMATo |
+```math
+\hat f_i = \Big( \frac{1}{m} \sum_{j \in N'(i)} \lVert y_i - y_j \rVert \Big)^{-1}
+```
+
+Points are taken in decreasing $`\hat f`$. Each point joins the cluster of its densest neighbour that is denser than
+itself, or starts a new cluster if there is none:
+
+```math
+g(i) = \arg\max_{j \in N'(i),\ \hat f_j > \hat f_i} \hat f_j
+```
+
+When point $`i`$ connects two clusters with peaks $`p`$ and $`q`$, $`\hat f_p > \hat f_q`$, the cluster of $`q`$
+merges into that of $`p`$ with persistence
+
+```math
+\pi_q = \log \hat f_q - \log \hat f_i .
+```
+
+The $`k`$ peaks with the largest persistence are kept. The ToMATo paper states this as keeping the peaks with
+$`\pi \ge \tau`$.
+
+**Different: which points and which graph the merge gets.**
+
+| | ToMATo | BLURD ToMATo |
 |---|---|---|
-| 1. graph | $`N(i)`$ on $`x`$ | $`N(i)`$ on $`x`$ |
-| 2. blur | none: $`y_i = x_i`$ | $`r = \mathrm{median}_i \lVert x_i - x_{i,(m/2)} \rVert`$, the median distance to the $`(m/2)`$-th neighbour. With $`x^{(0)} = x`$, for $`t = 0, 1`$: $`S_i^{(t)} = \{i\} \cup \{\, j \in N(i) : \lVert x_i^{(t)} - x_j^{(t)} \rVert < r \,\}`$ and $`x_i^{(t+1)} = \frac{1}{\lvert S_i^{(t)} \rvert} \sum_{j \in S_i^{(t)}} x_j^{(t)}`$. Then $`y_i = x_i^{(2)}`$ |
-| 3. graph for the merge | $`N'(i) = N(i)`$ | $`N'(i)`$ = the $`m`$ nearest neighbours of $`y_i`$, built again |
-| 4. density | $`\hat f_i = \Big( \frac{1}{m} \sum_{j \in N'(i)} \lVert y_i - y_j \rVert \Big)^{-1}`$ | same formula, on the blurred $`y`$ |
-| 5. mode seeking | points in decreasing $`\hat f`$; $`g(i) = \arg\max_{j \in N'(i),\ \hat f_j > \hat f_i} \hat f_j`$; if no such $`j`$, $`i`$ starts a new cluster with peak $`i`$ | same |
-| 6. merge | when $`i`$ touches clusters with peaks $`p`$ and $`q`$, $`\hat f_p > \hat f_q`$, the cluster of $`q`$ merges into that of $`p`$ with persistence $`\pi_q = \log \hat f_q - \log \hat f_i`$ | same |
-| 7. output | the clusters whose peaks have $`\pi \ge \tau`$; here, the $`k`$ peaks with the largest $`\pi`$ | same |
+| points $`y_i`$ | $`x_i`$ | $`x_i^{(2)}`$, the points after two blur rounds |
+| graph $`N'(i)`$ | $`N(i)`$, the input graph | the $`m`$ nearest neighbours of $`y_i`$, built again |
 
-Rows 2 and 3 are the only differences: two blur rounds on the input's own neighbour lists, then a new graph on the
-blurred points. The merge (rows 4–7) is unchanged.
+**The blur** (BLURD ToMATo only). Set $`x^{(0)} = x`$, and let $`r`$ be the median distance to the $`(m/2)`$-th
+neighbour. For $`t = 0, 1`$:
 
-The blur is the blurring mean shift of Cheng (1995) with a flat kernel, restricted three ways:
+```math
+x_i^{(t+1)} = \frac{1}{\lvert S_i^{(t)} \rvert} \sum_{j \in S_i^{(t)}} x_j^{(t)},
+\qquad
+S_i^{(t)} = \{i\} \cup \{\, j \in N(i) : \lVert x_i^{(t)} - x_j^{(t)} \rVert < r \,\}
+```
+
+This is the blurring mean shift of Cheng (1995) with a flat kernel, restricted three ways:
 
 ```math
 \underbrace{x_i^{(t+1)} = \frac{\sum_{j} K\big(\lVert x_i^{(t)} - x_j^{(t)} \rVert\big)\, x_j^{(t)}}{\sum_{j} K\big(\lVert x_i^{(t)} - x_j^{(t)} \rVert\big)}}_{\text{blurring mean shift: all } j,\ \text{until convergence}}
@@ -107,45 +169,43 @@ The blur is the blurring mean shift of Cheng (1995) with a flat kernel, restrict
 - **Kernel:** flat, with radius $`r`$ fixed from the input.
 - **Rounds:** two, instead of running to convergence. Run to convergence, every cluster collapses to a point.
 
-`step` = $`\alpha`$ generalises the update to $`x_i^{(t+1)} = x_i^{(t)} + \alpha\,\big(\text{mean}_{S_i^{(t)}} - x_i^{(t)}\big)`$;
-the default is $`\alpha = 1`$.
+The `step` parameter $`\alpha`$ generalises the update to
+$`x_i^{(t+1)} = x_i^{(t)} + \alpha\,\big(\text{mean}_{S_i^{(t)}} - x_i^{(t)}\big)`$; the default is $`\alpha = 1`$.
 
-## Evaluation
+## Evaluation on 60 data sets of all kinds
 
 All criteria were written down and committed before the confirmation runs. The settings (2 rounds, full step) were
-chosen on 34 separate development sets. The confirmation used 60 sets:
+chosen on 34 separate development sets. Every method except HDBSCAN was given the true number of clusters. The
+results were measured with the research pipeline, which version 0.1.0 reproduces exactly; version 0.1.1 changes the
+mean over the 60 sets from 0.7275 to 0.7271 (see *Origin and credits*).
 
-- the 40 synthetic shape and blob sets were new;
-- the 14 real and 6 large sets had been used in an earlier study of the record, though not to choose these settings.
-  On them, the other methods' results were taken from that study (same data and code).
-
-Every method except HDBSCAN was given the true number of clusters. The table shows mean adjusted Rand index (ARI).
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/busimm3318/BLURD-ToMATo/main/docs/figures/groups-dark.png">
+  <img alt="Mean ARI of six methods in each data group: BLURD ToMATo is best on shapes and overall; k-means is best on blobs; spectral clustering is best on real data; kNN-smoothing is marginally best on the large sets" src="https://raw.githubusercontent.com/busimm3318/BLURD-ToMATo/main/docs/figures/groups-light.png">
+</picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/busimm3318/BLURD-ToMATo/main/docs/figures/methods-dark.png">
   <img alt="Mean ARI against median time per data set for six methods; BLURD ToMATo is the most accurate on all 60 sets, at a small fraction of the time of spectral clustering and HDBSCAN on the large sets" src="https://raw.githubusercontent.com/busimm3318/BLURD-ToMATo/main/docs/figures/methods-light.png">
 </picture>
 
-*The same results as the table below, as accuracy against time.*
+The 60 confirmation sets:
 
-| method | shapes (24) | blobs (16) | real (14) | large (6) | all 60 | median time: small / large sets |
-|---|---|---|---|---|---|---|
-| **BLURD ToMATo** | **0.839** | 0.575 | 0.649 | **0.869** | **0.727** | 0.02–0.13 s / 2.2 s |
-| kNN-smoothing → ToMATo | 0.801 | 0.474 | 0.617 | 0.872 | 0.678 | 0.02–0.10 s / 1.9 s |
-| spectral clustering | 0.515 | 0.690 | **0.805** | 0.796 | 0.657 | 0.03–0.67 s / 20.1 s |
-| ToMATo | 0.675 | 0.397 | 0.577 | 0.644 | 0.575 | 0.01–0.04 s / 1.3 s |
-| HDBSCAN | 0.696 | 0.243 | 0.558 | 0.446 | 0.518 | 0.02–0.22 s / 55.8 s |
-| k-means | 0.127 | **0.695** | 0.617 | 0.557 | 0.436 | 0.01–0.04 s / 1.3 s |
-
-- **Shapes:** two moons or two circles, 1,500 points, in 2, 8, 32 or 64 dimensions. The extra coordinates are
+- **Shapes (24):** two moons or two circles, 1,500 points, in 2, 8, 32 or 64 dimensions. The extra coordinates are
   Gaussian noise with sd 0, 0.1 or 0.2.
-- **Blobs:** scikit-learn blobs (plain, varied, anisotropic) and `make_classification`. They have 465 to 6,001
-  points in 4 to 64 dimensions.
-- **Real:** 13 single-cell RNA-seq sets and the COIL-20 images, reduced by PCA to 50 dimensions.
-- **Large:** shapes and blobs with 20,000 to 100,000 points in 16 to 64 dimensions.
-- **Settings:** spectral clustering used a 10-NN affinity with `cluster_qr`. HDBSCAN got the better of
-  min_cluster_size 5 and n/2k by ARI, with noise points assigned to the nearest cluster. kNN-smoothing → ToMATo is
-  the same pipeline with kNN-smoothing (Wagner et al. 2017) instead of the blur.
+- **Blobs (16):** scikit-learn blobs (plain, varied, anisotropic) and `make_classification`, with 465 to 6,001 points
+  in 4 to 64 dimensions.
+- **Real (14):** 13 single-cell RNA-seq sets and the COIL-20 images, reduced by PCA to 50 dimensions.
+- **Large (6):** shapes and blobs with 20,000 to 100,000 points in 16 to 64 dimensions.
+
+The 40 shape and blob sets were new. The real and large sets had been used in an earlier study of the record,
+though not to choose these settings; on them, the other methods' results come from that study (same data and code).
+
+Methods:
+
+- **Spectral clustering:** a 10-NN affinity with `cluster_qr`.
+- **HDBSCAN:** the better of min_cluster_size 5 and n/2k by ARI, with noise points assigned to the nearest cluster.
+- **kNN-smoothing → ToMATo:** the same pipeline with kNN-smoothing (Wagner et al. 2017) instead of the blur.
 
 Pre-registered results (paired differences in mean ARI over the 60 sets, 95 % bootstrap intervals):
 
@@ -166,7 +226,7 @@ that carry no cluster structure. It also suits large sets where spectral cluster
 
 - On heavily overlapping Gaussian blobs, k-means is better. On 100,000 points in 32 dimensions, BLURD ToMATo scored
   0.275 and k-means 0.867.
-- On the blob and real sets above, spectral clustering was more accurate.
+- On the blob and real sets, spectral clustering and k-means were more accurate.
 
 **Choosing k.** Give `n_clusters` when you know it; the evaluation above always did. Without it, the cut is at the
 largest gap of the persistence values. That found the true k in 52 of the 94 research sets: the 34 development sets
@@ -175,33 +235,54 @@ plus the 60 confirmation sets. `persistence_` holds the diagram if you want to c
 To run a one-minute check on synthetic data, install `blurd-tomato[bench]` and run
 `python benchmarks/benchmark.py` from a clone of this repository.
 
+## Limits of the evaluation
+
+- **The true number of clusters was given** to every method except HDBSCAN. Without it, on the 89 research sets below 20,000 points
+  (`benchmarks/unknown_k.py`, not pre-registered):
+  - BLURD ToMATo with its automatic k reached a mean ARI of 0.675, against 0.737 with the true k.
+  - HDBSCAN, given the best of four settings by looking at the true labels, reached 0.631. The difference, +0.045
+    [−0.027, +0.118], is not clear.
+  - BLURD ToMATo was ahead on shapes (0.82 against 0.75) and blobs (0.54 against 0.36), and behind on the real sets
+    (0.48 against 0.67).
+  - Each found the true k in about half of the sets: 49 and 50 of 89.
+- **The synthetic data come from the same families.** Development and confirmation used the same generators (moons,
+  circles, scikit-learn blobs), with new seeds and settings but no new families. The real data are 14 sets, 13 of
+  them single-cell RNA-seq. Other kinds of data are untested.
+- **The tuning was not equal.** BLURD ToMATo's two settings (rounds, step) were chosen on the development sets.
+  Spectral clustering and k-means ran with fixed common settings. HDBSCAN got the better of two settings by ARI, a
+  choice in its favour.
+- **Some results were reused.** On the 14 real and 6 large sets, the other methods' results come from an earlier
+  study of the record (same data and code), and these 20 sets had been seen before.
+- **Times depend on the machine.** They are wall-clock times in a cloud container; the time-limit benchmark used 4
+  cores.
+
 ## API
 
 ```python
 BlurdToMATo(n_clusters=None, n_neighbors=48, rounds=2, step=1.0, graph="auto")
 ```
 
-| parameter | meaning |
-|---|---|
-| `n_clusters` | number of clusters. `None` uses the largest-gap rule. Each separate piece of the neighbour graph stays its own cluster, so you get more than k when the graph has more than k pieces (with a warning). |
-| `n_neighbors` | size m of the neighbour lists. It is clipped to n − 1. |
-| `rounds` | blurring rounds. `0` gives plain ToMATo on the m-NN graph. |
-| `step` | share of the way to the neighbour mean moved per round. |
-| `graph` | `"auto"`, `"kdtree"`, `"exact"` or `"nndescent"`. |
+**Parameters.**
 
-After `fit(X)`:
+- `n_clusters`: number of clusters. `None` uses the largest-gap rule. Each separate piece of the neighbour graph
+  stays its own cluster, so you get more than k clusters when the graph has more than k pieces (with a warning).
+- `n_neighbors`: size m of the neighbour lists, clipped to n − 1.
+- `rounds`: blur rounds. `0` gives plain ToMATo on the m-NN graph.
+- `step`: the share of the way to the neighbour mean moved in each round.
+- `graph`: `"auto"`, `"kdtree"`, `"exact"` or `"nndescent"`.
 
-| attribute | contents |
-|---|---|
-| `labels_` | cluster labels 0 … K−1 |
-| `representatives_` | each cluster's densest point |
-| `blurred_` | the moved points |
-| `heights_` | the log mean neighbour distance after the blur; low means dense |
-| `persistence_` | rows of (height, persistence) for each local minimum, most persistent first. `inf` marks the deepest minimum of each separate piece. |
-| `n_pieces_` | number of connected components of the graph |
-| `radius_` | the blur radius r |
-| `neighbors_` | the (distances, indices) of the rebuilt graph |
-| `n_neighbors_`, `graph_` | the values actually used |
+**Attributes after `fit(X)`.**
+
+- `labels_`: cluster labels 0 … K−1.
+- `representatives_`: the index of each cluster's densest point.
+- `blurred_`: the moved points.
+- `heights_`: the log mean neighbour distance after the blur; low means dense.
+- `persistence_`: one row (height, persistence) per local minimum, most persistent first. `inf` marks the deepest
+  minimum of each separate piece of the graph.
+- `n_pieces_`: the number of connected components of the graph.
+- `radius_`: the blur radius r.
+- `neighbors_`: the (distances, indices) of the rebuilt graph.
+- `n_neighbors_`, `graph_`: the values actually used.
 
 `blurd_tomato(X, n_clusters=None, **kwargs)` returns the labels directly. The building blocks `knn_graph`, `blur`,
 `merge` and `reference_radius` are exported too.
@@ -211,11 +292,16 @@ After `fit(X)`:
 BLURD ToMATo came out of the LiftClust research project. The full record keeps every pre-registration, deviation
 and failed prediction. It is in [`docs/results.md` at commit
 `e8abbd5`](https://github.com/busimm3318/BLURD-ToMATo/blob/e8abbd5/docs/results.md), sections 16.7–16.10. The
-package reproduces that pipeline (`experiments/fast_plain.py`, 2 rounds, full step) label for label on all 94 sets
-of the record.
+package reproduces that pipeline (`experiments/fast_plain.py`, 2 rounds, full step): version 0.1.0 label for label
+on all 94 sets of the record.
+
+Version 0.1.1 fixes a bug that the research pipeline had too: a point could be listed as its own neighbour when
+points coincide, which the blur can cause in 2-D data. The fix changes the labels on 18 of the 94 sets, mostly
+slightly; the mean ARI over the 60 confirmation sets moves from 0.7275 to 0.7271. On one 2-D development set, two
+density peaks with almost equal persistence (1.01 and 0.98) swap places, and its ARI falls from 0.99 to 0.01.
 
 The figures are drawn by `benchmarks/figures.py` from the CSV files in `benchmarks/results/`. The blur-round sweep is
-`benchmarks/rounds_sweep.py`.
+`benchmarks/rounds_sweep.py`, and the time-limit benchmark on large data is `benchmarks/time_budget.py`.
 
 None of LiftClust's own mechanisms survived. BLURD ToMATo combines known parts, and its contribution is that
 combination and its evaluation:

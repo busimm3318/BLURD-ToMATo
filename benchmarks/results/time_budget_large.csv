@@ -1,0 +1,73 @@
+data,shape,n,d,method,finished,ari,sec
+moons-32d-20k,moons,20000,32,BLURD ToMATo,1,0.9986,1.8824
+moons-32d-20k,moons,20000,32,ToMATo,1,0.996802,0.786
+moons-32d-20k,moons,20000,32,kNN-smoothing + ToMATo,1,0.998201,1.2413
+moons-32d-20k,moons,20000,32,k-means,1,0.254382,1.2612
+moons-32d-20k,moons,20000,32,spectral,1,0.998401,1.8192
+moons-32d-20k,moons,20000,32,HDBSCAN,1,0.997002,9.9023
+circles-32d-20k,circles,20000,32,BLURD ToMATo,1,0.995804,1.2214
+circles-32d-20k,circles,20000,32,ToMATo,1,0.028209,0.7765
+circles-32d-20k,circles,20000,32,kNN-smoothing + ToMATo,1,0.98208,1.0964
+circles-32d-20k,circles,20000,32,k-means,1,-4.4e-05,1.0012
+circles-32d-20k,circles,20000,32,spectral,1,-4e-05,1.725
+circles-32d-20k,circles,20000,32,HDBSCAN,1,0.464818,11.0861
+moons-64d-20k,moons,20000,64,BLURD ToMATo,1,0.9988,1.3876
+moons-64d-20k,moons,20000,64,ToMATo,1,0.984063,0.7594
+moons-64d-20k,moons,20000,64,kNN-smoothing + ToMATo,1,0.995006,1.1837
+moons-64d-20k,moons,20000,64,k-means,1,0.247867,1.3327
+moons-64d-20k,moons,20000,64,spectral,1,0.995605,2.2654
+moons-64d-20k,moons,20000,64,HDBSCAN,1,0.735408,24.5785
+circles-64d-20k,circles,20000,64,BLURD ToMATo,1,0.994807,1.2924
+circles-64d-20k,circles,20000,64,ToMATo,1,0.040867,0.7587
+circles-64d-20k,circles,20000,64,kNN-smoothing + ToMATo,1,0.947894,1.1896
+circles-64d-20k,circles,20000,64,k-means,1,-4.9e-05,1.2606
+circles-64d-20k,circles,20000,64,spectral,1,-3.4e-05,2.1387
+circles-64d-20k,circles,20000,64,HDBSCAN,1,0.170182,29.2828
+moons-32d-50k,moons,50000,32,BLURD ToMATo,1,0.99952,3.025
+moons-32d-50k,moons,50000,32,ToMATo,1,0.995285,1.732
+moons-32d-50k,moons,50000,32,kNN-smoothing + ToMATo,1,0.99888,2.6844
+moons-32d-50k,moons,50000,32,k-means,1,0.254687,1.2168
+moons-32d-50k,moons,50000,32,spectral,1,0.003326,9.7288
+moons-32d-50k,moons,50000,32,HDBSCAN,1,0.997921,68.1023
+circles-32d-50k,circles,50000,32,BLURD ToMATo,1,0.996004,3.8939
+circles-32d-50k,circles,50000,32,ToMATo,1,0.022856,1.9287
+circles-32d-50k,circles,50000,32,kNN-smoothing + ToMATo,1,0.980575,2.814
+circles-32d-50k,circles,50000,32,k-means,1,-2e-05,1.0187
+circles-32d-50k,circles,50000,32,spectral,1,0.010532,9.9819
+circles-32d-50k,circles,50000,32,HDBSCAN,1,8e-06,79.7649
+moons-64d-50k,moons,50000,64,BLURD ToMATo,1,0.99904,5.1124
+moons-64d-50k,moons,50000,64,ToMATo,1,0.978674,2.6063
+moons-64d-50k,moons,50000,64,kNN-smoothing + ToMATo,1,0.99377,3.6883
+moons-64d-50k,moons,50000,64,k-means,1,0.258049,1.465
+moons-64d-50k,moons,50000,64,spectral,1,0.996004,12.9022
+moons-64d-50k,moons,50000,64,HDBSCAN,0,,
+circles-64d-50k,circles,50000,64,BLURD ToMATo,1,0.995365,3.3201
+circles-64d-50k,circles,50000,64,ToMATo,1,0.003573,1.8699
+circles-64d-50k,circles,50000,64,kNN-smoothing + ToMATo,1,0.951951,2.8946
+circles-64d-50k,circles,50000,64,k-means,1,-1.2e-05,1.2906
+circles-64d-50k,circles,50000,64,spectral,1,-2e-06,12.7214
+circles-64d-50k,circles,50000,64,HDBSCAN,0,,
+moons-32d-100k,moons,100000,32,BLURD ToMATo,1,0.99904,6.6848
+moons-32d-100k,moons,100000,32,ToMATo,1,0.995405,4.05
+moons-32d-100k,moons,100000,32,kNN-smoothing + ToMATo,1,0.998321,5.8677
+moons-32d-100k,moons,100000,32,k-means,1,0.251796,1.3464
+moons-32d-100k,moons,100000,32,spectral,1,0.99872,38.2049
+moons-32d-100k,moons,100000,32,HDBSCAN,0,,
+circles-32d-100k,circles,100000,32,BLURD ToMATo,1,0.994647,8.3484
+circles-32d-100k,circles,100000,32,ToMATo,1,0.18548,4.9604
+circles-32d-100k,circles,100000,32,kNN-smoothing + ToMATo,1,0.980694,6.9156
+circles-32d-100k,circles,100000,32,k-means,1,-1e-05,1.265
+circles-32d-100k,circles,100000,32,spectral,1,0.00138,39.8532
+circles-32d-100k,circles,100000,32,HDBSCAN,0,,
+moons-64d-100k,moons,100000,64,BLURD ToMATo,1,0.99904,10.4607
+moons-64d-100k,moons,100000,64,ToMATo,1,0.9874,6.2331
+moons-64d-100k,moons,100000,64,kNN-smoothing + ToMATo,1,0.996044,8.6334
+moons-64d-100k,moons,100000,64,k-means,1,0.25692,1.5673
+moons-64d-100k,moons,100000,64,spectral,1,0.996363,57.4823
+moons-64d-100k,moons,100000,64,HDBSCAN,0,,
+circles-64d-100k,circles,100000,64,BLURD ToMATo,1,0.995086,7.4111
+circles-64d-100k,circles,100000,64,ToMATo,1,0.090114,4.5419
+circles-64d-100k,circles,100000,64,kNN-smoothing + ToMATo,1,0.95707,6.5462
+circles-64d-100k,circles,100000,64,k-means,1,-9e-06,1.4869
+circles-64d-100k,circles,100000,64,spectral,1,-5e-06,47.8985
+circles-64d-100k,circles,100000,64,HDBSCAN,0,,

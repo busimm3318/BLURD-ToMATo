@@ -83,7 +83,7 @@ macOS에서 시험했다. 첫 호출 때 Numba 커널을 컴파일하느라 몇 
 | 단계 | ToMATo (Chazal 외 2013) | BLURD ToMATo |
 |---|---|---|
 | 1. 그래프 | $`x`$ 위의 $`N(i)`$ | $`x`$ 위의 $`N(i)`$ |
-| 2. 흐리기 | 없음: $`y_i = x_i`$ | $`r = \operatorname{median}_i \lVert x_i - x_{i,(m/2)} \rVert`$, 곧 $`(m/2)`$번째 이웃까지 거리의 중앙값. $`x^{(0)} = x`$로 두고 $`t = 0, 1`$에 대해 $`S_i^{(t)} = \{i\} \cup \{\, j \in N(i) : \lVert x_i^{(t)} - x_j^{(t)} \rVert < r \,\}`$, $`x_i^{(t+1)} = \frac{1}{\lvert S_i^{(t)} \rvert} \sum_{j \in S_i^{(t)}} x_j^{(t)}`$. 그 뒤 $`y_i = x_i^{(2)}`$ |
+| 2. 흐리기 | 없음: $`y_i = x_i`$ | $`r = \mathrm{median}_i \lVert x_i - x_{i,(m/2)} \rVert`$, 곧 $`(m/2)`$번째 이웃까지 거리의 중앙값. $`x^{(0)} = x`$로 두고 $`t = 0, 1`$에 대해 $`S_i^{(t)} = \{i\} \cup \{\, j \in N(i) : \lVert x_i^{(t)} - x_j^{(t)} \rVert < r \,\}`$, $`x_i^{(t+1)} = \frac{1}{\lvert S_i^{(t)} \rvert} \sum_{j \in S_i^{(t)}} x_j^{(t)}`$. 그 뒤 $`y_i = x_i^{(2)}`$ |
 | 3. 병합용 그래프 | $`N'(i) = N(i)`$ | $`N'(i)`$ = $`y_i`$의 $`m`$-최근접 이웃. 새로 만든다 |
 | 4. 밀도 | $`\hat f_i = \Big( \frac{1}{m} \sum_{j \in N'(i)} \lVert y_i - y_j \rVert \Big)^{-1}`$ | 같은 식을 흐린 $`y`$ 위에서 |
 | 5. 봉우리 찾기 | $`\hat f`$가 큰 점부터 차례로 넣는다. $`g(i) = \arg\max_{j \in N'(i),\ \hat f_j > \hat f_i} \hat f_j`$. 그런 $`j`$가 없으면 $`i`$가 새 군집의 봉우리가 된다 | 같음 |

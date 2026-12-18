@@ -85,7 +85,7 @@ Plain ToMATo and BLURD ToMATo side by side, as implemented in this package. Plai
 | step | ToMATo (Chazal et al. 2013) | BLURD ToMATo |
 |---|---|---|
 | 1. graph | $`N(i)`$ on $`x`$ | $`N(i)`$ on $`x`$ |
-| 2. blur | none: $`y_i = x_i`$ | $`r = \operatorname{median}_i \lVert x_i - x_{i,(m/2)} \rVert`$, the median distance to the $`(m/2)`$-th neighbour. With $`x^{(0)} = x`$, for $`t = 0, 1`$: $`S_i^{(t)} = \{i\} \cup \{\, j \in N(i) : \lVert x_i^{(t)} - x_j^{(t)} \rVert < r \,\}`$ and $`x_i^{(t+1)} = \frac{1}{\lvert S_i^{(t)} \rvert} \sum_{j \in S_i^{(t)}} x_j^{(t)}`$. Then $`y_i = x_i^{(2)}`$ |
+| 2. blur | none: $`y_i = x_i`$ | $`r = \mathrm{median}_i \lVert x_i - x_{i,(m/2)} \rVert`$, the median distance to the $`(m/2)`$-th neighbour. With $`x^{(0)} = x`$, for $`t = 0, 1`$: $`S_i^{(t)} = \{i\} \cup \{\, j \in N(i) : \lVert x_i^{(t)} - x_j^{(t)} \rVert < r \,\}`$ and $`x_i^{(t+1)} = \frac{1}{\lvert S_i^{(t)} \rvert} \sum_{j \in S_i^{(t)}} x_j^{(t)}`$. Then $`y_i = x_i^{(2)}`$ |
 | 3. graph for the merge | $`N'(i) = N(i)`$ | $`N'(i)`$ = the $`m`$ nearest neighbours of $`y_i`$, built again |
 | 4. density | $`\hat f_i = \Big( \frac{1}{m} \sum_{j \in N'(i)} \lVert y_i - y_j \rVert \Big)^{-1}`$ | same formula, on the blurred $`y`$ |
 | 5. mode seeking | points in decreasing $`\hat f`$; $`g(i) = \arg\max_{j \in N'(i),\ \hat f_j > \hat f_i} \hat f_j`$; if no such $`j`$, $`i`$ starts a new cluster with peak $`i`$ | same |

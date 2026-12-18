@@ -1,0 +1,252 @@
+"""The README figures, in a light and a dark version each.
+
+    pip install "blurd-tomato[bench]" pandas matplotlib
+    python -m benchmarks.figures            # writes docs/figures/*.png
+
+blur_rings   two rings in 32 dimensions (30 of them noise), clustered by ToMATo and by BLURD ToMATo
+rounds       accuracy and time against the number of blur rounds (benchmarks/results/rounds_sweep.csv)
+methods      accuracy against time for six methods (benchmarks/results/confirmation_methods.csv)
+"""
+from __future__ import annotations
+
+import os
+import warnings
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from matplotlib import font_manager
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+RESULTS = os.path.join(HERE, "results")
+OUT = os.path.join(os.path.dirname(HERE), "docs", "figures")
+
+# chart surfaces are GitHub's page colours; series and ink steps from the validated reference palette
+THEMES = {
+    "light": {"surface": "#ffffff", "ink": "#191919", "ink2": "#666666", "grid": "#e7e7e7", "axis": "#c2c2c2",
+                  "s1": "#257de0", "s2": "#f47230", "muted": "#b8b8b8"},
+    "dark": {"surface": "#0d1117", "ink": "#efefef", "ink2": "#9c9c9c", "grid": "#262b33", "axis": "#474747",
+                 "s1": "#338ced", "s2": "#e76624", "muted": "#5a5f66"},
+}
+LW = 1.7          # about 2 px at README width
+MS = 6.8          # marker diameter, about 8 px
+RING = 1.7        # surface ring around markers
+
+
+def style(t):
+    family = "Inter" if any(f.name == "Inter" for f in font_manager.fontManager.ttflist) else "DejaVu Sans"
+    plt.rcParams.update({
+        "font.family": family, "font.size": 11, "axes.titlesize": 13, "axes.titleweight": "semibold",
+        "axes.titlelocation": "left", "axes.titlepad": 22, "text.color": t["ink"], "axes.labelcolor": t["ink2"],
+        "xtick.color": t["ink2"], "ytick.color": t["ink2"], "axes.edgecolor": t["axis"],
+        "figure.facecolor": t["surface"], "axes.facecolor": t["surface"], "savefig.facecolor": t["surface"],
+        "axes.grid": False, "legend.frameon": False, "legend.labelcolor": t["ink2"],
+    })
+
+
+def subtitle(ax, text, t):
+    ax.text(0, 1.02, text, transform=ax.transAxes, ha="left", va="bottom", color=t["ink2"], fontsize=10.5)
+
+
+def frame(ax, t, grid_y=True):
+    for s in ("top", "right"):
+        ax.spines[s].set_visible(False)
+    for s in ("left", "bottom"):
+        ax.spines[s].set_linewidth(0.8)
+    if grid_y:
+        ax.yaxis.grid(True, color=t["grid"], linewidth=0.8)
+        ax.set_axisbelow(True)
+    ax.tick_params(length=0, pad=6)
+
+
+def bare(ax):
+    ax.set_xticks([])
+    ax.set_yticks([])
+    for s in ax.spines.values():
+        s.set_visible(False)
+
+
+# --------------------------------------------------------------------------------------------- figure 1
+
+def rings():
+    from sklearn.datasets import make_circles
+    from sklearn.metrics import adjusted_rand_score
+
+    from blurd_tomato import BlurdToMATo
+
+    X, y = make_circles(1500, noise=0.05, factor=0.5, random_state=0)
+    X = np.hstack([X, 0.1 * np.random.default_rng(0).standard_normal((1500, 30))])
+    plain = BlurdToMATo(n_clusters=2, rounds=0).fit(X)
+    blurd = BlurdToMATo(n_clusters=2).fit(X)
+    purity = {name: (y[m.neighbors_[1]] == y[:, None]).mean() for name, m in (("in", plain), ("out", blurd))}
+    return {"X": X, "Y": blurd.blurred_, "lab0": plain.labels_, "lab1": blurd.labels_,
+                "ari0": adjusted_rand_score(y, plain.labels_), "ari1": adjusted_rand_score(y, blurd.labels_),
+                "sd0": X[:, 2:].std(), "sd1": blurd.blurred_[:, 2:].std(), "purity": purity}
+
+
+def fig_rings(t, r):
+    fig, axes = plt.subplots(1, 3, figsize=(10, 3.9), gridspec_kw={"wspace": 0.18})
+    lim = 1.3
+    for ax, P, lab, title, sub in (
+            (axes[0], r["X"], r["lab0"], "ToMATo", f"input, coordinates 1–2 of 32   ARI {r['ari0']:.2f}"),
+            (axes[1], r["Y"], r["lab1"], "BLURD ToMATo", f"after 2 blur rounds   ARI {r['ari1']:.2f}")):
+        for c, col in ((0, t["s1"]), (1, t["s2"])):
+            m = lab == c
+            ax.scatter(P[m, 0], P[m, 1], s=3.5, color=col, linewidths=0, label=f"cluster {c + 1}")
+        ax.set_xlim(-lim, lim)
+        ax.set_ylim(-lim, lim)
+        ax.set_aspect("equal")
+        bare(ax)
+        ax.set_title(title)
+        subtitle(ax, sub, t)
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(0.36, 0.06), ncol=2, handletextpad=0.2,
+               columnspacing=1.2, markerscale=3, fontsize=10)
+
+    ax = axes[2]
+    ax.scatter(r["X"][:, 2], r["X"][:, 3], s=3.5, color=t["muted"], linewidths=0, label="input")
+    ax.scatter(r["Y"][:, 2], r["Y"][:, 3], s=3.5, color=t["s1"], linewidths=0, label="after 2 rounds")
+    ax.set_xlim(-0.42, 0.42)
+    ax.set_ylim(-0.42, 0.42)
+    ax.set_aspect("equal")
+    bare(ax)
+    ax.set_title("Two of the 30 noise coordinates")
+    subtitle(ax, f"spread {r['sd0']:.3f} → {r['sd1']:.3f}", t)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, -0.1), ncol=2, handletextpad=0.2, columnspacing=1.2,
+              markerscale=3, fontsize=10)
+    fig.text(0.5, 0.0, "Share of the 48 graph neighbours that lie on the same ring: "
+             f"{r['purity']['in']:.1%} in the input graph, {r['purity']['out']:.1%} in the rebuilt graph",
+             ha="center", color=t["ink2"], fontsize=10.5)
+    return fig
+
+
+# --------------------------------------------------------------------------------------------- figure 2
+
+def end_labels(ax, x_end, ys, names, t, x_text, gap):
+    """Labels at the right end, pushed apart by at least gap, each with a leader line to its line end."""
+    order = np.argsort(ys)
+    pos = np.array(ys, dtype=float)[order]
+    for i in range(1, len(pos)):
+        pos[i] = max(pos[i], pos[i - 1] + gap)
+    pos -= max(0.0, (pos.mean() - np.mean(np.array(ys)[order])))
+    for k, i in enumerate(order):
+        y0, y1 = ys[i], pos[k]
+        ax.plot([x_end + 0.12, x_text - 0.08], [y0, y1], color=t["axis"], linewidth=0.8, clip_on=False)
+        ax.text(x_text, y1, names[i], va="center", ha="left", color=t["ink2"], fontsize=10, clip_on=False)
+
+
+def fig_rounds(t, d):
+    d = d[d.part == "confirmation"].copy()
+    base = d[d.rounds == 0].set_index("data").sec
+    d["ratio"] = d.sec / d.data.map(base)
+    R = np.array(sorted(d.rounds.unique()))
+    allm = d.groupby("rounds").ari.mean().reindex(R)
+    kinds = d.groupby(["kind", "rounds"]).ari.mean().unstack()
+    time = d.groupby("rounds").ratio.median().reindex(R)
+    wide = d.pivot(index="data", columns="rounds", values="sec")
+    per_round = float(np.median((wide[R[-1]] - wide[1]) / (R[-1] - 1) / wide[0]))
+
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(10.4, 4.1), gridspec_kw={"width_ratios": [1.35, 1], "wspace": 0.62})
+    names = {"shapes": "shapes (24)", "blobs": "blobs (16)", "real": "real (14)", "large": "large (6)"}
+    for kind in ("shapes", "blobs", "real", "large"):
+        a1.plot(R, kinds.loc[kind].reindex(R), color=t["muted"], linewidth=1.2, solid_capstyle="round")
+    a1.axvline(2, color=t["ink2"], linewidth=1.2, linestyle=(0, (5, 3.5)), zorder=1)
+    a1.text(2.12, 0.985, "default: 2 rounds", color=t["ink2"], fontsize=10, va="top")
+    a1.plot(R, allm, color=t["s1"], linewidth=LW, marker="o", markersize=MS, markeredgecolor=t["surface"],
+            markeredgewidth=RING, solid_capstyle="round", zorder=3)
+    g1, g2 = allm[1] - allm[0], allm[2] - allm[1]
+    a1.annotate(f"+{g1:.2f}", (0.5, (allm[0] + allm[1]) / 2), xytext=(6, -12), textcoords="offset points",
+                color=t["ink"], fontsize=10.5, fontweight="semibold")
+    a1.annotate(f"+{g2:.2f}", (1.5, (allm[1] + allm[2]) / 2), xytext=(-2, -15), textcoords="offset points",
+                color=t["ink"], fontsize=10.5, fontweight="semibold")
+    ys = [kinds.loc[k].reindex(R).iloc[-1] for k in names] + [allm.iloc[-1]]
+    end_labels(a1, R[-1], ys, list(names.values()) + ["all 60 sets"], t, R[-1] + 0.55, 0.05)
+    a1.set_xticks(R)
+    a1.set_xlim(-0.3, R[-1] + 0.3)
+    a1.set_ylim(0.3, 1.0)
+    a1.set_xlabel("blur rounds (0 = plain ToMATo)")
+    a1.set_ylabel("mean ARI")
+    frame(a1, t)
+    a1.set_title("Accuracy")
+    subtitle(a1, "60 confirmation sets; the first round gives most of the gain", t)
+
+    a2.axhline(1, color=t["axis"], linewidth=0.8)
+    a2.plot(R, time, color=t["s1"], linewidth=LW, marker="o", markersize=MS, markeredgecolor=t["surface"],
+            markeredgewidth=RING, solid_capstyle="round", zorder=3)
+    a2.text(1.25, 1.5, "first round:\nblur + a rebuilt graph", color=t["ink"], fontsize=10, va="center")
+    a2.text(2.2, 2.52, f"each further round:\n+{per_round:.1%} of ToMATo's time", color=t["ink2"], fontsize=10,
+            va="top")
+    a2.set_xticks(R)
+    a2.set_xlim(-0.3, R[-1] + 0.3)
+    a2.set_ylim(0, 2.6)
+    a2.set_yticks([0, 0.5, 1, 1.5, 2, 2.5])
+    a2.set_yticklabels(["0", "0.5×", "1×", "1.5×", "2×", "2.5×"])
+    a2.set_xlabel("blur rounds")
+    a2.set_ylabel("time, × plain ToMATo (median)")
+    frame(a2, t)
+    a2.set_title("Time")
+    subtitle(a2, "the cost is the second graph, not the rounds", t)
+    return fig
+
+
+# --------------------------------------------------------------------------------------------- figure 3
+
+LABEL_OFFSETS = {   # (dx, dy) in points, per panel, to keep the direct labels clear of each other
+    "all": {"BLURD ToMATo": (9, 4), "kNN-smoothing + ToMATo": (-9, 0), "spectral": (9, -6),
+            "ToMATo": (9, -2), "HDBSCAN": (-10, -12), "k-means": (9, -2)},
+    "large": {"BLURD ToMATo": (9, 8), "kNN-smoothing + ToMATo": (-4, -24), "spectral": (-10, -12),
+              "ToMATo": (9, -2), "HDBSCAN": (-10, 8), "k-means": (9, -2)},
+}
+LEFT = {"all": {"kNN-smoothing + ToMATo", "HDBSCAN"}, "large": {"spectral", "HDBSCAN"}}
+CENTRE = {"all": set(), "large": {"kNN-smoothing + ToMATo"}}
+
+
+def fig_methods(t, c):
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4.0), gridspec_kw={"wspace": 0.3})
+    panels = (("all", c, "All 60 confirmation sets", "1,500 to 100,000 points"),
+              ("large", c[c.kind == "large"], "The 6 large sets", "20,000 to 100,000 points"))
+    for ax, (key, sub, title, note) in zip(axes, panels):
+        g = sub.groupby("method").agg(ari=("ari", "mean"), sec=("sec", "median"))
+        for name, row in g.iterrows():
+            me = name == "BLURD ToMATo"
+            ax.plot(row.sec, row.ari, "o", color=t["s1"] if me else t["muted"], markersize=MS + (1.5 if me else 0),
+                    markeredgecolor=t["surface"], markeredgewidth=RING, zorder=3 if me else 2)
+            dx, dy = LABEL_OFFSETS[key][name]
+            ax.annotate(name.replace("smoothing + ", "smoothing\n+ "), (row.sec, row.ari), xytext=(dx, dy), textcoords="offset points", va="center",
+                        ha="right" if name in LEFT[key] else ("center" if name in CENTRE[key] else "left"), fontsize=10.5 if me else 10,
+                        color=t["ink"] if me else t["ink2"], fontweight="semibold" if me else "normal")
+        ax.set_xscale("log")
+        lo, hi = g.sec.min(), g.sec.max()
+        ax.set_xlim(lo / 2.5, hi * 2.5)
+        ax.set_ylim(0.38, 0.95)
+        ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:g} s"))
+        ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+        ax.set_xlabel("median time per data set (log scale)")
+        ax.set_ylabel("mean ARI")
+        frame(ax, t)
+        ax.xaxis.grid(True, color=t["grid"], linewidth=0.8)
+        ax.set_title(title)
+        subtitle(ax, note + "; up and to the left is better", t)
+    return fig
+
+
+def main():
+    warnings.simplefilter("ignore")
+    os.makedirs(OUT, exist_ok=True)
+    r = rings()
+    sweep = pd.read_csv(os.path.join(RESULTS, "rounds_sweep.csv"))
+    methods = pd.read_csv(os.path.join(RESULTS, "confirmation_methods.csv"))
+    for mode, t in THEMES.items():
+        style(t)
+        for name, fig in (("blur_rings", fig_rings(t, r)), ("rounds", fig_rounds(t, sweep)),
+                          ("methods", fig_methods(t, methods))):
+            fig.savefig(os.path.join(OUT, f"{name}-{mode}.png"), dpi=200, bbox_inches="tight", pad_inches=0.15)
+            plt.close(fig)
+    print("written to", OUT)
+
+
+if __name__ == "__main__":
+    main()

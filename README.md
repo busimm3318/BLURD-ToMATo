@@ -14,6 +14,15 @@ BLURD ToMATo is a density-based clustering method for point clouds:
 The blur removes noise that is independent between neighbours, such as many coordinates that carry no cluster
 structure. The new graph drops the edges that crossed between clusters before the blur.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/busimm3318/BLURD-ToMATo/main/docs/figures/blur_rings-dark.png">
+  <img alt="Two rings in 32 dimensions: ToMATo splits them wrongly (ARI 0.01); after two blur rounds BLURD ToMATo finds them (ARI 0.99); the 30 noise coordinates shrink from spread 0.100 to 0.013" src="https://raw.githubusercontent.com/busimm3318/BLURD-ToMATo/main/docs/figures/blur_rings-light.png">
+</picture>
+
+*Two rings in 32 dimensions: the first 2 carry the rings, the other 30 are Gaussian noise (sd 0.1). The rings look
+clear in their own two coordinates, but the noise mixes the neighbour lists, and ToMATo splits the data wrongly.
+Two blur rounds shrink the noise coordinates about 8 times, and on the rebuilt graph BLURD ToMATo finds the rings.*
+
 ```python
 from blurd_tomato import BlurdToMATo
 
@@ -49,6 +58,58 @@ Why each step is there (from the ablations in the research record):
 - **A plain flat kernel is enough.** A height-filtered variant was no better (−0.016 ARI). The plain kernel also
   beat kNN-smoothing in the same pipeline (+0.049 ARI, 95 % interval [+0.013, +0.093]).
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/busimm3318/BLURD-ToMATo/main/docs/figures/rounds-dark.png">
+  <img alt="Mean ARI and time against blur rounds on the 60 confirmation sets: +0.12 from the first round, +0.03 from the second, then a decline; time about 2x plain ToMATo from the first round on" src="https://raw.githubusercontent.com/busimm3318/BLURD-ToMATo/main/docs/figures/rounds-light.png">
+</picture>
+
+*Accuracy and time against the number of blur rounds on the 60 confirmation sets. This sweep was not
+pre-registered.*
+
+- **Accuracy:** the first round adds +0.12 mean ARI and the second +0.03. After that the mean falls, because thin
+  shapes collapse, although the large and blob sets keep gaining a little.
+- **Time:** it jumps once, to about twice plain ToMATo, for the rebuilt graph. Each further round adds about 3 % of
+  ToMATo's time.
+
+## The method in formulas
+
+**Notation.**
+
+- $`x_1, \dots, x_n \in \mathbb{R}^D`$ are the points.
+- $`N(i)`$ holds the indices of the $`m`$ nearest neighbours of point $`i`$ (default $`m = 48`$).
+- $`\hat f`$ is the $`k`$-NN density estimate, the inverse of the mean neighbour distance. The merge depends only on
+  the order of $`\hat f`$ and on differences of $`\log \hat f`$.
+
+Plain ToMATo and BLURD ToMATo side by side, as implemented in this package. Plain ToMATo is `rounds=0`.
+
+| step | ToMATo (Chazal et al. 2013) | BLURD ToMATo |
+|---|---|---|
+| 1. graph | $`N(i)`$ on $`x`$ | $`N(i)`$ on $`x`$ |
+| 2. blur | none: $`y_i = x_i`$ | $`r = \operatorname{median}_i \lVert x_i - x_{i,(m/2)} \rVert`$, the median distance to the $`(m/2)`$-th neighbour. With $`x^{(0)} = x`$, for $`t = 0, 1`$: $`S_i^{(t)} = \{i\} \cup \{\, j \in N(i) : \lVert x_i^{(t)} - x_j^{(t)} \rVert < r \,\}`$ and $`x_i^{(t+1)} = \frac{1}{\lvert S_i^{(t)} \rvert} \sum_{j \in S_i^{(t)}} x_j^{(t)}`$. Then $`y_i = x_i^{(2)}`$ |
+| 3. graph for the merge | $`N'(i) = N(i)`$ | $`N'(i)`$ = the $`m`$ nearest neighbours of $`y_i`$, built again |
+| 4. density | $`\hat f_i = \Big( \frac{1}{m} \sum_{j \in N'(i)} \lVert y_i - y_j \rVert \Big)^{-1}`$ | same formula, on the blurred $`y`$ |
+| 5. mode seeking | points in decreasing $`\hat f`$; $`g(i) = \arg\max_{j \in N'(i),\ \hat f_j > \hat f_i} \hat f_j`$; if no such $`j`$, $`i`$ starts a new cluster with peak $`i`$ | same |
+| 6. merge | when $`i`$ touches clusters with peaks $`p`$ and $`q`$, $`\hat f_p > \hat f_q`$, the cluster of $`q`$ merges into that of $`p`$ with persistence $`\pi_q = \log \hat f_q - \log \hat f_i`$ | same |
+| 7. output | the clusters whose peaks have $`\pi \ge \tau`$; here, the $`k`$ peaks with the largest $`\pi`$ | same |
+
+Rows 2 and 3 are the only differences: two blur rounds on the input's own neighbour lists, then a new graph on the
+blurred points. The merge (rows 4–7) is unchanged.
+
+The blur is the blurring mean shift of Cheng (1995) with a flat kernel, restricted three ways:
+
+```math
+\underbrace{x_i^{(t+1)} = \frac{\sum_{j} K\big(\lVert x_i^{(t)} - x_j^{(t)} \rVert\big)\, x_j^{(t)}}{\sum_{j} K\big(\lVert x_i^{(t)} - x_j^{(t)} \rVert\big)}}_{\text{blurring mean shift: all } j,\ \text{until convergence}}
+\qquad\longrightarrow\qquad
+\underbrace{x_i^{(t+1)} = \frac{1}{\lvert S_i^{(t)} \rvert} \sum_{j \in S_i^{(t)}} x_j^{(t)}}_{\text{BLURD: } j \in \{i\} \cup N(i)\ \text{within}\ r,\ \ t = 0, 1}
+```
+
+- **Candidates:** only the input's own neighbour lists $`N(i)`$, not all points.
+- **Kernel:** flat, with radius $`r`$ fixed from the input.
+- **Rounds:** two, instead of running to convergence. Run to convergence, every cluster collapses to a point.
+
+`step` = $`\alpha`$ generalises the update to $`x_i^{(t+1)} = x_i^{(t)} + \alpha\,\big(\text{mean}_{S_i^{(t)}} - x_i^{(t)}\big)`$;
+the default is $`\alpha = 1`$.
+
 ## Evaluation
 
 All criteria were written down and committed before the confirmation runs. The settings (2 rounds, full step) were
@@ -59,6 +120,13 @@ chosen on 34 separate development sets. The confirmation used 60 sets:
   On them, the other methods' results were taken from that study (same data and code).
 
 Every method except HDBSCAN was given the true number of clusters. The table shows mean adjusted Rand index (ARI).
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/busimm3318/BLURD-ToMATo/main/docs/figures/methods-dark.png">
+  <img alt="Mean ARI against median time per data set for six methods; BLURD ToMATo is the most accurate on all 60 sets, at a small fraction of the time of spectral clustering and HDBSCAN on the large sets" src="https://raw.githubusercontent.com/busimm3318/BLURD-ToMATo/main/docs/figures/methods-light.png">
+</picture>
+
+*The same results as the table below, as accuracy against time.*
 
 | method | shapes (24) | blobs (16) | real (14) | large (6) | all 60 | median time: small / large sets |
 |---|---|---|---|---|---|---|
@@ -145,6 +213,9 @@ and failed prediction. It is in [`docs/results.md` at commit
 `e8abbd5`](https://github.com/busimm3318/BLURD-ToMATo/blob/e8abbd5/docs/results.md), sections 16.7–16.10. The
 package reproduces that pipeline (`experiments/fast_plain.py`, 2 rounds, full step) label for label on all 94 sets
 of the record.
+
+The figures are drawn by `benchmarks/figures.py` from the CSV files in `benchmarks/results/`. The blur-round sweep is
+`benchmarks/rounds_sweep.py`.
 
 None of LiftClust's own mechanisms survived. BLURD ToMATo combines known parts, and its contribution is that
 combination and its evaluation:

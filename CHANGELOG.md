@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.1 (unreleased)
+## 0.1.1 (2026-12-19)
 
 - Fix: with duplicate points, a point could appear in its own neighbour list. The neighbour search assumed that each
   point comes first among its own results. Duplicates at distance 0 can come before it, and then the last true

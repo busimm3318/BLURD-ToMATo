@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- README: the results are now grouped by where BLURD ToMATo is ahead, level and behind, in one overview figure
+  over all tests (`overview` in `benchmarks/figures.py`). Each test is described on its own in `docs/evaluation.md`
+  (and `docs/evaluation.ko.md`).
 - README: a pre-registered test on eight labelled real data sets (image pixels and features), chosen by measured
   conditions, against kNN-smoothing -> ToMATo, plain ToMATo and HDBSCAN (`benchmarks/real_data.py`). The prediction
   for the one set with all five conditions (KMNIST) failed; the one for MNIST and EMNIST digits held.

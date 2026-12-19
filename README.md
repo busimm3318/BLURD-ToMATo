@@ -44,6 +44,9 @@ FAISS and PyNNDescent are both required, although one run uses at most one of th
 evaluated pipeline: FAISS below 20,000 points, NN-descent from 20,000. With them installed, the package reproduces
 the evaluated results exactly. This is an early release (0.1, alpha), and the API may still change.
 
+To run a one-minute check on synthetic data, install `blurd-tomato[bench]` and run
+`python benchmarks/benchmark.py` from a clone of this repository.
+
 ## Input
 
 - **Distance.** Neighbours are found by Euclidean distance; there is no `metric` option.
@@ -56,71 +59,100 @@ the evaluated results exactly. This is an early release (0.1, alpha), and the AP
   distinct rows (`np.unique(X, axis=0, return_inverse=True)`) and map the labels back.
 - **NaN and infinite values** are rejected.
 
-## Where it fits: a time limit
+## Where it is ahead, level and behind
+
+**In short.**
+
+- **Ahead:** when curved clusters such as two moons carry noise coordinates, when clusters lie close together or
+  differ in size, and on handwritten digits.
+- **Level:** on easy shapes and on hard image sets. On large noisy shapes it is level with kNN-smoothing → ToMATo
+  and far ahead of the established methods.
+- **Behind:** on Gaussian blobs, single-cell data, photos of turning objects, and clusters of unequal spread or
+  density.
+
+The figure puts every test of this repository on one scale.
+
+- **Rows.** Each row is one kind of data. Its value is the mean ARI over that row's data sets (1 = the true clusters;
+  the count is in brackets).
+- **Groups.** Rows are grouped by BLURD ToMATo's distance to the best other method on the same data.
+- **Comparison.** The other methods are the established ones (ToMATo, k-means, spectral clustering and HDBSCAN) and
+  kNN-smoothing → ToMATo: the same pipeline with kNN-smoothing (Wagner et al. 2017) in place of the blur.
+- **Number of clusters.** Every method except HDBSCAN was given the true number of clusters. HDBSCAN got the better
+  of two settings, chosen by ARI, which favours it.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/busimm3318/BLURD-ToMATo/main/docs/figures/overview-dark.png">
+  <img alt="Nineteen kinds of data in three groups. Ahead: noisy two moons, close clusters, unequal sizes, handwritten digits. Level: easy shapes, large noisy shapes, two noisy circles, stretched blobs and three hard image sets. Behind: Gaussian blobs (k-means), single-cell RNA-seq and make_classification (spectral clustering), object photos, Pendigits and Letter (HDBSCAN), and unequal spreads or densities (kNN-smoothing)" src="https://raw.githubusercontent.com/busimm3318/BLURD-ToMATo/main/docs/figures/overview-light.png">
+</picture>
+
+*The rows come from four tests. All four are described in full, with their own figures, in
+[docs/evaluation.md](https://github.com/busimm3318/BLURD-ToMATo/blob/main/docs/evaluation.md).*
+
+- *The 60 confirmation sets of the research record: pre-registered.*
+- *Five one-factor sweeps against kNN-smoothing → ToMATo and plain ToMATo, with 20 sets per row: the direction of
+  each was pre-registered.*
+- *Eight labelled real image and feature sets: predictions pre-registered.*
+- *Twelve large noisy shapes under a time limit: descriptive.*
+
+### Ahead
+
+- **Curved clusters with noise coordinates.**
+  - Two moons in 8 to 64 dimensions with Gaussian noise coordinates: 0.96, against 0.83 for kNN-smoothing → ToMATo
+    and 0.81 for spectral clustering.
+  - With strong noise (sd 0.25, 64 dimensions): 0.66 against 0.30.
+  - The blur shrinks the noise coordinates before the graph is built again.
+- **Clusters close together.** At a centre distance of 4 cluster sds: 0.84 against 0.56. BLURD ToMATo was better on
+  all 20 sets. Its blur does not average across a gap wider than its radius; kNN-smoothing does.
+- **Clusters of unequal size.** At a size ratio of 16: 0.91 against 0.77. Plain ToMATo fails here (ARI 0).
+- **Handwritten digits.**
+  - On 14,000-point subsets of MNIST and EMNIST digits: 0.59 against 0.51.
+  - On the whole sets it reached 0.67 (MNIST, 70,000 points) and 0.90 (EMNIST, 280,000 points). No other method
+    passed 0.56 on either.
+- **Speed.** On large noisy shapes BLURD ToMATo is ahead of every established method once the time limit per set is
+  about twice plain ToMATo's time.
+  - Given 100 s, the established methods reached at most 0.53. BLURD ToMATo reached 0.997, in a median 1.7 times
+    plain ToMATo's time.
+  - kNN-smoothing → ToMATo is about 15 % faster and nearly as accurate (0.98), so it leads for limits between about
+    1.5 and 10 s.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/busimm3318/BLURD-ToMATo/main/docs/figures/time_budget-dark.png">
   <img alt="Mean ARI reached within a time limit per data set on noisy shapes, small and large: BLURD ToMATo passes ToMATo, spectral clustering, HDBSCAN and k-means once the limit is about twice plain ToMATo's time, and stays ahead; it ends at 0.84 on the small sets and 0.997 on the large ones" src="https://raw.githubusercontent.com/busimm3318/BLURD-ToMATo/main/docs/figures/time_budget-light.png">
 </picture>
 
-*Accuracy reached within a time limit per data set, on noisy shapes: two moons or two circles whose extra
-coordinates are Gaussian noise. This is the kind of data BLURD ToMATo does best on in the research record. A run
-that does not finish within the limit scores 0, and HDBSCAN was stopped after 100 s. Left: the 24 shape sets of the
-confirmation. Right: 12 new large sets from `benchmarks/time_budget.py` (descriptive, not pre-registered).*
+*Accuracy reached within a time limit per data set. A run that does not finish within the limit scores 0.*
 
-If each data set must be clustered within a fixed time:
+### Level
 
-- **Very short limits**, below plain ToMATo's own run time: only k-means and part of the ToMATo runs finish, and
-  k-means cannot separate these shapes (ARI 0.13).
-- **About twice plain ToMATo's time or more:** BLURD ToMATo is the most accurate of the established methods, and it
-  stays ahead at every longer limit. It needed a median 1.7 times ToMATo's time on the large sets (2.4 times on the
-  small ones). On the large sets it reached a mean ARI of 0.997. Given 100 s, the others reached 0.53 (ToMATo), 0.42
-  (spectral clustering), 0.28 (HDBSCAN, unfinished on 6 of 12 sets) and 0.13 (k-means).
-- **The one close rival** is kNN-smoothing → ToMATo, the same pipeline with kNN-smoothing instead of the blur. It is
-  about 15 % faster and slightly less accurate: 0.982 on the large sets, and 0.80 against 0.84 on the small ones. So
-  it leads for limits between about 1.5 and 10 s on the large sets. The next section shows where the two differ.
+- **Easy shapes.** Moons and circles in 2-D, or without noise coordinates: every method is near 1.
+- **Large noisy shapes** (20,000 to 100,000 points).
+  - BLURD ToMATo scored 0.997 and kNN-smoothing → ToMATo 0.98.
+  - Every established method was far behind. The best was plain ToMATo at 0.53; HDBSCAN did not finish 6 of the 12
+    within 100 s.
+- **Two circles with noise coordinates.** BLURD ToMATo had the highest score, but only 0.40.
+- **Stretched Gaussian blobs.** 0.80, as for spectral clustering.
+- **Hard image sets.** On Fashion-MNIST, EMNIST letters and KMNIST the mean of every method stayed below
+  0.3.
+  - KMNIST was the one real set that met all five conditions BLURD ToMATo should suit, and the prediction for it
+    failed.
+  - On the whole set BLURD ToMATo scored 0.01 against 0.09 for plain ToMATo. One cluster took 91 % of the points: the
+    classes do not sit on separate density peaks.
 
-## BLURD ToMATo or kNN-smoothing → ToMATo?
+### Behind, and what to use instead
 
-Both pipelines denoise, rebuild the graph and merge with ToMATo. They differ in which neighbours a point is
-averaged with:
-
-- **BLURD ToMATo** averages the neighbours within one radius r, the same for the whole data set. It does not average
-  across a gap wider than r, but it barely moves the points of a cluster that is much more spread out than r.
-- **kNN-smoothing** averages the k nearest neighbours at any distance. It smooths every cluster alike, but points
-  near a boundary are averaged with the next cluster.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/busimm3318/BLURD-ToMATo/main/docs/figures/denoisers-dark.png">
-  <img alt="Five one-factor sweeps: BLURD ToMATo is better as clusters get closer, as their sizes grow unequal and as noise grows on two moons; kNN-smoothing is better as cluster spreads grow unequal and on two circles at moderate noise" src="https://raw.githubusercontent.com/busimm3318/BLURD-ToMATo/main/docs/figures/denoisers-light.png">
-</picture>
-
-*Five sweeps that each change one factor, with 20 new data sets per point (`benchmarks/denoiser_contrast.py`). The
-expected direction of each sweep was committed before the runs. All five held, each with a 95 % interval that
-excludes 0.*
-
-- **Choose BLURD ToMATo** in three cases:
-  - clusters close together: +0.28 at a centre distance of 4 sds, better on 20 of 20 data sets;
-  - cluster sizes that differ: +0.15 at a size ratio of 16;
-  - strong noise coordinates: +0.36 on two moons at sd 0.25.
-- **Choose kNN-smoothing → ToMATo** when clusters differ a lot in spread or density:
-  - +0.25 for kNN-smoothing at a spread ratio of 4;
-  - +0.36 on two circles at sd 0.1 (the inner circle is denser than the outer one).
-- **Both fail** when a cluster has fewer points than about the neighbour count (48). At a size ratio of 32 the small
-  clusters had 47 points, and every method scored 0.
-- **Speed** depends on the size. On these 3,000-point sets kNN-smoothing took 1.27 times BLURD ToMATo's time. On the
-  large sets of the time-limit benchmark it took 0.86 times.
-
-The 60 confirmation sets of the record point the same way. The pre-registered difference was +0.049
-[+0.013, +0.093] for BLURD ToMATo.
-- **BLURD ToMATo's largest leads:** blob sets with many or unequal clusters (up to +0.53) and two single-cell sets
-  (+0.40 and +0.19).
-- **kNN-smoothing's leads:** 3 of the 4 blob sets whose clusters have different spreads (up to +0.12).
-
-On the real image and feature data further down, BLURD ToMATo beat kNN-smoothing in 29 of 33 runs.
-kNN-smoothing was ahead in the other 4: COIL-100 (by 0.001), Letter, one Fashion-MNIST subset and the whole
-KMNIST set.
-
+- **Gaussian blobs: use k-means.** 0.45 against 0.72 over 11 sets of up to 100,000 points. On 100,000 points in 32
+  dimensions, BLURD ToMATo scored 0.28 and k-means 0.87.
+- **Single-cell RNA-seq and `make_classification`: use spectral clustering.** 0.65 against 0.81 on 13 single-cell
+  sets, and 0.83 against 0.92 on 4 `make_classification` sets.
+- **Photos of turning objects, Pendigits and Letter: HDBSCAN was better.** 0.46 against 0.72 on COIL-20 and COIL-100.
+  0.40 against 0.48 on Pendigits and Letter. HDBSCAN's setting was chosen by looking at the labels.
+- **Clusters of unequal spread or density: use kNN-smoothing → ToMATo.**
+  - At a spread ratio of 4: 0.63 against 0.88.
+  - On two circles whose inner circle is denser: 0.38 against 0.74.
+  - BLURD ToMATo's single radius barely moves the points of a wide cluster.
+  - kNN-smoothing → ToMATo is not part of the package. `benchmarks/time_budget.py` has it as `knn_smoothing_tomato`.
+- **Too few points per cluster.** Every method failed when a cluster had fewer points than about the neighbour count
+  (48).
 
 ## How it works
 
@@ -214,127 +246,6 @@ This is the blurring mean shift of Cheng (1995) with a flat kernel, restricted t
 The `step` parameter $`\alpha`$ generalises the update to
 $`x_i^{(t+1)} = x_i^{(t)} + \alpha\,\big(\text{mean}_{S_i^{(t)}} - x_i^{(t)}\big)`$; the default is $`\alpha = 1`$.
 
-## Evaluation on 60 data sets of all kinds
-
-All criteria were written down and committed before the confirmation runs. The settings (2 rounds, full step) were
-chosen on 34 separate development sets. Every method except HDBSCAN was given the true number of clusters. The
-results were measured with the research pipeline, which version 0.1.0 reproduces exactly; version 0.1.1 changes the
-mean over the 60 sets from 0.7275 to 0.7271 (see *Origin and credits*).
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/busimm3318/BLURD-ToMATo/main/docs/figures/groups-dark.png">
-  <img alt="Mean ARI of six methods in each data group: BLURD ToMATo is best on shapes and overall; k-means is best on blobs; spectral clustering is best on real data; kNN-smoothing is marginally best on the large sets" src="https://raw.githubusercontent.com/busimm3318/BLURD-ToMATo/main/docs/figures/groups-light.png">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/busimm3318/BLURD-ToMATo/main/docs/figures/methods-dark.png">
-  <img alt="Mean ARI against median time per data set for six methods; BLURD ToMATo is the most accurate on all 60 sets, at a small fraction of the time of spectral clustering and HDBSCAN on the large sets" src="https://raw.githubusercontent.com/busimm3318/BLURD-ToMATo/main/docs/figures/methods-light.png">
-</picture>
-
-The 60 confirmation sets:
-
-- **Shapes (24):** two moons or two circles, 1,500 points, in 2, 8, 32 or 64 dimensions. The extra coordinates are
-  Gaussian noise with sd 0, 0.1 or 0.2.
-- **Blobs (16):** scikit-learn blobs (plain, varied, anisotropic) and `make_classification`, with 465 to 6,001 points
-  in 4 to 64 dimensions.
-- **Real (14):** 13 single-cell RNA-seq sets and the COIL-20 images, reduced by PCA to 50 dimensions.
-- **Large (6):** shapes and blobs with 20,000 to 100,000 points in 16 to 64 dimensions.
-
-The 40 shape and blob sets were new. The real and large sets had been used in an earlier study of the record,
-though not to choose these settings; on them, the other methods' results come from that study (same data and code).
-
-Methods:
-
-- **Spectral clustering:** a 10-NN affinity with `cluster_qr`.
-- **HDBSCAN:** the better of min_cluster_size 5 and n/2k by ARI, with noise points assigned to the nearest cluster.
-- **kNN-smoothing → ToMATo:** the same pipeline with kNN-smoothing (Wagner et al. 2017) instead of the blur.
-
-Pre-registered results (paired differences in mean ARI over the 60 sets, 95 % bootstrap intervals):
-
-- Against ToMATo: **+0.153** [+0.091, +0.221] at 2.4 times ToMATo's median time.
-- Against kNN-smoothing → ToMATo: **+0.049** [+0.013, +0.093].
-
-Reported comparisons, not pre-registered:
-
-- Against spectral clustering: +0.070, with an interval that includes 0.
-- Against HDBSCAN: +0.209.
-- Against k-means: +0.292.
-- On the six large sets, BLURD ToMATo took a median 0.23 times spectral clustering's time and 0.05 times HDBSCAN's.
-
-**When to use it.** It suits non-convex clusters (rings, moons, curved shapes) and data with many noisy coordinates
-that carry no cluster structure. It also suits large sets where spectral clustering is slow.
-
-**When not to.**
-
-- On heavily overlapping Gaussian blobs, k-means is better. On 100,000 points in 32 dimensions, BLURD ToMATo scored
-  0.275 and k-means 0.867.
-- On the blob and real sets, spectral clustering and k-means were more accurate.
-
-**Choosing k.** Give `n_clusters` when you know it; the evaluation above always did. Without it, the cut is at the
-largest gap of the persistence values. That found the true k in 52 of the 94 research sets: the 34 development sets
-plus the 60 confirmation sets. `persistence_` holds the diagram if you want to choose k yourself.
-
-To run a one-minute check on synthetic data, install `blurd-tomato[bench]` and run
-`python benchmarks/benchmark.py` from a clone of this repository.
-
-## Real image and feature data, chosen by their conditions
-
-BLURD ToMATo should suit data with five conditions: a known number of clusters, non-convex clusters, coordinates
-that carry only noise, clusters of similar spread, and enough points in each cluster. This test looked for large real
-data with those conditions. It compared BLURD ToMATo with kNN-smoothing → ToMATo, plain ToMATo and HDBSCAN
-(`benchmarks/real_data.py`). The rules for choosing the data and the predictions were committed before any of the
-four methods ran.
-
-- **Candidates.** Eight labelled sets:
-  - MNIST, Fashion-MNIST, KMNIST, and the EMNIST digits and letters: pixels, reduced by PCA to 50 dimensions.
-  - COIL-100: grey 32 × 32 images, reduced by PCA to 50 dimensions.
-  - Pendigits and Letter: standardised features.
-
-  No real 3-D point cloud was included. Such clouds have no noise-only coordinates, and no labelled set of separate
-  objects was at hand.
-- **Conditions.** They were measured from the labels and the data alone.
-  - Only KMNIST met all five.
-  - MNIST and EMNIST digits missed only the noise coordinates. About 25 % of their variance lies in directions with
-    no class information, against the 30 % asked for.
-  - The other five missed more.
-- **Runs.** Sets with at least 28,000 points ran as five disjoint random subsets of 14,000 points and as a whole.
-  The smaller sets ran whole only. Every method except HDBSCAN got the true number of classes.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/busimm3318/BLURD-ToMATo/main/docs/figures/real_data-dark.png">
-  <img alt="ARI of four methods on eight real data sets: all fail on KMNIST; BLURD ToMATo is best on MNIST and EMNIST digits, reaching 0.90 on 280,000 EMNIST digits; HDBSCAN is best on COIL-100, Pendigits and Letter" src="https://raw.githubusercontent.com/busimm3318/BLURD-ToMATo/main/docs/figures/real_data-light.png">
-</picture>
-
-Results against the predictions:
-
-- **KMNIST, with all five conditions: the prediction failed.**
-  - Every method scored below 0.19.
-  - BLURD ToMATo beat kNN-smoothing on all five subsets, but plain ToMATo beat it on two (by 0.001 and 0.034).
-  - On the whole set BLURD ToMATo scored 0.014, behind kNN-smoothing (0.037) and plain ToMATo (0.094).
-  - Why (examined afterwards): one cluster took 91 % of the points. The other nine were small, dense groups, most of
-    them from a single class (up to 98 %). The classes do not sit on separate density peaks. The conditions did not
-    test for that. They checked that the 10 nearest neighbours share the class (95 % do), not that a density valley
-    lies between classes.
-- **MNIST and EMNIST digits, with all but the noise coordinates: the prediction held.**
-  - BLURD ToMATo had the highest ARI in all 12 runs.
-  - Its mean ARI on the subsets was 0.58 on MNIST and 0.60 on EMNIST digits.
-  - On the whole sets it reached 0.67 and 0.90. No other method passed 0.56 on either whole set.
-- **COIL-100 and Pendigits, with the most unequal class spreads (29 and 2.5 times): half held.**
-  - kNN-smoothing matched BLURD ToMATo on COIL-100 (0.328 against 0.327).
-  - It did not match it on Pendigits (0.52 against 0.71).
-  - HDBSCAN, with its setting picked by ARI, was best on both (0.66 and 0.76), and on Letter.
-
-Not pre-registered:
-
-- **Wins over all 33 runs.** BLURD ToMATo had a higher ARI than kNN-smoothing in 29, plain ToMATo in 29 and HDBSCAN
-  in 28. Subsets of one set are not independent, so these counts are not independent tests.
-- **Times on 14,000 points.** BLURD ToMATo about 1 s, kNN-smoothing about 2 s, plain ToMATo 0.5 s and HDBSCAN 8 to
-  20 s.
-- **Times on 70,000 points.** BLURD ToMATo 4 to 6 s and HDBSCAN 195 to 430 s.
-- **Times on EMNIST digits (280,000 points).** BLURD ToMATo 20 s. HDBSCAN did not finish within 600 s.
-- **Effect of size.** More points helped BLURD ToMATo only on the digits. On EMNIST digits it rose from 0.60 on
-  14,000 points to 0.90 on 280,000. On KMNIST, Fashion-MNIST and EMNIST letters it fell.
-
 ## Limits of the evaluation
 
 - **The true number of clusters was given** to every method except HDBSCAN. Without it, on the 89 research sets below 20,000 points
@@ -347,7 +258,8 @@ Not pre-registered:
   - Each found the true k in about half of the sets: 49 and 50 of 89.
 - **The synthetic data come from the same families.** Development and confirmation used the same generators (moons,
   circles, scikit-learn blobs), with new seeds and settings but no new families. The real data are 14 sets, 13 of
-  them single-cell RNA-seq. Image and feature data were tested only in the separate real-data test above.
+  them single-cell RNA-seq. Image and feature data were tested only in the
+  separate real-data test (section 4 of [docs/evaluation.md](https://github.com/busimm3318/BLURD-ToMATo/blob/main/docs/evaluation.md)).
 - **The tuning was not equal.** BLURD ToMATo's two settings (rounds, step) were chosen on the development sets.
   Spectral clustering and k-means ran with fixed common settings. HDBSCAN got the better of two settings by ARI, a
   choice in its favour.
@@ -384,6 +296,10 @@ BlurdToMATo(n_clusters=None, n_neighbors=48, rounds=2, step=1.0, graph="auto")
 - `neighbors_`: the (distances, indices) of the rebuilt graph.
 - `n_neighbors_`, `graph_`: the values actually used.
 
+**Choosing k.** Give `n_clusters` when you know it; the evaluation always did. Without it, the cut is at the
+largest gap of the persistence values. That found the true k in 52 of the 94 research sets: the 34 development sets
+plus the 60 confirmation sets. `persistence_` holds the diagram if you want to choose k yourself.
+
 `blurd_tomato(X, n_clusters=None, **kwargs)` returns the labels directly. The building blocks `knn_graph`, `blur`,
 `merge` and `reference_radius` are exported too.
 
@@ -400,7 +316,8 @@ points coincide, which the blur can cause in 2-D data. The fix changes the label
 slightly; the mean ARI over the 60 confirmation sets moves from 0.7275 to 0.7271. On one 2-D development set, two
 density peaks with almost equal persistence (1.01 and 0.98) swap places, and its ARI falls from 0.99 to 0.01.
 
-The figures are drawn by `benchmarks/figures.py` from the CSV files in `benchmarks/results/`. The blur-round sweep is
+Each test is described on its own in [docs/evaluation.md](https://github.com/busimm3318/BLURD-ToMATo/blob/main/docs/evaluation.md). The figures are drawn by
+`benchmarks/figures.py` from the CSV files in `benchmarks/results/`. The blur-round sweep is
 `benchmarks/rounds_sweep.py`, and the time-limit benchmark on large data is `benchmarks/time_budget.py`.
 
 None of LiftClust's own mechanisms survived. BLURD ToMATo combines known parts, and its contribution is that

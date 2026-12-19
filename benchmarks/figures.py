@@ -3,6 +3,7 @@
     pip install "blurd-tomato[bench]" pandas matplotlib
     python -m benchmarks.figures            # writes docs/figures/*.png
 
+overview     every test at once: where BLURD ToMATo is ahead, level and behind (all result files below)
 blur_rings   two rings in 32 dimensions (30 of them noise), clustered by ToMATo and by BLURD ToMATo
 rounds       accuracy and time against the number of blur rounds (benchmarks/results/rounds_sweep.csv)
 methods      accuracy against time for six methods (benchmarks/results/confirmation_methods.csv)
@@ -487,6 +488,164 @@ def fig_real(t, d):
     return fig
 
 
+# --------------------------------------------------------------------------------------------- overview
+
+ESTABLISHED_ALL = ("ToMATo", "k-means", "spectral", "HDBSCAN")
+SIBLING = "kNN-smoothing + ToMATo"
+MARGIN = 0.05     # ahead / level / behind: more than MARGIN above, within MARGIN of, more than MARGIN below
+
+
+def _confirmation_situation(row):
+    if row.kind == "shapes":
+        i = int(row.data.split("-")[1]) - 70000           # the order of experiments/fast_plain.py in the record
+        moons, d, sd = i < 12, (2, 8, 32, 64)[(i % 12) // 3], (0.0, 0.1, 0.2)[i % 3]
+        if sd == 0 or d == 2:
+            return "Moons and circles, 2-D or without noise"
+        return "Two moons with noise coordinates, 8–64-D" if moons else "Two circles with noise coordinates, 8–64-D"
+    if row.kind == "blobs":
+        family = ("plain", "varied", "aniso", "classification")[(int(row.data.split("-")[1]) - 71000) // 4]
+        return {"aniso": "Stretched Gaussian blobs", "classification": "scikit-learn make_classification"}.get(
+            family, "Gaussian blobs, 465 to 100,000 points")
+    if row.kind == "real":
+        return "Object photos: COIL-20, COIL-100" if row.data == "COIL20" else "Single-cell RNA-seq"
+    return "Gaussian blobs, 465 to 100,000 points" if int(row.data.split("-")[1]) >= 62003 else None
+
+
+REAL_SITUATION = {"mnist": "Handwritten digits: MNIST, EMNIST", "emnist_digits": "Handwritten digits: MNIST, EMNIST",
+                  "fashion": "Clothing photos: Fashion-MNIST", "emnist_letters": "Handwritten letters: EMNIST",
+                  "kmnist": "Cursive Japanese: KMNIST", "coil100": "Object photos: COIL-20, COIL-100",
+                  "pendigits": "Pen and letter features: Pendigits, Letter",
+                  "letter": "Pen and letter features: Pendigits, Letter"}
+SWEEP_SITUATION = {"A gap": "Gaussian clusters close together (4 sd)",
+                   "B sizes": "Gaussian clusters of unequal size (16 : 1)",
+                   "C spreads": "Gaussian clusters of unequal spread (4 : 1)",
+                   "D moons": "Two moons, 64-D, strong noise (sd 0.25)",
+                   "E circles": "Two circles, 64-D, noise sd 0.1 (inner denser)"}
+
+
+def overview_rows():
+    """One row per situation: mean ARI of every method over the situation's data sets, and its group."""
+    parts = []
+    c = pd.read_csv(os.path.join(RESULTS, "confirmation_methods.csv"))
+    c["situation"] = c.apply(_confirmation_situation, axis=1)
+    parts.append(c.dropna(subset=["situation"]).assign(test="confirmation")[["situation", "test", "data", "method", "ari"]])
+    s = pd.read_csv(os.path.join(RESULTS, "denoiser_contrast.csv"))
+    named = {sweep: level for sweep, _, _, _, level in CONTRAST}
+    s = s[s.level == s.sweep.map(named)]
+    parts.append(s.assign(situation=s.sweep.map(SWEEP_SITUATION), test="sweeps",
+                          data=s.sweep + "-" + s.seed.astype(str))[["situation", "test", "data", "method", "ari"]])
+    r = pd.read_csv(os.path.join(RESULTS, "real_runs.csv"))
+    has_subsets = r.groupby("data").part.transform(lambda p: (p != "whole").any())
+    r = r[(r.part != "whole") | ~has_subsets]
+    parts.append(r.assign(situation=r.data.map(REAL_SITUATION), test="real data",
+                          data=r.data + "-" + r.part)[["situation", "test", "data", "method", "ari"]])
+    path = os.path.join(RESULTS, "time_budget_large.csv")
+    if os.path.exists(path):
+        b = pd.read_csv(path)
+        b["ari"] = b.ari.where(b.finished == 1, 0.0)       # HDBSCAN stopped after 100 s scores 0
+        parts.append(b.assign(situation="Moons and circles with noise, 20,000 to 100,000 points", test="time limit")[
+            ["situation", "test", "data", "method", "ari"]])
+    long = pd.concat(parts, ignore_index=True)
+    rows = []
+    for situation, g in long.groupby("situation", sort=False):
+        w = g.pivot_table(index="data", columns="method", values="ari").dropna(axis=1)
+        mean = w.mean()
+        others = mean.drop("BLURD ToMATo")
+        established = others[[m for m in ESTABLISHED_ALL if m in others]]
+        diff = mean["BLURD ToMATo"] - others.max()
+        rows.append({"situation": situation, "sets": len(w), "tests": ", ".join(sorted(g.test.unique())),
+                     "blurd": mean["BLURD ToMATo"], "sibling": mean.get(SIBLING, np.nan),
+                     "established": established.max(), "established_name": established.idxmax(),
+                     "best_other": others.idxmax(), "diff": diff,
+                     "group": "ahead" if diff > MARGIN else "behind" if diff < -MARGIN else "level"})
+    out = pd.DataFrame(rows)
+    out["order"] = out.group.map({"ahead": 0, "level": 1, "behind": 2})
+    return out.sort_values(["order", "diff"], ascending=[True, False]).drop(columns="order").reset_index(drop=True)
+
+
+SHORT = {"kNN-smoothing + ToMATo": "kNN-smoothing", "spectral": "spectral"}
+GROUP_TITLES = {"ahead": "Ahead: more than 0.05 above every other method",
+                "level": "Level: within 0.05 of the best other method",
+                "behind": "Behind: another method more than 0.05 above"}
+LABEL = {   # shorter row labels for the figure
+    "Two moons, 64-D, strong noise (sd 0.25)": "Two moons, 64-D, strong noise",
+    "Gaussian clusters close together (4 sd)": "Clusters close together",
+    "Gaussian clusters of unequal size (16 : 1)": "Cluster sizes 16 : 1",
+    "Two moons with noise coordinates, 8–64-D": "Two moons + noise coordinates",
+    "Handwritten digits: MNIST, EMNIST": "Handwritten digits",
+    "Handwritten letters: EMNIST": "Handwritten letters",
+    "Clothing photos: Fashion-MNIST": "Clothing photos",
+    "Cursive Japanese: KMNIST": "Cursive Japanese characters",
+    "Two circles with noise coordinates, 8–64-D": "Two circles + noise coordinates",
+    "Moons and circles with noise, 20,000 to 100,000 points": "Noisy shapes, 20k–100k points",
+    "Moons and circles, 2-D or without noise": "Shapes, 2-D or no noise",
+    "Pen and letter features: Pendigits, Letter": "Pen and letter features",
+    "scikit-learn make_classification": "make_classification",
+    "Single-cell RNA-seq": "Single-cell RNA-seq",
+    "Gaussian clusters of unequal spread (4 : 1)": "Cluster spreads 4 : 1",
+    "Object photos: COIL-20, COIL-100": "Turning-object photos",
+    "Gaussian blobs, 465 to 100,000 points": "Gaussian blobs",
+    "Two circles, 64-D, noise sd 0.1 (inner denser)": "Two circles, inner one denser",
+}
+
+
+def fig_overview(t, rows):
+    marks = (   # column, marker, face, size, z: the larger marks lie below, so that equal values stay visible
+        ("blurd", "o", t["s1"], MS + 2, 3),
+        ("established", "s", t["muted"], MS - 0.5, 4),
+        ("sibling", "D", t["s2"], MS - 1.5, 5),
+    )
+    lines = []
+    for group in ("ahead", "level", "behind"):
+        lines.append(("head", group))
+        lines += [("row", r) for r in rows[rows.group == group].itertuples()]
+    fig, ax = plt.subplots(figsize=(5.6, 0.34 * len(lines) + 1.0))
+    y = len(lines)
+    ticks, labels = [], []
+    for kind, item in lines:
+        y -= 1
+        if kind == "head":
+            ax.text(-0.01, y - 0.1, GROUP_TITLES[item], ha="left", va="center", fontsize=10.5,
+                    fontweight="semibold", color=t["ink"])
+            continue
+        r = item
+        ticks.append(y)
+        labels.append(f"{LABEL.get(r.situation, r.situation)} ({r.sets})")
+        ax.axhline(y, color=t["grid"], linewidth=0.8, zorder=0)
+        best = max(r.established, r.sibling if not np.isnan(r.sibling) else -1)
+        ax.plot([r.blurd, best], [y, y], color=t["axis"], linewidth=2.2, zorder=1, solid_capstyle="round")
+        for col, mk, face, size, z in marks:
+            v = getattr(r, col)
+            if np.isnan(v):
+                continue
+            ax.plot(max(v, 0), y, mk, markersize=size, markerfacecolor=face, markeredgecolor=t["surface"],
+                    markeredgewidth=RING, zorder=z, clip_on=False)
+        strong = r.group != "level"
+        ax.text(1.04, y, f"{r.diff:+.2f}".replace("-", "−"), ha="left", va="center", fontsize=10.5,
+                color=t["ink"], fontweight="semibold" if strong else "normal", transform=ax.get_yaxis_transform())
+        ax.text(1.16, y, SHORT.get(r.best_other, r.best_other), ha="left", va="center", fontsize=10,
+                color=t["ink2"], transform=ax.get_yaxis_transform())
+    ax.set_yticks(ticks)
+    ax.set_yticklabels(labels)
+    ax.set_ylim(-0.6, len(lines) - 0.4)
+    ax.set_xlim(0, 1)
+    ax.set_xticks([0, 0.25, 0.5, 0.75, 1])
+    ax.set_xticklabels(["0", "0.25", "0.5", "0.75", "1"])
+    for side in ("top", "right", "left"):
+        ax.spines[side].set_visible(False)
+    ax.spines["bottom"].set_linewidth(0.8)
+    ax.tick_params(length=0, pad=6)
+    ax.set_xlabel("mean ARI (1 = the true clusters); in brackets: number of data sets", fontsize=10)
+    ax.set_title("Where BLURD ToMATo is ahead, level and behind", pad=34)
+    handles = [matplotlib.lines.Line2D([], [], linestyle="none", marker=mk, markersize=size, markerfacecolor=face,
+                                       markeredgewidth=0) for _, mk, face, size, _ in marks]
+    ax.legend(handles, ["BLURD ToMATo", "best established method", "kNN-smoothing → ToMATo"], ncol=3,
+              loc="lower left", bbox_to_anchor=(-0.02, 0.995), fontsize=10, handletextpad=0.3, columnspacing=1.2)
+    ax.text(1.04, len(lines) - 1 - 0.1, "BLURD minus the best other", ha="left", va="center", fontsize=9.5,
+            color=t["ink2"], transform=ax.get_yaxis_transform())
+    return fig
+
+
 def main():
     warnings.simplefilter("ignore")
     os.makedirs(OUT, exist_ok=True)
@@ -498,9 +657,10 @@ def main():
     path = os.path.join(RESULTS, "time_budget_large.csv")
     large = pd.read_csv(path) if os.path.exists(path) else None
     real = pd.read_csv(os.path.join(RESULTS, "real_runs.csv"))
+    overview = overview_rows()
     for mode, t in THEMES.items():
         style(t)
-        for name, fig in (("blur_rings", fig_rings(t, r)), ("rounds", fig_rounds(t, sweep)),
+        for name, fig in (("overview", fig_overview(t, overview)), ("blur_rings", fig_rings(t, r)), ("rounds", fig_rounds(t, sweep)),
                           ("methods", fig_methods(t, methods)), ("groups", fig_groups(t, methods)),
                           ("time_budget", fig_budget(t, small, large)), ("denoisers", fig_contrast(t, contrast)),
                           ("real_data", fig_real(t, real))):

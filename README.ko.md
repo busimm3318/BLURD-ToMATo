@@ -113,6 +113,9 @@ FAISS와 PyNNDescent는 한 번 실행에 많아야 하나만 쓰이지만 둘 �
   +0.19).
 - **kNN-smoothing이 앞선 곳:** 군집마다 퍼짐이 다른 덩어리 데이터 4개 중 3개(최대 +0.12).
 
+아래의 실제 이미지·특징 데이터에서는 33번 실행 중 29번 BLURD ToMATo가 kNN-smoothing을 이겼다.
+나머지 4번은 kNN-smoothing이 앞섰다. COIL-100(0.001 차이), Letter, Fashion-MNIST 부분집합 하나, KMNIST 전체다.
+
 
 ## 작동 방식
 
@@ -264,6 +267,62 @@ S_i^{(t)} = \{i\} \cup \{\, j \in N(i) : \lVert x_i^{(t)} - x_j^{(t)} \rVert < r
 합성 데이터로 1분 안에 확인하려면 `blurd-tomato[bench]`를 설치하고, 이 저장소를 받은 폴더에서
 `python benchmarks/benchmark.py`를 실행한다.
 
+## 조건으로 고른 실제 이미지·특징 데이터
+
+BLURD ToMATo는 다섯 조건을 갖춘 데이터에 맞을 것으로 보았다. 군집 수를 알고, 군집이 볼록하지 않고, 잡음만 담은
+좌표가 있고, 군집별 퍼짐이 비슷하고, 군집마다 점이 충분한 데이터다. 이 실험은 그런 조건의 큰 실제 데이터를 찾아
+BLURD ToMATo를 kNN-smoothing → ToMATo, 일반 ToMATo, HDBSCAN과 비교했다(`benchmarks/real_data.py`). 데이터 선택
+규칙과 예측은 네 방법 중 어느 것도 돌리기 전에 커밋했다.
+
+- **후보.** 정답이 있는 데이터 8개다.
+  - MNIST, Fashion-MNIST, KMNIST, EMNIST 숫자·글자: 픽셀을 PCA로 50차원으로 줄였다.
+  - COIL-100: 회색 32 × 32 이미지를 PCA로 50차원으로 줄였다.
+  - Pendigits, Letter: 표준화한 특징이다.
+
+  실제 3차원 point cloud는 넣지 않았다. 그런 데이터에는 잡음만 담은 좌표가 없고, 떨어진 물체에 정답을 붙인
+  데이터도 구하지 못했다.
+- **조건.** 정답과 데이터만으로 쟀다.
+  - 다섯 조건을 모두 갖춘 것은 KMNIST뿐이었다.
+  - MNIST와 EMNIST 숫자는 잡음 좌표 조건만 못 맞췄다. 분산의 약 25 %가 클래스 정보가 없는 방향에 있어, 기준인
+    30 %에 못 미쳤다.
+  - 나머지 다섯은 더 많은 조건을 못 맞췄다.
+- **실행.** 2만 8천 개 이상인 데이터는 겹치지 않는 1만 4천 개짜리 무작위 부분집합 다섯 개와 전체로 돌렸다. 더 작은
+  데이터는 전체로만 돌렸다. HDBSCAN을 뺀 모든 방법에 실제 클래스 수를 주었다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/busimm3318/BLURD-ToMATo/main/docs/figures/real_data-dark.png">
+  <img alt="실제 데이터 8개에서 네 방법의 ARI: KMNIST에서는 모두 실패하고, MNIST와 EMNIST 숫자에서는 BLURD ToMATo가 가장 좋으며 EMNIST 숫자 28만 개에서 0.90에 이른다. COIL-100, Pendigits, Letter에서는 HDBSCAN이 가장 좋다" src="https://raw.githubusercontent.com/busimm3318/BLURD-ToMATo/main/docs/figures/real_data-light.png">
+</picture>
+
+예측과 비교한 결과:
+
+- **다섯 조건을 모두 갖춘 KMNIST: 예측이 틀렸다.**
+  - 모든 방법이 0.19 미만이었다.
+  - BLURD ToMATo는 부분집합 다섯 개 모두에서 kNN-smoothing을 이겼지만, 두 개에서는 일반 ToMATo에 졌다(0.001,
+    0.034 차이).
+  - 전체에서 BLURD ToMATo는 0.014로 kNN-smoothing(0.037)과 일반 ToMATo(0.094)에 뒤졌다.
+  - 원인(사후 확인): 한 군집이 점의 91 %를 가져갔다. 나머지 아홉은 작고 빽빽한 무리였고, 대부분 한 클래스에서
+    나왔다(최대 98 %). 클래스들이 따로 떨어진 밀도 봉우리에 있지 않다. 조건은 이를 재지 않았다. 가장 가까운 이웃
+    10개가 같은 클래스인지(95 %가 그렇다)는 쟀지만, 클래스 사이에 밀도 골짜기가 있는지는 재지 않았다.
+- **잡음 좌표만 빠진 MNIST와 EMNIST 숫자: 예측이 맞았다.**
+  - 12번 실행 모두에서 BLURD ToMATo의 ARI가 가장 높았다.
+  - 부분집합 평균 ARI는 MNIST 0.58, EMNIST 숫자 0.60이었다.
+  - 전체에서는 0.67과 0.90이었다. 두 전체 데이터에서 다른 방법은 0.56을 넘지 못했다.
+- **클래스 퍼짐 차이가 가장 큰 COIL-100과 Pendigits(29배, 2.5배): 절반만 맞았다.**
+  - COIL-100에서는 kNN-smoothing이 BLURD ToMATo와 같았다(0.328 대 0.327).
+  - Pendigits에서는 같지 않았다(0.52 대 0.71).
+  - ARI로 설정을 고른 HDBSCAN이 둘 다에서 가장 좋았고(0.66, 0.76), Letter에서도 그랬다.
+
+사전 등록하지 않은 것:
+
+- **33번 실행 전체의 승패.** BLURD ToMATo의 ARI가 kNN-smoothing보다 높은 경우는 29번, 일반 ToMATo보다 29번,
+  HDBSCAN보다 28번이었다. 한 데이터의 부분집합들은 서로 독립이 아니므로, 이 횟수는 독립된 검정이 아니다.
+- **1만 4천 개에서의 시간.** BLURD ToMATo 약 1초, kNN-smoothing 약 2초, 일반 ToMATo 0.5초, HDBSCAN 8~20초.
+- **7만 개에서의 시간.** BLURD ToMATo 4~6초, HDBSCAN 195~430초.
+- **EMNIST 숫자(28만 개)에서의 시간.** BLURD ToMATo 20초. HDBSCAN은 600초 안에 끝나지 않았다.
+- **크기의 효과.** 점이 많아져서 BLURD ToMATo가 좋아진 것은 숫자 데이터뿐이었다. EMNIST 숫자에서는 1만 4천 개의
+  0.60에서 28만 개의 0.90으로 올랐다. KMNIST, Fashion-MNIST, EMNIST 글자에서는 떨어졌다.
+
 ## 평가의 한계
 
 - **실제 군집 수를 주었다.** HDBSCAN을 뺀 모든 방법이 그렇다. 주지 않았을 때 연구 데이터 중 2만 개 미만 89개에서의 결과는 다음과 같다
@@ -274,8 +333,8 @@ S_i^{(t)} = \{i\} \cup \{\, j \in N(i) : \lVert x_i^{(t)} - x_j^{(t)} \rVert < r
   - BLURD ToMATo는 모양(0.82 대 0.75)과 덩어리(0.54 대 0.36)에서 앞섰고, 실제 데이터(0.48 대 0.67)에서 뒤졌다.
   - 실제 k를 찾은 것은 둘 다 절반 정도다(89개 중 49개, 50개).
 - **합성 데이터의 계열이 같다.** 개발과 확인에 같은 생성기(반달, 고리, scikit-learn 덩어리)를 썼다. 시드와 설정은
-  새로 잡았지만 새 계열은 없었다. 실제 데이터는 14개이고 그중 13개가 단일세포 RNA 시퀀싱이다. 다른 종류의 데이터는
-  시험하지 않았다.
+  새로 잡았지만 새 계열은 없었다. 실제 데이터는 14개이고 그중 13개가 단일세포 RNA 시퀀싱이다. 이미지와 특징 데이터는
+  위의 실제 데이터 실험에서만 시험했다.
 - **조정 조건이 같지 않다.** BLURD ToMATo의 두 설정(횟수, 걸음)은 개발 데이터로 골랐다. 스펙트럴 군집화와 k-means는
   정해 둔 공통 설정으로 돌렸다. HDBSCAN은 두 설정 중 ARI가 더 좋은 쪽을 받았고, 이는 HDBSCAN에 유리한 선택이다.
 - **일부 결과는 재사용했다.** 실제 14개와 큰 데이터 6개에서 다른 방법의 결과는 기록의 앞선 연구에서 가져왔다(같은

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- README: a pre-registered test on eight labelled real data sets (image pixels and features), chosen by measured
+  conditions, against kNN-smoothing -> ToMATo, plain ToMATo and HDBSCAN (`benchmarks/real_data.py`). The prediction
+  for the one set with all five conditions (KMNIST) failed; the one for MNIST and EMNIST digits held.
+
 ## 0.1.1 (2026-12-19)
 
 - Fix: with duplicate points, a point could appear in its own neighbour list. The neighbour search assumed that each

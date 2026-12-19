@@ -117,6 +117,10 @@ The 60 confirmation sets of the record point the same way. The pre-registered di
   (+0.40 and +0.19).
 - **kNN-smoothing's leads:** 3 of the 4 blob sets whose clusters have different spreads (up to +0.12).
 
+On the real image and feature data further down, BLURD ToMATo beat kNN-smoothing in 29 of 33 runs.
+kNN-smoothing was ahead in the other 4: COIL-100 (by 0.001), Letter, one Fashion-MNIST subset and the whole
+KMNIST set.
+
 
 ## How it works
 
@@ -273,6 +277,64 @@ plus the 60 confirmation sets. `persistence_` holds the diagram if you want to c
 To run a one-minute check on synthetic data, install `blurd-tomato[bench]` and run
 `python benchmarks/benchmark.py` from a clone of this repository.
 
+## Real image and feature data, chosen by their conditions
+
+BLURD ToMATo should suit data with five conditions: a known number of clusters, non-convex clusters, coordinates
+that carry only noise, clusters of similar spread, and enough points in each cluster. This test looked for large real
+data with those conditions. It compared BLURD ToMATo with kNN-smoothing → ToMATo, plain ToMATo and HDBSCAN
+(`benchmarks/real_data.py`). The rules for choosing the data and the predictions were committed before any of the
+four methods ran.
+
+- **Candidates.** Eight labelled sets:
+  - MNIST, Fashion-MNIST, KMNIST, and the EMNIST digits and letters: pixels, reduced by PCA to 50 dimensions.
+  - COIL-100: grey 32 × 32 images, reduced by PCA to 50 dimensions.
+  - Pendigits and Letter: standardised features.
+
+  No real 3-D point cloud was included. Such clouds have no noise-only coordinates, and no labelled set of separate
+  objects was at hand.
+- **Conditions.** They were measured from the labels and the data alone.
+  - Only KMNIST met all five.
+  - MNIST and EMNIST digits missed only the noise coordinates. About 25 % of their variance lies in directions with
+    no class information, against the 30 % asked for.
+  - The other five missed more.
+- **Runs.** Sets with at least 28,000 points ran as five disjoint random subsets of 14,000 points and as a whole.
+  The smaller sets ran whole only. Every method except HDBSCAN got the true number of classes.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/busimm3318/BLURD-ToMATo/main/docs/figures/real_data-dark.png">
+  <img alt="ARI of four methods on eight real data sets: all fail on KMNIST; BLURD ToMATo is best on MNIST and EMNIST digits, reaching 0.90 on 280,000 EMNIST digits; HDBSCAN is best on COIL-100, Pendigits and Letter" src="https://raw.githubusercontent.com/busimm3318/BLURD-ToMATo/main/docs/figures/real_data-light.png">
+</picture>
+
+Results against the predictions:
+
+- **KMNIST, with all five conditions: the prediction failed.**
+  - Every method scored below 0.19.
+  - BLURD ToMATo beat kNN-smoothing on all five subsets, but plain ToMATo beat it on two (by 0.001 and 0.034).
+  - On the whole set BLURD ToMATo scored 0.014, behind kNN-smoothing (0.037) and plain ToMATo (0.094).
+  - Why (examined afterwards): one cluster took 91 % of the points. The other nine were small, dense groups, most of
+    them from a single class (up to 98 %). The classes do not sit on separate density peaks. The conditions did not
+    test for that. They checked that the 10 nearest neighbours share the class (95 % do), not that a density valley
+    lies between classes.
+- **MNIST and EMNIST digits, with all but the noise coordinates: the prediction held.**
+  - BLURD ToMATo had the highest ARI in all 12 runs.
+  - Its mean ARI on the subsets was 0.58 on MNIST and 0.60 on EMNIST digits.
+  - On the whole sets it reached 0.67 and 0.90. No other method passed 0.56 on either whole set.
+- **COIL-100 and Pendigits, with the most unequal class spreads (29 and 2.5 times): half held.**
+  - kNN-smoothing matched BLURD ToMATo on COIL-100 (0.328 against 0.327).
+  - It did not match it on Pendigits (0.52 against 0.71).
+  - HDBSCAN, with its setting picked by ARI, was best on both (0.66 and 0.76), and on Letter.
+
+Not pre-registered:
+
+- **Wins over all 33 runs.** BLURD ToMATo had a higher ARI than kNN-smoothing in 29, plain ToMATo in 29 and HDBSCAN
+  in 28. Subsets of one set are not independent, so these counts are not independent tests.
+- **Times on 14,000 points.** BLURD ToMATo about 1 s, kNN-smoothing about 2 s, plain ToMATo 0.5 s and HDBSCAN 8 to
+  20 s.
+- **Times on 70,000 points.** BLURD ToMATo 4 to 6 s and HDBSCAN 195 to 430 s.
+- **Times on EMNIST digits (280,000 points).** BLURD ToMATo 20 s. HDBSCAN did not finish within 600 s.
+- **Effect of size.** More points helped BLURD ToMATo only on the digits. On EMNIST digits it rose from 0.60 on
+  14,000 points to 0.90 on 280,000. On KMNIST, Fashion-MNIST and EMNIST letters it fell.
+
 ## Limits of the evaluation
 
 - **The true number of clusters was given** to every method except HDBSCAN. Without it, on the 89 research sets below 20,000 points
@@ -285,7 +347,7 @@ To run a one-minute check on synthetic data, install `blurd-tomato[bench]` and r
   - Each found the true k in about half of the sets: 49 and 50 of 89.
 - **The synthetic data come from the same families.** Development and confirmation used the same generators (moons,
   circles, scikit-learn blobs), with new seeds and settings but no new families. The real data are 14 sets, 13 of
-  them single-cell RNA-seq. Other kinds of data are untested.
+  them single-cell RNA-seq. Image and feature data were tested only in the separate real-data test above.
 - **The tuning was not equal.** BLURD ToMATo's two settings (rounds, step) were chosen on the development sets.
   Spectral clustering and k-means ran with fixed common settings. HDBSCAN got the better of two settings by ARI, a
   choice in its favour.

@@ -46,6 +46,16 @@ Predictions:
     P2 secondary A: the same holds on mnist and emnist_digits (less certain: fewer noise-like directions)
     P3 secondary B, descriptive: where the class spreads differ most (coil100 29x, pendigits 2.5x) kNN-smoothing
        does at least as well as BLURD ToMATo
+
+Step 2 result (results/real_runs.csv, written after the run):
+    P1 failed. Every method scored below 0.19 on kmnist. BLURD ToMATo beat kNN-smoothing on all 5 subsets, but plain
+       ToMATo beat it on subsets 3 and 5 (by 0.001 and 0.034) and on the whole set (0.094 against 0.014).
+       Examined afterwards: on the whole set one cluster held 91 % of the points and the other nine were small dense
+       groups mostly of one class, so the classes do not sit on separate density peaks; C5 does not test for that.
+    P2 held. BLURD ToMATo had the highest ARI in all 12 runs on mnist and emnist_digits (whole sets 0.67 and 0.90;
+       HDBSCAN did not finish the whole emnist_digits set within 600 s).
+    P3 held on coil100 (kNN-smoothing 0.328, BLURD ToMATo 0.327) but not on pendigits (0.52 against 0.71). HDBSCAN
+       was best on coil100, pendigits and letter.
 """
 from __future__ import annotations
 

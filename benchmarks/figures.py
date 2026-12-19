@@ -10,6 +10,7 @@ groups       accuracy of the six methods by data group (the same file)
 denoisers    BLURD ToMATo against kNN-smoothing -> ToMATo in five one-factor sweeps (denoiser_contrast.csv)
 time_budget  accuracy reached within a time budget on noisy shapes (confirmation_methods.csv and
              time_budget_large.csv, from benchmarks/time_budget.py)
+real_data    the four methods on eight labelled real data sets (real_runs.csv, from benchmarks/real_data.py)
 """
 from __future__ import annotations
 
@@ -420,6 +421,72 @@ def fig_contrast(t, d):
     return fig
 
 
+# --------------------------------------------------------------------------------------------- figure 7
+
+REAL_ROWS = (   # (data, part, label); a None part is a group heading
+    ("All five conditions", None, None),
+    ("kmnist", "sub", "KMNIST, 14,000 ×5"), ("kmnist", "whole", "KMNIST, 70,000"),
+    ("All but the noise coordinates", None, None),
+    ("mnist", "sub", "MNIST, 14,000 ×5"), ("mnist", "whole", "MNIST, 70,000"),
+    ("emnist_digits", "sub", "EMNIST digits, 14,000 ×5"), ("emnist_digits", "whole", "EMNIST digits, 280,000 *"),
+    ("Conditions broken", None, None),
+    ("fashion", "sub", "Fashion-MNIST, 14,000 ×5"), ("fashion", "whole", "Fashion-MNIST, 70,000"),
+    ("emnist_letters", "sub", "EMNIST letters, 14,000 ×5"), ("emnist_letters", "whole", "EMNIST letters, 145,600 *"),
+    ("coil100", "whole", "COIL-100, 7,200"), ("pendigits", "whole", "Pendigits, 10,992"),
+    ("letter", "whole", "Letter, 20,000"),
+)
+
+
+def fig_real(t, d):
+    marks = {   # method: (marker, face, edge, size, z, vertical dodge so that equal values stay visible)
+        "ToMATo": ("s", t["muted"], t["surface"], MS - 0.5, 3, -0.08),
+        "HDBSCAN": ("^", "none", t["ink2"], MS, 2, -0.24),
+        "kNN-smoothing + ToMATo": ("D", t["s2"], t["surface"], MS - 1, 5, 0.08),
+        "BLURD ToMATo": ("o", t["s1"], t["surface"], MS + 1, 4, 0.24),
+    }
+    fig, ax = plt.subplots(figsize=(8.4, 7.2))
+    y = len(REAL_ROWS)
+    ticks, labels = [], []
+    for data, part, label in REAL_ROWS:
+        y -= 1
+        if part is None:
+            ax.text(-0.01, y - 0.05, data, ha="left", va="center", fontsize=10.5, fontweight="semibold", color=t["ink"])
+            continue
+        ticks.append(y)
+        labels.append(label)
+        rows = d[(d.data == data) & ((d.part == "whole") if part == "whole" else (d.part != "whole"))]
+        ax.axhline(y, color=t["grid"], linewidth=0.8, zorder=0)
+        for m, (mk, face, edge, size, z, dy) in marks.items():
+            v = rows[rows.method == m].ari
+            if v.notna().sum() == 0:
+                continue
+            ax.plot(v.mean(), y + dy, mk, markersize=size, markerfacecolor=face, markeredgecolor=edge,
+                    markeredgewidth=RING if face != "none" else 1.4, zorder=z, clip_on=False)
+    ax.set_yticks(ticks)
+    ax.set_yticklabels(labels)
+    ax.set_ylim(-0.6, len(REAL_ROWS) - 0.4)
+    ax.set_xlim(0, 1)
+    ax.set_xticks([0, 0.25, 0.5, 0.75, 1])
+    ax.set_xticklabels(["0", "0.25", "0.5", "0.75", "1"])
+    for side in ("top", "right", "left"):
+        ax.spines[side].set_visible(False)
+    ax.spines["bottom"].set_linewidth(0.8)
+    ax.tick_params(length=0, pad=6)
+    ax.set_xlabel("ARI with the true number of classes (HDBSCAN finds its own)", fontsize=10)
+    ax.set_title("Eight labelled real data sets, chosen by measured conditions")
+    handles = [matplotlib.lines.Line2D([], [], linestyle="none", marker=mk, markersize=size, markerfacecolor=face,
+                                       markeredgecolor=t["ink2"] if face == "none" else face,
+                                       markeredgewidth=1.4 if face == "none" else 0)
+               for mk, face, edge, size, z, dy in marks.values()]
+    order = [3, 2, 0, 1]
+    ax.legend([handles[i] for i in order], [list(marks)[i].replace(" + ", " → ") for i in order], ncol=4,
+              loc="lower left", bbox_to_anchor=(-0.02, 0.995), fontsize=10, handletextpad=0.3, columnspacing=1.4)
+    fig.text(0.0, -0.13, "×5: mean of five disjoint random subsets.   * HDBSCAN did not finish within 600 s "
+             "per setting.\nHDBSCAN is the better of two settings, picked by ARI.", ha="left", va="top",
+             color=t["ink2"], fontsize=9.5, transform=ax.transAxes)
+    return fig
+
+
 def main():
     warnings.simplefilter("ignore")
     os.makedirs(OUT, exist_ok=True)
@@ -430,11 +497,13 @@ def main():
     contrast = pd.read_csv(os.path.join(RESULTS, "denoiser_contrast.csv"))
     path = os.path.join(RESULTS, "time_budget_large.csv")
     large = pd.read_csv(path) if os.path.exists(path) else None
+    real = pd.read_csv(os.path.join(RESULTS, "real_runs.csv"))
     for mode, t in THEMES.items():
         style(t)
         for name, fig in (("blur_rings", fig_rings(t, r)), ("rounds", fig_rounds(t, sweep)),
                           ("methods", fig_methods(t, methods)), ("groups", fig_groups(t, methods)),
-                          ("time_budget", fig_budget(t, small, large)), ("denoisers", fig_contrast(t, contrast))):
+                          ("time_budget", fig_budget(t, small, large)), ("denoisers", fig_contrast(t, contrast)),
+                          ("real_data", fig_real(t, real))):
             fig.savefig(os.path.join(OUT, f"{name}-{mode}.png"), dpi=200, bbox_inches="tight", pad_inches=0.15)
             plt.close(fig)
     print("written to", OUT)

@@ -78,7 +78,45 @@ If each data set must be clustered within a fixed time:
   (spectral clustering), 0.28 (HDBSCAN, unfinished on 6 of 12 sets) and 0.13 (k-means).
 - **The one close rival** is kNN-smoothing → ToMATo, the same pipeline with kNN-smoothing instead of the blur. It is
   about 15 % faster and slightly less accurate: 0.982 on the large sets, and 0.80 against 0.84 on the small ones. So
-  it leads for limits between about 1.5 and 10 s on the large sets.
+  it leads for limits between about 1.5 and 10 s on the large sets. The next section shows where the two differ.
+
+## BLURD ToMATo or kNN-smoothing → ToMATo?
+
+Both pipelines denoise, rebuild the graph and merge with ToMATo. They differ in which neighbours a point is
+averaged with:
+
+- **BLURD ToMATo** averages the neighbours within one radius r, the same for the whole data set. It does not average
+  across a gap wider than r, but it barely moves the points of a cluster that is much more spread out than r.
+- **kNN-smoothing** averages the k nearest neighbours at any distance. It smooths every cluster alike, but points
+  near a boundary are averaged with the next cluster.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/busimm3318/BLURD-ToMATo/main/docs/figures/denoisers-dark.png">
+  <img alt="Five one-factor sweeps: BLURD ToMATo is better as clusters get closer, as their sizes grow unequal and as noise grows on two moons; kNN-smoothing is better as cluster spreads grow unequal and on two circles at moderate noise" src="https://raw.githubusercontent.com/busimm3318/BLURD-ToMATo/main/docs/figures/denoisers-light.png">
+</picture>
+
+*Five sweeps that each change one factor, with 20 new data sets per point (`benchmarks/denoiser_contrast.py`). The
+expected direction of each sweep was committed before the runs. All five held, each with a 95 % interval that
+excludes 0.*
+
+- **Choose BLURD ToMATo** in three cases:
+  - clusters close together: +0.28 at a centre distance of 4 sds, better on 20 of 20 data sets;
+  - cluster sizes that differ: +0.15 at a size ratio of 16;
+  - strong noise coordinates: +0.36 on two moons at sd 0.25.
+- **Choose kNN-smoothing → ToMATo** when clusters differ a lot in spread or density:
+  - +0.25 for kNN-smoothing at a spread ratio of 4;
+  - +0.36 on two circles at sd 0.1 (the inner circle is denser than the outer one).
+- **Both fail** when a cluster has fewer points than about the neighbour count (48). At a size ratio of 32 the small
+  clusters had 47 points, and every method scored 0.
+- **Speed** depends on the size. On these 3,000-point sets kNN-smoothing took 1.27 times BLURD ToMATo's time. On the
+  large sets of the time-limit benchmark it took 0.86 times.
+
+The 60 confirmation sets of the record point the same way. The pre-registered difference was +0.049
+[+0.013, +0.093] for BLURD ToMATo.
+- **BLURD ToMATo's largest leads:** blob sets with many or unequal clusters (up to +0.53) and two single-cell sets
+  (+0.40 and +0.19).
+- **kNN-smoothing's leads:** 3 of the 4 blob sets whose clusters have different spreads (up to +0.12).
+
 
 ## How it works
 

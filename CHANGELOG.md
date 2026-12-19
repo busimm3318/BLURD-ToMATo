@@ -9,6 +9,8 @@
 - Parameter checks: `n_clusters` (None or 1 to n), `n_neighbors` (integer >= 2), `rounds` (integer >= 0), `step`
   (in (0, 1]) and `graph` raise `ValueError` when out of range.
 - Tests for duplicate points, identical points and invalid parameters.
+- README: where BLURD ToMATo and kNN-smoothing -> ToMATo differ (five pre-registered one-factor sweeps,
+  `benchmarks/denoiser_contrast.py`).
 - README: input notes (Euclidean distance, scaling, cosine similarity), limits of the evaluation, accuracy without
   the true k, a time-limit benchmark on large noisy shapes, figures in place of tables.
 

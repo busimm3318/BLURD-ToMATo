@@ -7,6 +7,7 @@ blur_rings   two rings in 32 dimensions (30 of them noise), clustered by ToMATo 
 rounds       accuracy and time against the number of blur rounds (benchmarks/results/rounds_sweep.csv)
 methods      accuracy against time for six methods (benchmarks/results/confirmation_methods.csv)
 groups       accuracy of the six methods by data group (the same file)
+denoisers    BLURD ToMATo against kNN-smoothing -> ToMATo in five one-factor sweeps (denoiser_contrast.csv)
 time_budget  accuracy reached within a time budget on noisy shapes (confirmation_methods.csv and
              time_budget_large.csv, from benchmarks/time_budget.py)
 """
@@ -354,6 +355,71 @@ def fig_budget(t, small, large):
     return fig
 
 
+# --------------------------------------------------------------------------------------------- figure 6
+
+CONTRAST = (   # sweep, title, x label, x scale, level the subtitle reports
+    ("A gap", "Clusters closer together", "distance between centres (cluster sds)", "reverse", 4),
+    ("B sizes", "Cluster sizes more unequal", "size ratio, largest to smaller", "log2", 16),
+    ("C spreads", "Cluster spreads more unequal", "spread ratio, widest to narrowest", "linear", 4),
+    ("D moons", "Two moons, more noise", "sd of the 62 noise coordinates", "linear", 0.25),
+    ("E circles", "Two circles, more noise", "sd of the 62 noise coordinates", "linear", 0.1),
+)
+
+
+def _band(x, rng):
+    bs = rng.choice(x, (2000, len(x))).mean(1)
+    return np.percentile(bs, [2.5, 97.5])
+
+
+def fig_contrast(t, d):
+    rng = np.random.default_rng(0)
+    fig, axes = plt.subplots(2, 3, figsize=(10.8, 7.0), gridspec_kw={"wspace": 0.36, "hspace": 0.75})
+    colours = {"BLURD ToMATo": t["s1"], "kNN-smoothing + ToMATo": t["s2"], "ToMATo": t["muted"]}
+    for ax, (sweep, title, xlabel, scale, named) in zip(axes.flat, CONTRAST):
+        sub = d[d.sweep == sweep]
+        levels = np.array(sorted(sub.level.unique()))
+        for m in ("ToMATo", "kNN-smoothing + ToMATo", "BLURD ToMATo"):
+            g = sub[sub.method == m].groupby("level").ari
+            mean = g.mean().reindex(levels).to_numpy()
+            if m != "ToMATo":
+                band = np.array([_band(sub[(sub.method == m) & (sub.level == v)].ari.to_numpy(), rng) for v in levels])
+                ax.fill_between(levels, band[:, 0], band[:, 1], color=colours[m], alpha=0.12, linewidth=0)
+            ax.plot(levels, mean, color=colours[m], linewidth=LW if m != "ToMATo" else 1.2, marker="o",
+                    markersize=MS - 1 if m != "ToMATo" else 0, markeredgecolor=t["surface"], markeredgewidth=RING,
+                    zorder=3 if m == "BLURD ToMATo" else 2)
+        w = sub.pivot_table(index=["level", "seed"], columns="method", values="ari").reset_index()
+        x = (w["BLURD ToMATo"] - w["kNN-smoothing + ToMATo"])[w.level == named].to_numpy()
+        lead = "BLURD" if x.mean() > 0 else "kNN-smoothing"
+        lab = {"A gap": f"distance {named:g}", "B sizes": f"ratio {named:g}", "C spreads": f"ratio {named:g}"}.get(
+            sweep, f"sd {named:g}")
+        if scale == "reverse":
+            ax.invert_xaxis()
+        if scale == "log2":
+            ax.set_xscale("log", base=2)
+            ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:g}"))
+        ax.set_xticks(levels)
+        ax.set_ylim(-0.03, 1.05)
+        ax.set_xlabel(xlabel, fontsize=10)
+        frame(ax, t)
+        ax.set_title(title, fontsize=12)
+        subtitle(ax, f"{lead} better by {abs(x.mean()):.2f} at {lab}", t)
+    axes[0, 0].set_ylabel("mean ARI (20 data sets)")
+    axes[1, 0].set_ylabel("mean ARI (20 data sets)")
+    key = axes[1, 2]
+    key.axis("off")
+    for i, (m, txt) in enumerate((
+            ("BLURD ToMATo", "BLURD ToMATo: mean of the neighbours\nwithin one radius r, 2 rounds"),
+            ("kNN-smoothing + ToMATo", "kNN-smoothing → ToMATo: mean of the\nk nearest, at any distance"),
+            ("ToMATo", "plain ToMATo, no denoising"))):
+        y0 = 0.95 - i * 0.25
+        key.plot([0.0, 0.12], [y0, y0], color=colours[m], linewidth=LW if m != "ToMATo" else 1.2,
+                 transform=key.transAxes, clip_on=False)
+        key.text(0.16, y0, txt, transform=key.transAxes, va="center", fontsize=10, color=t["ink2"])
+    key.text(0.0, 0.12, "Bands: 95 % bootstrap intervals.\nThe ARI at each point is the mean over\n20 data sets with new seeds.",
+             transform=key.transAxes, va="center", fontsize=9.5, color=t["ink2"])
+    return fig
+
+
 def main():
     warnings.simplefilter("ignore")
     os.makedirs(OUT, exist_ok=True)
@@ -361,13 +427,14 @@ def main():
     sweep = pd.read_csv(os.path.join(RESULTS, "rounds_sweep.csv"))
     methods = pd.read_csv(os.path.join(RESULTS, "confirmation_methods.csv"))
     small = methods[methods.kind == "shapes"].assign(finished=1)
+    contrast = pd.read_csv(os.path.join(RESULTS, "denoiser_contrast.csv"))
     path = os.path.join(RESULTS, "time_budget_large.csv")
     large = pd.read_csv(path) if os.path.exists(path) else None
     for mode, t in THEMES.items():
         style(t)
         for name, fig in (("blur_rings", fig_rings(t, r)), ("rounds", fig_rounds(t, sweep)),
                           ("methods", fig_methods(t, methods)), ("groups", fig_groups(t, methods)),
-                          ("time_budget", fig_budget(t, small, large))):
+                          ("time_budget", fig_budget(t, small, large)), ("denoisers", fig_contrast(t, contrast))):
             fig.savefig(os.path.join(OUT, f"{name}-{mode}.png"), dpi=200, bbox_inches="tight", pad_inches=0.15)
             plt.close(fig)
     print("written to", OUT)
